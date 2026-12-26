@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- What people see for an address that isn't on the website. One like /book or /tutors goes to that page instead.
+     It can open from any address, so everything it links to starts with a slash. -->
+<script>
+(function (d, l) {
+  var p = l.pathname.toLowerCase().replace(/^\/+|(\.html)?\/*$/g, "");
+  if (/^(home|mission|team|tutors|resources|book|map|faq|safety|news|terms|privacy|contact)$/.test(p)) { d.style.visibility = "hidden"; l.replace("/#" + p); }
+  try { if (localStorage.getItem("msto-theme") === "dark") d.setAttribute("data-theme", "dark"); } catch (e) {}
+})(document.documentElement, location);
+</script>
+<title>Page Not Found – ISO</title>
+<meta name="theme-color" content="#17658F">
+<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/shantell-sans.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css?v=144">
+<style>
+html,body{background:var(--lake)}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;color:var(--on-lake)}
+main{width:100%;padding-top:clamp(2.2rem,9vh,6rem);padding-bottom:2rem}
+.lead{max-width:34em;margin-top:1.1rem}
+.adrift{display:block;width:clamp(74px,9vw,120px);margin:clamp(1rem,7vh,4rem) auto 3rem 46%}
+</style>
+<script src="/assets/js/first.js?v=144"></script>
+</head>
+<body>
+<header class="otop"><a class="brand" href="/" aria-label="ISO home"><svg class="logo" viewBox="0 0 740 352" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.9 105.8V344.9H65.2V105.8ZM102.8 306.3C138.7 339.2 176.4 349.6 224.4 349.6C270.8 349.6 340.7 329.7 340.7 272.6C340.7 186 176.6 207.2 176.6 168.5C176.6 149.1 208.3 146.1 222.3 146.1C251.9 146.1 274.7 154.6 300 169.1L327 130.7C294.9 109.8 260.8 99.7 222.5 99.7C206.9 99.7 190 101.4 175.2 106.1C143.4 116.2 116 141.8 116 176.9C116 264.2 279.6 236.9 279.6 278.1C279.6 298.4 244.5 303 229.6 303C191.3 303 165 291.5 134.5 269.5ZM492 84.2L485.6 103.8C469.1 107.5 453.8 111 438.4 118.5C394.7 139.8 364.9 180.2 364.9 229.7C364.9 308.3 436.5 351 508.1 351C564.7 351 620 326.3 645.4 273.3C652.4 258.6 656.3 242.5 656.3 226.1C656.3 199.2 649.3 181.7 634.7 159.6L639.3 112.6C607.5 90.1 567.3 79.1 528.5 79.1C514.2 79.1 505.7 80.7 492 84.2ZM512 146.2C557.8 146.2 597 177.9 597 225.5C597 274.6 555.9 305 509.4 305C465.3 305 424.6 275.1 424.6 228.5C424.6 180.4 465.4 146.2 512 146.2ZM410.4 56L480.5 88.4L485.1 76.3C502.3 71.3 511.8 69.5 529.8 69.5C570.5 69.5 618.3 81.7 649.7 108.3L704 90.3V140.3A12.6 11.4 0 0 0 701.7 160L693.3 231.6Q692.9 234.9 696.2 234.9H727.6Q730.9 234.9 730.4 231.6L716.4 160A12.6 11.4 0 0 0 714.1 140.3V86.8L738.9 78.1L568.4 1.1Z"/></svg></a></header>
+<main class="wrap">
+  <h1>Page Not Found</h1>
+  <p class="lead">There’s no page at this address. It may have moved, or there’s a typo in the link.</p>
+  <div class="actions"><a class="btn" href="/">Go to Home</a></div>
+</main>
+<svg class="adrift" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC933" d="M5.6 33.4H42.6C41.2 39 37.4 41.6 31.8 41.6H16.8C11.4 41.6 7.4 39 5.6 33.4Z"/><path fill="#FFFFFF" d="M25.8 5.4C33 12 37.4 20.4 38.4 30.6L25.8 30.2ZM22.6 10.8C19.6 18.4 15.2 25 9.4 30L22.6 30.2Z"/></svg>
+</body>
+</html>

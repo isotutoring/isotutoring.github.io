@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The Sign-In page for students, families and tutors. Only the site's own files, Google sign-in and ISO's request backend may load or connect here.
+     The sha256 is the theme line below: if you change that line, update its hash too. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HirY4Na1LVGUSDcxh8xEKh3U+pZQvOf9lKs3r6OIn9Y=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem("msto-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Sign In – ISO</title>
+<meta name="theme-color" content="#17658F">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/shantell-sans.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css?v=144">
+<link rel="stylesheet" href="../assets/css/officers.css?v=144">
+<link rel="stylesheet" href="../assets/css/tutors.css?v=144">
+<link rel="stylesheet" href="../assets/css/account.css?v=144">
+<link rel="stylesheet" href="../assets/css/flow.css?v=144">
+<script src="../assets/js/first.js?v=144"></script>
+<script src="../assets/js/data.js?v=144" defer blocking="render"></script>
+<script src="../assets/js/madison-geo.js?v=138" defer blocking="render"></script>
+<script src="../assets/js/account.js?v=144" defer blocking="render"></script>
+<script src="../assets/js/press.js?v=144" defer blocking="render"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 740 352"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.9 105.8V344.9H65.2V105.8ZM102.8 306.3C138.7 339.2 176.4 349.6 224.4 349.6C270.8 349.6 340.7 329.7 340.7 272.6C340.7 186 176.6 207.2 176.6 168.5C176.6 149.1 208.3 146.1 222.3 146.1C251.9 146.1 274.7 154.6 300 169.1L327 130.7C294.9 109.8 260.8 99.7 222.5 99.7C206.9 99.7 190 101.4 175.2 106.1C143.4 116.2 116 141.8 116 176.9C116 264.2 279.6 236.9 279.6 278.1C279.6 298.4 244.5 303 229.6 303C191.3 303 165 291.5 134.5 269.5ZM492 84.2L485.6 103.8C469.1 107.5 453.8 111 438.4 118.5C394.7 139.8 364.9 180.2 364.9 229.7C364.9 308.3 436.5 351 508.1 351C564.7 351 620 326.3 645.4 273.3C652.4 258.6 656.3 242.5 656.3 226.1C656.3 199.2 649.3 181.7 634.7 159.6L639.3 112.6C607.5 90.1 567.3 79.1 528.5 79.1C514.2 79.1 505.7 80.7 492 84.2ZM512 146.2C557.8 146.2 597 177.9 597 225.5C597 274.6 555.9 305 509.4 305C465.3 305 424.6 275.1 424.6 228.5C424.6 180.4 465.4 146.2 512 146.2ZM410.4 56L480.5 88.4L485.1 76.3C502.3 71.3 511.8 69.5 529.8 69.5C570.5 69.5 618.3 81.7 649.7 108.3L704 90.3V140.3A12.6 11.4 0 0 0 701.7 160L693.3 231.6Q692.9 234.9 696.2 234.9H727.6Q730.9 234.9 730.4 231.6L716.4 160A12.6 11.4 0 0 0 714.1 140.3V86.8L738.9 78.1L568.4 1.1Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12.4 19.6 12M13.2 5.4 20 12l-6.4 6.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12.4 4.4 12M10.8 5.4 4 12l6.4 6.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 10A8 8 0 0 0 5 7.2M4.5 3.5v4h4M4.5 14A8 8 0 0 0 19 16.8M19.5 20.5v-4h-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2H5zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5M10 16l-4-4 4-4M6 12h10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.6 7.2 21l4.8-2.6 4.8 2.6-1.5-7.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17.5H5.5A1.5 1.5 0 0 1 4 16v-5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 11v5a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v6.5H7z"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 1.4 15.41 3.78 19.5 4.5 20.22 8.59 22.6 12 20.22 15.41 19.5 19.5 15.41 20.22 12 22.6 8.59 20.22 4.5 19.5 3.78 15.41 1.4 12 3.78 8.59 4.5 4.5 8.59 3.78Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.9 12.3 2.75 2.7 5.45-5.6" fill="none" stroke="var(--seal,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="m1" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-14 -60L-14 72.8L14.8 87.2L27.4 91.9L45.7 97.1L65.8 101.5L98.6 107.7L117.4 111.7L132.6 115.6L140.8 118.7L146.6 122.5L157.7 128.2L174.5 134.7L184.6 138L263.2 160.9L279.4 165.9L312.2 177.5L321.8 180.4L350.2 187.1L368.4 190.3L389.9 193.3L400.3 194.3L423.8 195.7L451.9 196.6L514.4 197.5L548.7 198.8L581.4 200.6L591.5 200.8L597.3 200.6L602.1 200L606.3 200L612 200.8L627.8 204.7L636.4 206.3L648.6 207.9L683.2 210.5L698.1 211L714.6 211.1L729.2 210.6L764.7 208.2L797.2 204.7L847.4 198.1L878.3 194.6L896.6 193.8L924.5 193.6L944 192.5L958.8 190.4L979.5 186.6L1026.2 176.2L1057.1 170L1103.4 162.7L1116 160.3L1117.6 159.6L1121.9 159.6L1130.1 161.3L1136.5 162L1143.5 160.7L1145.3 160.7L1150.5 162.1L1154.4 162.3L1173.4 161.8L1186.6 160.7L1201 158.9L1205.2 158.2L1211.3 156.4L1234.7 153.5L1240.8 151.9L1245.9 150.2L1252.8 147.1L1255.8 145.2L1256.3 143.2L1254.3 141.6L1248.8 139.6L1248.1 137.7L1251.7 134.7L1258.9 131.4L1273.7 125.9L1284 122.5L1295.6 119.3L1306 117.1L1331.5 112.3L1343.6 109.5L1370.4 102.1L1382 99.4L1395.6 97.1L1408.3 95.7L1437.6 93.3L1445.7 92L1449.7 90.7L1454 86.6L1454 -60Z"/></symbol>
+  <symbol id="m2" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-20 -60L-20 50.8C-18.3 51 -13.3 50.9 -10 51.7C-6.7 52.4 -6.7 52.2 0 55.3C6.7 58.4 23.3 67.1 30 70.2C36.7 73.4 21.7 70.4 40 74.3C58.3 78.2 121.7 89.5 140 93.5C158.3 97.6 146.7 96.6 150 98.5C153.3 100.4 156.7 103.1 160 105C163.3 106.9 165 107.6 170 109.7C175 111.7 171.7 111.6 190 117.1C208.3 122.6 258.3 136 280 142.7C301.7 149.4 306.7 153.1 320 157.2C333.3 161.2 346.7 164.3 360 166.9C373.3 169.4 386.7 171.2 400 172.5C413.3 173.8 418.3 174 440 174.6C461.7 175.1 505 174.8 530 175.6C555 176.4 576.7 178.9 590 179.2C603.3 179.5 601.7 176.5 610 177.5C618.3 178.5 623.3 183.2 640 185.3C656.7 187.3 688.3 189.6 710 189.8C731.7 189.9 741.7 189.1 770 186.1C798.3 183.2 855 174.6 880 172.2C905 169.8 910 172.1 920 171.8C930 171.6 935 171.3 940 170.9C945 170.6 943.3 170.8 950 169.7C956.7 168.6 965 167.4 980 164.2C995 161 1020 154.4 1040 150.5C1060 146.6 1086.7 143.3 1100 141C1113.3 138.8 1115 137.4 1120 137C1125 136.6 1125 138.4 1130 138.7C1135 139.1 1145 139 1150 139.2C1155 139.5 1156.7 140.2 1160 140.3C1163.3 140.4 1163.3 140.6 1170 140.1C1176.7 139.5 1193.3 137.9 1200 136.9C1206.7 136 1205 135 1210 134.2C1215 133.4 1225 133.1 1230 132.2C1235 131.3 1236.7 132 1240 128.8C1243.3 125.5 1246.7 116.1 1250 112.6C1253.3 109 1255 109.6 1260 107.6C1265 105.5 1275 101.7 1280 100.1C1285 98.4 1281.7 99.2 1290 97.6C1298.3 96 1315 94.1 1330 90.6C1345 87.1 1370 79.2 1380 76.6C1390 74 1381.7 75.7 1390 75C1398.3 74.2 1421.7 72.9 1430 72.1C1438.3 71.2 1436.7 71.2 1440 70.1C1443.3 69 1446.7 66.4 1450 65.5C1453.3 64.5 1458.3 64.8 1460 64.6L1460 -60Z"/></symbol>
+  <symbol id="m3" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-20 -420L-20 18.8C-18.3 18.9 -13.3 18.8 -10 19.2C-6.7 19.6 -3.3 20.3 0 21.2C3.3 22.1 3.3 21.5 10 24.5C16.7 27.6 33.3 36.3 40 39.4C46.7 42.6 33.3 40.1 50 43.6C66.7 47.1 123.3 57.4 140 60.6C156.7 63.9 146.7 62 150 63.1C153.3 64.2 155 64.4 160 67.1C165 69.8 173.3 75.9 180 79.2C186.7 82.4 181.7 81.1 200 86.6C218.3 92.1 268.3 105.5 290 112.2C311.7 118.9 318.3 123.1 330 126.8C341.7 130.4 348.3 131.9 360 134.1C371.7 136.4 386.7 139 400 140.4C413.3 141.8 418.3 142 440 142.5C461.7 143.1 505 142.8 530 143.6C555 144.3 576.7 146.8 590 147.1C603.3 147.4 605 145.5 610 145.4C615 145.4 613.3 145.3 620 146.7C626.7 148.2 635 152.4 650 154.2C665 156 690 157.8 710 157.7C730 157.7 741.7 156.8 770 153.9C798.3 150.9 855 142.3 880 140C905 137.7 910 140 920 139.8C930 139.7 931.7 139.9 940 138.9C948.3 137.8 953.3 137.1 970 133.6C986.7 130 1018.3 122 1040 117.8C1061.7 113.7 1088.3 110.6 1100 108.6C1111.7 106.6 1106.7 106.5 1110 105.9C1113.3 105.3 1113.3 104.8 1120 105C1126.7 105.1 1143.3 106.2 1150 106.7C1156.7 107.3 1156.7 108.1 1160 108.3C1163.3 108.5 1165 108.4 1170 108C1175 107.6 1185 106.7 1190 105.9C1195 105.1 1196.7 104.1 1200 103.4C1203.3 102.8 1206.7 102.9 1210 102C1213.3 101.1 1216.7 100.6 1220 98.2C1223.3 95.8 1226.7 90.4 1230 87.6C1233.3 84.7 1233.3 84.1 1240 81.2C1246.7 78.2 1263.3 72.1 1270 69.7C1276.7 67.3 1270 68.9 1280 66.9C1290 64.9 1313.3 61.4 1330 57.5C1346.7 53.6 1365 46.6 1380 43.8C1395 41 1411.7 41.5 1420 40.7C1428.3 39.9 1426.7 40.2 1430 39.2C1433.3 38.3 1436.7 36.1 1440 35C1443.3 34 1446.7 33.4 1450 33C1453.3 32.5 1458.3 32.7 1460 32.6L1460 -420Z"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 48 48"><path class="hull" d="M5.6 33.4H42.6C41.2 39 37.4 41.6 31.8 41.6H16.8C11.4 41.6 7.4 39 5.6 33.4Z"/><path class="sail" d="M25.8 5.4C33 12 37.4 20.4 38.4 30.6L25.8 30.2ZM22.6 10.8C19.6 18.4 15.2 25 9.4 30L22.6 30.2Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="otop">
+  <a class="brand" href="../" aria-label="ISO home"><svg class="logo" viewBox="0 0 740 352" aria-hidden="true"><use href="#i-logo"/></svg></a>
+  <span class="otag" id="otag">Sign In</span>
+  <div class="otools">
+    <button type="button" class="themebtn" id="themebtn" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M4.7 4.7l1.5 1.5M17.8 17.8l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.5A8.3 8.3 0 0 1 9.5 3.8a8.3 8.3 0 1 0 10.7 10.7z"/></svg></button>
+    <div class="ome" id="me" hidden>
+      <span class="oav" id="avatar" aria-hidden="true"></span>
+      <span class="oname" id="mename"></span>
+      <button type="button" class="obtn wide" id="signout"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span>Sign Out</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="gate" id="gate" aria-labelledby="g-t">
+    <div class="phead">
+      <div class="wrap">
+        <div class="seg roles" id="roles" role="group" aria-label="Sign in as">
+          <button type="button" class="chip" data-role="student" aria-pressed="true">Students and Families</button>
+          <button type="button" class="chip" data-role="tutor" aria-pressed="false">Tutors</button>
+        </div>
+        <h1 id="g-t" tabindex="-1">Student Sign-In</h1>
+        <p class="lead" id="glead"><span class="on">Sign in with Google to find the tutors nearest you and ask for one. A parent or guardian can sign up for their student, and students 13 or older can sign up themselves.</span><span>Sign in with Google to make your tutor card. An ISO officer checks every card before families can see it, and verified tutors get a blue check.</span></p>
+      </div>
+      <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:72%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div>
+    </div>
+    <div class="wrap gland">
+      <div class="grow"><div class="gbtn" id="gbtn"></div></div>
+      <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
+      <div class="gset" id="gset" hidden><h2>Not Connected Yet</h2></div>
+      <p class="gfine">Google shares only your name, email address and account ID with ISO. See our <a href="../#privacy">Privacy</a> page and <a href="../#terms">Terms</a>.</p>
+    </div>
+  </section>
+
+  <section class="app" id="app" hidden></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

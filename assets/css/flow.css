@@ -1,0 +1,153 @@
+/* ISO movement. Most of it is water: the lakes breathe, the boat sails from page to page, a few subjects bob on the waves, and the menu on a phone
+   pours in. The rest is what you do yourself, and that's over in well under half a second: nothing you wait for, and nothing that trails behind your
+   finger. What moves by itself is slow and rests while it's off the screen (ui.js). To make it calmer or livelier, change the numbers right below. To
+   stop it all, take this file's line out of index.html. Nobody who asks their device for less motion sees any of it, and it never prints. */
+:root{
+  --breath:8s;            /* one slow breath of the lakes */
+  --bob:2.9s;             /* a buoy, from the bottom of a wave to the top */
+  --go:.4s;               /* from one page to the next, everything together */
+  --step:.3s;             /* what a click moves on a page */
+  --rise:16px;            /* how far below its place a block starts as you scroll to it */
+  --till:min(150px,20vh); /* how much scrolling it takes to get there */
+  --sway:3.6s;            /* the bond between St and Tu, from one side to the other */
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+
+/* ---------- the lakes: the shallows and the band behind them slide a little past each other ---------- */
+.shore .w1{animation:swell1 var(--breath) ease-in-out infinite alternate}
+.shore .w2{animation:swell2 calc(var(--breath)*1.35) ease-in-out infinite alternate}
+@keyframes swell1{from{transform:translate(-7px,-1px)}to{transform:translate(7px,2px)}}
+@keyframes swell2{from{transform:translate(8px,2px)}to{transform:translate(-7px,-3px)}}
+.drawer .shore svg{animation:none}
+.boat svg{animation:rock 2.7s ease-in-out infinite alternate;transition:transform .18s ease-in-out}
+@keyframes rock{from{rotate:-4deg;translate:0 -1px}to{rotate:3.5deg;translate:0 2px}}
+.buoy{animation:bob var(--bob) ease-in-out calc(var(--i)*-1.3s) infinite alternate}
+.buoy:nth-child(even){animation-duration:calc(var(--bob)*1.24)}
+@keyframes bob{from{translate:0 -4px}to{translate:0 4px}}
+.still .buoy,.shore.still :is(svg,.boat svg){animation-play-state:paused}
+@media (hover:hover){.buoy:hover{animation-play-state:paused}}
+/* rings, where someone touched the water (ui.js) */
+.rings{position:absolute;z-index:2;width:0;height:0;pointer-events:none}
+.rings i{position:absolute;left:-80px;top:-29px;width:160px;height:58px;border:3px solid rgba(255,255,255,.75);border-radius:50%;opacity:0;animation:ring 1.7s cubic-bezier(.2,.6,.35,1) both}
+.rings i:nth-child(2){animation-delay:.2s}
+.rings i:nth-child(3){animation-delay:.42s}
+@keyframes ring{from{opacity:.95;transform:scale(.06)}to{opacity:0;transform:scale(1)}}
+
+/* ---------- from page to page: the land changes, the lake stays. Its edge glides to where the new page has it, and the boat sails on ---------- */
+html[data-turn=sail] .phead>.shore,html:is([data-turn=pour],[data-turn=menu])[data-melt~=in] .phead>.shore{view-transition-name:shore}
+html[data-turn=sail] .phead>.wrap,html:is([data-turn=pour],[data-turn=menu])[data-melt~=in] .phead>.wrap{view-transition-name:words}
+html[data-melt~=whole] :is(.shore,.phead>.wrap){view-transition-name:none!important}
+/* the old words are nearly gone before the new ones come, so the two are never on top of each other */
+html:is([data-turn=sail],[data-turn=pour])::view-transition-old(root){animation:fadeout .1s linear both}
+html:is([data-turn=sail],[data-turn=pour])::view-transition-new(root){animation:fadein .2s linear .06s both}
+::view-transition-group(shore),::view-transition-group(words){animation-duration:var(--go);animation-timing-function:var(--flow)}
+::view-transition-old(shore){display:none}
+::view-transition-new(shore){animation:none}
+::view-transition-old(words){animation:fadeout .1s linear both}
+::view-transition-new(words){animation:wordsin .3s var(--flow) .07s both}
+@keyframes wordsin{from{opacity:0;transform:translateY(12px)}}
+/* from far down a page, the lake comes in from above. From the menu on a phone, which is all water, it draws back to its shore */
+html[data-turn=pour]::view-transition-new(shore){animation:pour var(--go) var(--flow) both,fadein .09s linear both}
+html[data-turn=pour]::view-transition-new(words){animation:wordsin .3s var(--flow) .1s both}
+@keyframes pour{from{transform:translateY(-15vh)}}
+html[data-turn=menu]::view-transition-new(shore){animation:drain .44s var(--flow) .03s both,fadein .07s linear both}
+html[data-turn=menu]::view-transition-old(root){animation:fadeout 1ms linear .07s both}
+html[data-turn=menu]::view-transition-new(root){animation:fadein 1ms linear .07s both}
+@keyframes drain{from{transform:translateY(64vh)}}
+html[data-turn=menu]::view-transition-new(words){animation:fadein .2s linear .14s both}
+/* the menu bar is the live one the whole time, so its mark glides from the old page's name to the new one's */
+html:is([data-turn=sail],[data-turn=pour],[data-turn=menu])::view-transition-group(bar){z-index:1}
+html[data-melt~=page]::view-transition-old(bar){display:none}
+html[data-melt~=page]::view-transition-new(bar){animation:none}
+/* and what's on land comes up a little, all at once. Only on the new page ("in"): the one you leave holds still */
+html[data-melt~=in]:is([data-turn=sail],[data-turn=pour],[data-turn=menu]) :is(.page>.sec,.page>.statement){animation:land var(--go) var(--flow) backwards}
+@keyframes land{from{transform:translateY(16px)}}
+
+/* ---------- on a page: what a click changes moves the way you'd expect ---------- */
+/* months go by sideways */
+html:is([data-turn=next],[data-turn=prev]) #calgrid{view-transition-name:month}
+html:is([data-turn=next],[data-turn=prev]) #monthlabel{view-transition-name:monthname}
+html[data-turn=next]{--to:1}
+html[data-turn=prev]{--to:-1}
+::view-transition-group(month){overflow:clip;overflow-clip-margin:14px}
+::view-transition-old(month),::view-transition-old(monthname){--by:40px;animation:sideoff .14s cubic-bezier(.3,.1,.7,.8) both}
+::view-transition-new(month),::view-transition-new(monthname){--by:44px;animation:sideon var(--step) var(--flow) .04s both}
+::view-transition-old(monthname),::view-transition-new(monthname){--by:18px}
+@keyframes sideoff{70%{opacity:0}to{opacity:0;transform:translateX(calc(var(--to)*-1*var(--by)))}}
+@keyframes sideon{from{opacity:0;transform:translateX(calc(var(--to)*var(--by)))}}
+/* the chosen subject's square comes from the side of the list it's on */
+html:is([data-turn=down],[data-turn=up]) #excard .el{view-transition-name:pick}
+html[data-turn=down]{--to:1}
+html[data-turn=up]{--to:-1}
+::view-transition-group(pick){overflow:clip;border-radius:var(--cut-l)}
+::view-transition-old(pick){animation:upoff .26s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(pick){animation:upon .34s var(--flow) both}
+@keyframes upoff{to{transform:translateY(calc(var(--to)*-34%))}}
+@keyframes upon{from{transform:translateY(calc(var(--to)*100%))}}
+/* filters: the list changes as one piece, and what's under it makes room */
+html[data-turn=sort] .page.active :is(#subjlist,#reslist,#tlist,#newslist){view-transition-name:list}
+html[data-turn=sort] #rbond:not([hidden]){view-transition-name:rbond}
+html[data-turn=sort] .page.active .sec .note{view-transition-name:note}
+html[data-turn=sort] .page.active .nextwrap{view-transition-name:next}
+html[data-turn=sort] .foot{view-transition-name:foot}
+html[data-turn=sort]::view-transition-group(*){animation-duration:var(--step);animation-timing-function:var(--flow)}
+::view-transition-old(list){animation:fadeout .09s linear both}
+::view-transition-new(list){animation:listin .24s var(--flow) .05s both}
+@keyframes listin{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- the bond between a student and a tutor sways a little, like something alive ---------- */
+.mol{isolation:isolate}
+.mol .atom{animation:sway var(--sway) cubic-bezier(.45,.05,.55,.95) infinite alternate}
+.molbond~.atom{animation-direction:alternate-reverse}
+.molbond{--b:clamp(26px,3.4vw,50px);z-index:-1;position:relative;width:calc(var(--b) + 12px);margin-inline:-6px;animation:tilt var(--sway) cubic-bezier(.45,.05,.55,.95) infinite alternate}
+@keyframes sway{from{translate:0 -5px;rotate:-1.2deg}to{translate:0 5px;rotate:1.2deg}}
+@keyframes tilt{from{rotate:atan2(10px,var(--b))}to{rotate:atan2(-10px,var(--b))}}
+.mol.still>*{animation-play-state:paused}
+
+/* ---------- what you can open lifts a little toward the pointer ---------- */
+.person{transition:transform .35s var(--flow)}
+@media (hover:hover){.person[data-i]:hover{transform:translateY(-5px)}}
+.person[data-i]::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px} /* so the lower edge stays under the pointer as it rises */
+
+/* ---------- with the scroll, tied to the page under your finger. It runs apart from the scripts, so it can't stutter ---------- */
+@supports (animation-timeline:view()){
+  /* the water draws back from its shore as you go inland */
+  .phead .shore :is(.w1,.w2){animation-name:var(--swell),ebb;animation-timeline:auto,scroll(root);animation-duration:var(--breath),auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-range:normal,0px 640px}
+  .phead .shore .w3{animation:ebb linear both;animation-timeline:scroll(root);animation-range:0px 640px}
+  .phead .shore .w1{--swell:swell1;--ebb:-4px}
+  .phead .shore .w2{--swell:swell2;--ebb:-15px}
+  .phead .shore .w3{--ebb:-30px}
+  .phead .shore.still :is(.w1,.w2){animation-play-state:paused,running} /* only what it does by itself: what follows the scroll keeps following */
+  @keyframes ebb{to{translate:0 var(--ebb)}}
+  /* and Lake Monona comes in to meet you at the end */
+  .foot{view-timeline:--foot;view-timeline-inset:0px}
+  .foot .shore svg{animation:come linear both;animation-timeline:--foot;animation-range:entry 0% entry min(72%,460px)}
+  .foot .shore .w1{--from:20px}
+  .foot .shore .w2{--from:44px}
+  .foot .shore .w3{--from:72px}
+  .foot .shore .capitol{--from:50px} /* the Capitol comes up from behind it */
+  @keyframes come{from{translate:0 var(--from);animation-timing-function:cubic-bezier(.25,.62,.35,1)}}
+
+  /* what each block does by itself in other browsers (base.css) isn't needed here */
+  .js .rv{opacity:1;translate:none;transition:background .16s,transform .35s var(--flow)}
+  .js :where(.rv,.tcard,.tspots){ /* blocks, not every line of a list: the lines of one list belong together, and fewer moving pieces are smoother */
+    animation:rise linear both;
+    animation-timeline:view(0px); /* 0px: from the edges of the window, not from under the menu bar */
+    /* --w: how far to the right it stands (ui.js). Blocks side by side start one after another, as a wave, and settle nearly together */
+    animation-range:cover calc(var(--w,0)*12px) cover calc(var(--till) + var(--w,0)*4px);
+  }
+  /* what the screen already shows when a page opens is in its place (ui.js). The map stays put: it's something to hold on to, and full screen needs it still.
+     So is whatever you reach with the keyboard */
+  .js .here,.js #mapbox,.mapfull #mapinfo,.js :is(.rv,.tcard):is(:focus-visible,:has(:focus-visible)){animation:none}
+  /* Home's numbers appear when they start to count (ui.js), so nobody sees a finished number jump back to the start */
+  .js .stats>.rv{animation:none}
+  .js .stats>.rv:not(.now){transition:opacity .2s}
+  .js .stats>.rv:not(.in){opacity:0}
+  @keyframes rise{
+    0%{opacity:0;translate:0 var(--rise);animation-timing-function:cubic-bezier(.25,.62,.35,1)}
+    40%{opacity:1}
+    100%{opacity:1;translate:none}
+  }
+}
+}

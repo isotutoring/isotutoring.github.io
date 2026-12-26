@@ -1,0 +1,138 @@
+/* The Sign-In page for students, families and tutors (account/), on top of base.css and officers.css. */
+/* both descriptions share one spot, so the page keeps its height whichever one shows */
+#glead{display:grid}
+#glead span{grid-area:1/1}
+#glead span:not(.on){visibility:hidden}
+.gfine a{color:var(--accent);text-underline-offset:3px}
+
+/* once you're signed in: your name on the lake, then the page */
+.abody{padding-top:clamp(6px,1.4vw,20px);padding-bottom:96px}
+.asub{max-width:42em;margin:.3rem 0 0;color:var(--ink2);font-size:1.06rem}
+.asub a{color:var(--accent);text-underline-offset:3px}
+
+/* forms */
+.aform{display:grid;gap:26px;max-width:780px;padding:clamp(20px,2.8vw,38px);border-radius:var(--cut-l);background:var(--bg2)}
+.agrid{display:grid;gap:26px}
+.af{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.af>.lab,.af>legend{padding:0;color:var(--ink);font-weight:700;font-size:1.1rem}
+.af>legend{margin-bottom:8px}
+.af small{color:var(--muted);font-size:.96rem;line-height:1.45}
+.af :is(input[type=text],select,textarea){width:100%;min-width:0}
+.af textarea{min-height:104px}
+.atwo{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px}
+.achips{display:flex;flex-wrap:wrap;gap:.45rem}
+.achips.many .chip{min-height:40px;padding-inline:.85rem}
+.aform .chip{background:var(--paper)}
+.aform .chip:hover{background:var(--paper2)}
+.aform .chip[aria-pressed=true]{background:var(--lake)}
+:root[data-theme=dark] .aform .chip[aria-pressed=true]{background:var(--lake3)}
+.acount{justify-self:end;color:var(--muted);font-size:.95rem}
+.aloc{display:grid;gap:10px}
+.aloc .btn{justify-self:start}
+.aloc .or{color:var(--muted)}
+.alocok{margin:0;font-weight:600}
+.alocok:empty{display:none}
+.acheck{display:flex;align-items:flex-start;gap:.7rem;line-height:1.45;cursor:pointer}
+.acheck input{flex:none;width:22px;height:22px;margin:.1rem 0 0;accent-color:var(--accent)}
+.acheck a{color:var(--accent);text-underline-offset:3px}
+.astop{margin:0;padding:15px 17px;border-radius:var(--cut);background:var(--sun);color:var(--on-sun);font-weight:500;line-height:1.5}
+.aerr{margin:0;color:var(--err);font-weight:600}
+.aerr:empty{display:none}
+.abar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.btn.busy{opacity:.7;pointer-events:none}
+
+/* the parts of the page: sessions first, then tutors or the tutor's own card */
+.apart{margin:0 0 clamp(36px,5vw,60px)}
+.astat+.apart{margin-top:clamp(32px,4vw,48px)}
+.apart>h2,.apart section>h2{margin:0;font-size:clamp(1.7rem,3vw,2.5rem)}
+.apart .asub+#mine,.apart h2+.snote:empty+#mine{margin-top:18px}
+.apart+.ahome{margin-top:-20px}
+.snote{margin:.6rem 0 18px;font-weight:600;font-size:1.06rem}
+.snote:empty{margin:0}
+.snote:focus{outline:none}
+
+/* sessions: each with its day, like a page torn off a calendar */
+.apart:not(.ahome) .slist{--w:420px} /* a family's have two buttons, side by side */
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,350px)),1fr));gap:14px;align-items:start;margin:0;padding:0;list-style:none}
+.asess{display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px 16px;align-items:center;padding:18px 20px;border-radius:var(--cut-l);background:var(--bg2)}
+.sday{display:grid;align-content:center;justify-items:center;gap:3px;width:68px;height:70px;border-radius:var(--cut);background:var(--f-math);color:#fff}
+.sday i{font:600 1rem/1 var(--body)}
+.sday b{font:800 1.9rem/1 var(--display)}
+.asess h3{margin:0;font-size:1.24rem}
+.asess h3+p{margin:.15rem 0 0;color:var(--ink2);line-height:1.45}
+.schange{grid-column:1/-1;display:grid;gap:12px}
+.schange .hint,.sask{margin:0}
+.sask{font-weight:600}
+.smove{display:grid;gap:14px}
+.spick{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.slist+.hint{max-width:42em;margin:14px 0 0}
+.stotal{margin:.4rem 0 0;color:var(--accent);font:800 2.7rem/1.1 var(--display)}
+.aprof .slog{grid-template-columns:minmax(0,1fr) auto;gap:.7rem 1.2rem;margin:1rem 0 1.1rem}
+.slog dt{color:var(--ink2)}
+.slog dd{font-weight:600;text-align:right}
+.slog small{display:block;color:var(--muted);font-weight:400}
+.aprof .hint{margin:.4rem 0 0}
+
+/* a family's home: tutors on the left, the map on the right */
+.ahome{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(22px,2.6vw,36px);align-items:start}
+.afilters{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 18px}
+.afilters select{max-width:100%;font-weight:600}
+.afilters .chip{min-height:48px}
+.asec{margin:28px 0 12px;font-size:1.4rem}
+.asec small{margin-left:.45rem;color:var(--muted);font-weight:500;font-size:1.05rem}
+.aside{position:sticky;top:calc(var(--bar) + 20px);display:grid;gap:14px}
+.amap{--shorewater:#58B7D1;--land:#F1EDDC;--onwater:#0F3A52;margin:0;border-radius:var(--cut-l);background:var(--bg2);overflow:hidden}
+:root[data-theme=dark] .amap{--shorewater:#237690;--land:#22313A;--onwater:#EDF3F4}
+.amap svg{display:block;width:100%;height:auto;background:var(--land)}
+.amap figcaption{padding:13px 18px 16px;color:var(--ink2);font-size:.98rem;line-height:1.45}
+.amap .lake{fill:var(--shorewater)}
+.amap .sch{fill:var(--muted);opacity:.5}
+.amap .sch.has{fill:var(--accent);opacity:1}
+.amap .sch.on{fill:var(--accent)}
+.amap .ring{fill:none;stroke:var(--accent);stroke-width:.24}
+.amap .you{fill:var(--t-social)}
+.amap .youring{fill:color-mix(in srgb,var(--t-social) 24%,transparent);stroke:var(--t-social);stroke-width:.1}
+.amap text{fill:var(--ink);font:700 1.05px var(--body);paint-order:stroke;stroke:var(--land);stroke-width:.3px;stroke-linejoin:round}
+.amap text.yl{fill:var(--t-social)}
+.amap text.water{fill:var(--onwater);stroke:none;font-weight:600;font-size:.86px}
+.aprof{padding:20px 22px;border-radius:var(--cut-l);background:var(--bg2)}
+.aprof h2{margin:0 0 .6rem;font-size:1.4rem}
+.apart .aprof h2{font-size:1.4rem}
+.aprof dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .95rem;margin:0 0 1.1rem}
+.aprof dt{color:var(--muted)}
+.aprof dd{margin:0;overflow-wrap:anywhere}
+.aprof .tbusy{margin:0 0 1.1rem;line-height:1.45}
+.aconf{display:grid;gap:.7rem;margin-top:.9rem;padding:14px 16px;border-radius:var(--cut);background:color-mix(in srgb,var(--err) 15%,var(--paper))}
+.aconf p{margin:0;line-height:1.45}
+
+/* a tutor's home */
+.astat{display:flex;align-items:flex-start;gap:.9rem;max-width:780px;margin:0 0 24px;padding:18px 20px;border-radius:var(--cut-l);background:var(--bg2)}
+.astat .dot{flex:none;width:15px;height:15px;margin-top:.35rem;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--sc,var(--muted))}
+.astat p{margin:0;line-height:1.5}
+.astat b{display:block;margin-bottom:.1rem;font-weight:700;font-size:1.2rem}
+.atut{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(22px,2.6vw,36px);align-items:start}
+.atut .lab{margin:0 0 .6rem;font-weight:700;font-size:1.2rem}
+@media (min-width:961px){.atut .aprof{margin-top:2.45rem}} /* level with the card, which has a line above it */
+
+@media (max-width:960px){
+  .ahome,.atut{grid-template-columns:minmax(0,1fr)}
+  /* one column: the map first, then the tutors, then the profile */
+  .aside{display:contents}
+  .aside .amap{order:-1}
+}
+@media (max-width:520px){
+  .schange .abar .btn{flex:1 1 100%}
+  .spick{grid-template-columns:minmax(0,1fr)}
+  .atwo{grid-template-columns:minmax(0,1fr) 112px}
+  .afilters select{flex:1 1 100%}
+}
+@media (max-width:389px){
+  /* a label above what it says, so an email or a school isn't broken up */
+  .aprof dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .aprof dd+dt{margin-top:.45rem}
+  .aprof .slog{grid-template-columns:minmax(0,1fr);gap:0}
+  .aprof .slog dd{text-align:left}
+  .aprof .slog small{display:inline;margin-left:.6rem}
+  .asess select{padding:.5rem 1.8rem .5rem .75rem;background-position:right .6rem center;font-size:.96rem}
+}
+@media (max-width:319px){.aform{padding-inline:15px}}

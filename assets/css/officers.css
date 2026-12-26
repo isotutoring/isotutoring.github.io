@@ -1,0 +1,409 @@
+/* The sign-in pages (account/ and officers/) and the officers' dashboard, on top of base.css: the same lake and lettering as the site.
+   The dashboard is a place to work, so it has the menu bar but no lake. */
+:root{
+  --top:var(--bar);
+  /* a status is also written in its color, so at night these are lighter than the posters */
+  --t-english:var(--f-english);--t-social:var(--f-social);--t-languages:var(--f-languages);--t-science:var(--f-science);--t-testprep:var(--f-testprep);
+  --card:var(--paper); /* what lies on a block. On small screens the block goes away, and this is one itself */
+}
+:root[data-theme=dark]{--t-english:#F2A07F;--t-social:#F0A0AB;--t-languages:#C3ABEA;--t-science:#74CFAB;--t-testprep:#B2C2CB}
+
+/* each status has a color of its own */
+.s-Open{--sc:var(--ink)}.s-New{--sc:var(--accent)}.s-Contacted{--sc:var(--t-english)}.s-Matched{--sc:var(--t-science)}.s-Done{--sc:var(--t-testprep)}.s-Other{--sc:var(--t-languages)}.s-Cancelled{--sc:color-mix(in srgb,var(--err) 78%,var(--muted))}
+
+body{min-height:100dvh}
+html.dopen{overflow:hidden}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+button,input,textarea,select{font-family:var(--body)}
+[hidden]{display:none!important}
+h1:focus{outline:none}
+
+/* ---------- the menu bar ---------- */
+.otop{position:sticky;top:0;z-index:40;gap:.8rem}
+.otag{font-weight:600;font-size:1.06rem;opacity:.92}
+.otools{display:flex;align-items:center;gap:.3rem;margin-left:auto}
+.osync{margin:0 .4rem 0 0;font-size:.95rem;opacity:.85;white-space:nowrap}
+.obtn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);cursor:pointer;transition:background .16s}
+.obtn:hover{background:var(--bg3)}
+.obtn .ic{width:20px;height:20px}
+.obtn.wide{display:inline-flex;align-items:center;gap:.45rem;width:auto;padding:0 1rem;font:600 1rem var(--body);white-space:nowrap}
+.otop .obtn{background:none;color:inherit}
+.otop .obtn.wide{margin-left:.35rem;background:rgba(255,255,255,.15)}
+.otop .obtn:hover{background:rgba(255,255,255,.15)}
+.otop .obtn.wide:hover{background:rgba(255,255,255,.26)}
+#refresh.spin .ic{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ome{display:flex;align-items:center;gap:.6rem;padding-left:.35rem}
+.oav{display:grid;place-items:center;flex:none;width:40px;height:39px;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--sun);color:var(--on-sun);font:700 1rem/1 var(--body)}
+.oname{max-width:16ch;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px){.osync,.oname{display:none}}
+@media (max-width:560px){.otag{display:none}.otop .obtn.wide{justify-content:center;width:44px;margin:0;padding:0;background:none}.otop .obtn.wide span{display:none}.oav{display:none}}
+
+/* ---------- the top of a page: its name on the lake, as on the rest of the site ---------- */
+:is(.gate,.app) .phead{padding-top:clamp(24px,4.4vw,64px)}
+:is(.gate,.app) .phead h1{font-size:clamp(2.2rem,5.4vw,4.6rem)}
+.phead .seg{margin-bottom:clamp(18px,2.2vw,32px)}
+:root .phead .chip{background:rgba(255,255,255,.17);color:var(--on-lake)}
+:root .phead .chip:hover{background:rgba(255,255,255,.28)}
+:root .phead .chip[aria-pressed=true]{background:var(--on-lake);color:var(--lake)}
+
+/* ---------- signing in: Google's button on the shore ---------- */
+.gland{padding-top:clamp(8px,1.6vw,26px);padding-bottom:72px}
+.grow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem}
+.gbtn{display:flex;align-items:center;min-height:52px}
+.gbtn:empty{display:none}
+/* the button's place is held while Google loads, and Google's stand-in and real button share one spot, so the page never jumps */
+.gwait{display:grid;place-items:center;width:260px;max-width:100%;height:40px;border-radius:999px;background:var(--bg2);color:var(--muted);font-size:.98rem}
+.gbtn>div{display:grid}
+.gbtn>div>*{grid-area:1/1}
+/* Google's button frame is a light page: saying so keeps it see-through at night, instead of a white box around the button */
+.gbtn iframe{color-scheme:light}
+.gmsg{min-height:1.55em;max-width:36em;margin:.7rem 0 0;color:var(--ink2);font-size:1.05rem}
+.gmsg:empty{min-height:0;margin:0}
+.gmsg.err{color:var(--err);font-weight:500}
+.gmsg.ok{color:var(--t-science)}
+.gset{max-width:40em;margin-top:1.4rem}
+.gset h2{margin:0 0 .4rem;font-size:1.6rem}
+.gset p{margin:0 0 .9rem;color:var(--ink2)}
+.gset .gtry{margin:1.1rem 0 .7rem}
+.gfine{max-width:36em;margin:1.5rem 0 0;color:var(--muted);font-size:1rem}
+
+/* ---------- fields, as on the site's own forms ---------- */
+input:not([type=checkbox]),select,textarea{min-height:50px;padding:.55rem 1rem;border:2px solid var(--line2);border-radius:var(--cut);background-color:var(--surface);color:var(--ink);font:500 1.02rem/1.4 var(--body);transition:border-color .16s}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-t)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+select{-webkit-appearance:none;appearance:none;padding-right:2.5rem;background-image:var(--down);background-position:right .95rem center;background-size:15px;background-repeat:no-repeat;text-overflow:ellipsis;cursor:pointer}
+select:disabled{opacity:.6;cursor:default}
+textarea{resize:vertical;line-height:1.5}
+[aria-invalid=true]{border-color:var(--err)!important}
+
+/* ---------- the board ---------- */
+body:has(#board:not([hidden])) .otop{padding-inline:max(var(--gut),calc((100% - 1520px)/2 + var(--gut)))} /* the bar is as wide as the board */
+.board{max-width:1520px;margin:0 auto;padding:clamp(18px,2.6vw,36px) var(--gut) 72px}
+.bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
+.bhead h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+
+/* how many requests have each status. Choose one to see only those */
+.tiles{display:flex;gap:9px;max-width:100%;padding:4px 4px 6px;margin:-4px -4px -6px;overflow-x:auto;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tile{flex:none;display:grid;gap:.3rem;min-width:92px;padding:11px 15px 12px;border:0;border-radius:var(--cut);background:var(--bg2);color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,color .16s}
+.tile .tn{color:var(--sc);font:800 2rem/1 var(--display);transition:color .16s}
+.tile small{font:600 1rem/1.15 var(--body)}
+.tile:hover{background:var(--bg3)}
+.tile[aria-pressed=true]{background:var(--sc);color:var(--bg)}
+.tile[aria-pressed=true] .tn{color:inherit}
+
+/* the row of tools */
+.bbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.search{position:relative;display:flex;align-items:center;flex:1 1 180px;max-width:520px}
+.search .ic{position:absolute;left:15px;width:21px;height:21px;color:var(--muted);pointer-events:none}
+.search input:not([type=checkbox]){width:100%;padding-left:46px}
+.search input::-webkit-search-cancel-button{display:none}
+/* Your Hours, Service Hours and Emails: a name, and what it's set to */
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1rem;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);font:600 1rem var(--body);cursor:pointer;transition:background .16s}
+.pill:hover{background:var(--bg3)}
+.pill .ic{width:19px;height:19px}
+.pill b{font-weight:700;color:var(--t-science)}
+.pill b:empty{display:none}
+.kinds .chip{min-height:46px}
+.hrsbtn{margin-left:auto}
+.hrsbtn b.unset{color:var(--t-english)}
+.alerts b.off{color:var(--muted)}
+
+/* the list, and the request you chose beside it */
+.split{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:22px;align-items:start}
+.lcount{margin:0 0 .55rem .2rem;color:var(--muted)}
+.list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:var(--cut);background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .16s}
+.item:hover{background:var(--bg3)}
+.item[aria-current=true]{background:color-mix(in srgb,var(--sc) 24%,var(--bg))}
+.idot{width:12px;height:12px;margin-top:.4rem;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--sc)}
+.item:is(.s-Done,.s-Cancelled) .idot{background:none;box-shadow:inset 0 0 0 2.5px var(--sc)}
+.imain{display:grid;gap:1px}
+.iname{overflow:hidden;font-weight:700;font-size:1.12rem;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.isub{color:var(--ink2);font-size:.98rem;line-height:1.4}
+.imeta{display:-webkit-box;overflow:hidden;color:var(--muted);font-size:.95rem;line-height:1.4;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.iside{display:grid;justify-items:end;align-content:start;gap:5px}
+.ipill{color:var(--sc);font:700 .98rem/1.3 var(--body);white-space:nowrap}
+.iside time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.item.fresh{animation:fresh 2s var(--ease)}
+@keyframes fresh{from{box-shadow:0 0 0 4px var(--sun)}}
+/* "Soon" and "Past" beside a booking's day */
+.tflag{display:inline-block;margin-left:.4rem;padding:.16rem .5rem;border-radius:var(--cut-s);font:700 .88rem/1.25 var(--body);white-space:nowrap}
+.f-Soon{background:var(--sun);color:var(--on-sun)}
+.f-Past{background:var(--line);color:var(--muted)}
+.empty{padding:38px 22px;border-radius:var(--cut-l);background:var(--bg2);color:var(--muted);font-size:1.05rem;text-align:center}
+
+.detail{position:sticky;top:calc(var(--top) + 16px);max-height:calc(100dvh - var(--top) - 32px);overflow:auto;overscroll-behavior:contain;padding:clamp(22px,2.6vw,34px);border-radius:var(--cut-l);background:var(--bg2);outline:none;container-type:inline-size;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.dempty{display:grid;place-items:center;align-content:center;min-height:340px;color:var(--muted);font-size:1.08rem;text-align:center}
+.dempty p{max-width:24em;margin:0}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;color:var(--muted)}
+.dback{display:none;align-items:center;gap:.4rem;min-height:44px;margin-right:auto;padding:0 1rem 0 .8rem;border:0;border-radius:var(--cut-s);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.dback .ic{width:19px;height:19px}
+.dkind{color:var(--ink);font-weight:700}
+.dname{margin:.5rem 0 .1rem;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;overflow-wrap:anywhere}
+.dsub{margin:0;color:var(--ink2);font-size:1.05rem}
+.dsteps{display:flex;flex-wrap:wrap;gap:8px;margin:1.25rem 0 1.4rem}
+.step{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.05rem;border:0;border-radius:var(--cut-s);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer;transition:background .16s,color .16s}
+.step::before{content:"";width:10px;height:10px;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--sc);transition:background .16s}
+.step:hover{background:color-mix(in srgb,var(--sc) 18%,var(--card))}
+.step[aria-pressed=true]{background:var(--sc);color:var(--bg)}
+.step[aria-pressed=true]::before{background:currentColor}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard{container-type:inline-size;min-width:0;padding:17px 19px 19px;border-radius:var(--cut);background:var(--card)}
+.dcard.full{grid-column:1/-1}
+/* the cards sit side by side only when the panel is roomy, and a narrow card puts each label above its value */
+@container (max-width:720px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:340px){.dcard dl>div{grid-template-columns:minmax(0,1fr);gap:0}}
+.dcard h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .7rem;font-size:1.22rem}
+.dcard h3 .count{color:var(--muted);font-weight:500}
+.dcard dl{display:grid;gap:.5rem;margin:0}
+.dcard dl>div{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:.8rem}
+.dcard dt{color:var(--muted)}
+.dcard dd{margin:0;overflow-wrap:anywhere}
+.item,.dcard dd{text-wrap:pretty} /* no "7" or "PM" alone on a line */
+.dcard dd a{color:var(--accent);text-underline-offset:3px}
+.dcard>.btn{margin-top:1rem}
+.dtext{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.none{color:var(--muted)}
+p.none{margin:0}
+.mini{display:inline-flex;align-items:center;gap:.3rem;min-height:32px;margin-left:.35rem;padding:0 .7rem;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);font:600 .92rem var(--body);vertical-align:middle;cursor:pointer;transition:background .16s}
+.mini:hover{background:var(--bg3)}
+.dcard dd:has(>.mini){display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem}
+.dcard dd>.mini,.dcard dd:has(>.mini)>.tflag{margin-left:0}
+.mini .ic{width:15px;height:15px}
+.drow{display:flex;gap:8px}
+.drow input,.dnote textarea{flex:1;min-width:0}
+.dhint{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.45}
+.log{display:grid;gap:11px;margin:0 0 .2rem;padding:0;list-style:none}
+.log li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+.log li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:10px;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--line2)}
+.log li.ev::before{background:var(--sc,var(--accent))}
+.log li.tu::before{background:var(--t-science)}
+.log li:is(.ev,.tu) .lt{font-weight:600}
+.log .lby{display:block;color:var(--muted);font-size:.92rem}
+.dnote{display:grid;gap:8px;margin-top:1rem}
+.dnote textarea{min-height:82px}
+.dnrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.dnrow .dhint{margin:0}
+.dfoot{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin:1.25rem 0 0;color:var(--muted);font-size:.98rem}
+.dfoot a{color:var(--accent);text-underline-offset:3px}
+
+/* narrower screens: the list fills the page, and a request slides in over it */
+@media (max-width:999px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .detail{--card:var(--bg2);position:fixed;inset:0;z-index:60;max-height:none;padding:16px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--bg);transform:translateX(104%);visibility:hidden;transition:transform .3s var(--flow),visibility 0s .3s}
+  .board.open .detail{transform:none;visibility:visible;transition:transform .4s var(--flow),visibility 0s}
+  .detail .mini{background:var(--paper)}
+  .detail .mini:hover{background:var(--paper2)}
+  .dback{display:inline-flex}
+}
+@media (max-width:680px){
+  .bhead{align-items:flex-start}
+  .tiles{width:100%}
+  .bbar{gap:8px}
+  .bbar .kinds,.bbar .search{flex:1 1 100%;max-width:none}
+  .bbar .kinds{display:flex;flex-wrap:nowrap;gap:6px}
+  .kinds .chip{flex:1 1 auto;justify-content:center;padding:0 .55rem}
+  .bbar .pill{flex:1 1 40%;justify-content:center;gap:.4rem;margin-left:0;padding:0 .6rem;font-size:.96rem;white-space:nowrap}
+  .bbar .pill>*{flex:none}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .dcard dl>div{grid-template-columns:minmax(0,1fr);gap:0}
+  .item{grid-template-columns:auto minmax(0,1fr)}
+  .iside{grid-column:2;grid-row:2;grid-auto-flow:column;justify-content:start;align-items:center;gap:10px}
+}
+@media (max-width:379px){.bbar .pill svg{display:none}.kinds .chip{font-size:.95rem}}
+@media (max-width:349px){.bbar .kinds{flex-wrap:wrap}.kinds .chip{flex:1 1 40%}.bbar .pill{font-size:.92rem}.tile{min-width:84px;padding-inline:12px}}
+@media (max-width:319px){.bbar #hrsbtn{flex-basis:100%}}
+@media (max-width:359px){.drow{flex-wrap:wrap}.drow input{flex:1 1 100%}}
+
+/* the note that says it's made up, and the little messages that confirm what you did */
+.sampleflag{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:.8rem;max-width:calc(100vw - 24px);padding:.45rem .5rem .45rem 1.1rem;border-radius:var(--cut);background:var(--sun);color:var(--on-sun);box-shadow:var(--lift);white-space:nowrap;transform:translateX(-50%)}
+.sampleflag b{font-weight:700}
+.sampleflag .obtn{height:40px;background:rgba(20,38,47,.12);color:inherit}
+.sampleflag .obtn:hover{background:rgba(20,38,47,.2)}
+@media (max-width:620px){.sampleflag span{display:none}}
+/* while it shows, the list and the request leave room for it */
+html.sample .board{padding-bottom:120px}
+html.sample .detail{max-height:calc(100dvh - var(--top) - 96px)}
+@media (max-width:999px){html.sample .detail{max-height:none;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:80;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:.75rem 1.3rem;border-radius:var(--cut);background:var(--ink);color:var(--bg);box-shadow:var(--lift);font-weight:600;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .2s,transform .36s var(--flow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--err);color:var(--bg)}
+
+/* ---------- Your Hours, Tutors and Service Hours ---------- */
+.hdlg{width:min(780px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:var(--cut-l);background:var(--surface);color:var(--ink);box-shadow:var(--lift);overflow:hidden}
+.hdlg{opacity:0;transform:translateY(14px) scale(.985);transition:opacity .16s,transform .16s,display .16s allow-discrete,overlay .16s allow-discrete}
+.hdlg[open]{opacity:1;transform:none;transition:opacity .2s,transform .34s var(--flow),display .16s allow-discrete,overlay .16s allow-discrete}
+.hdlg::backdrop{background:rgba(9,38,54,.62);opacity:0;transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+:root[data-theme=dark] .hdlg::backdrop{background:rgba(3,12,18,.74)}
+.hdlg[open]::backdrop{opacity:1}
+@starting-style{.hdlg[open]{opacity:0;transform:translateY(14px) scale(.985)}.hdlg[open]::backdrop{opacity:0}}
+.hwrap{display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:20px 24px 0}
+.hhead h2{margin:0;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.1;outline:none}
+.hlead{max-width:42em;margin:.5rem 24px 0;color:var(--ink2)}
+.hbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 24px 22px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.hfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:14px 24px calc(16px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.hstate{flex:1 1 220px;margin:0;color:var(--muted)}
+.hstate.err{color:var(--err)}
+.hstate.dirty{color:var(--t-english)}
+.hstate.ok{color:var(--t-science)}
+.hacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.hacts .btn.busy{pointer-events:none;opacity:.7}
+.hsec{margin-top:22px}
+.hsec>h3{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .35rem}
+.hsec>h3[tabindex]{outline:none}
+.hsec>.dhint{margin:0 0 .7rem}
+.hsec>ul+.dhint{margin-top:.6rem}
+.hmsg{margin:16px 0 0;padding:15px 17px;border-radius:var(--cut);background:var(--bg2);color:var(--ink2)}
+.hmsg.err{color:var(--err);font-weight:500}
+/* one row a day: the switch and the day, then its stretches of time, then + for another */
+.hdays{display:grid}
+.hday{display:grid;grid-template-columns:10.5rem minmax(0,1fr) auto;align-items:start;gap:8px 12px;padding:10px 0;border-top:2px solid var(--line)}
+.hday:first-child{border-top:0}
+.hsw{display:flex;align-items:center;gap:.7rem;min-height:46px;font-weight:600;cursor:pointer}
+.hsw input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:46px;height:27px;margin:0;border-radius:14px 13px 14px 13px;background:var(--line2);cursor:pointer;transition:background .16s}
+.hsw input::after{content:"";position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:#fff;transition:transform .22s var(--flow)}
+.hsw input:checked{background:var(--f-science)}
+.hsw input:checked::after{transform:translateX(19px)}
+.hsw input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hranges{display:grid;gap:8px;min-width:0}
+.hrange{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hoffadd input{flex:0 1 11.5rem}
+.hto{color:var(--muted)}
+.hx,.hadd{display:inline-grid;place-items:center;flex:none;padding:0;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);cursor:pointer;transition:background .16s}
+.hx{width:40px;height:40px}
+.hadd{width:46px;height:46px}
+:is(.hx,.hadd):hover{background:var(--bg3)}
+:is(.hx,.hadd) .ic{width:19px;height:19px}
+.hadd:disabled{opacity:.35;cursor:default}
+.hoff{display:flex;align-items:center;min-height:46px;margin:0;color:var(--muted)}
+.hstarts{margin:0;color:var(--muted);font-size:.95rem}
+.hstarts.err{color:var(--err)}
+/* days off */
+.hoffadd{display:flex;flex-wrap:wrap;gap:8px}
+.hoffs{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0 0;padding:0;list-style:none}
+.hoffs li{display:inline-flex;align-items:center;gap:.25rem;min-height:42px;padding:0 .3rem 0 .95rem;border-radius:var(--cut-s);background:var(--bg2);font-weight:500}
+.hoffs .hx{width:32px;height:32px;background:none}
+.hoffs .hx:hover{background:var(--bg3)}
+/* the whole team at a glance */
+.hteam{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.hteam li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:.2rem 1rem;padding:11px 16px;border-radius:var(--cut);background:var(--bg2)}
+.hteam b{overflow-wrap:anywhere}
+.hteam .you{margin-left:.45rem;padding:.12rem .5rem;border-radius:var(--cut-s);background:var(--sun);color:var(--on-sun);font:700 .88rem/1.25 var(--body)}
+.hteam span.hsum{color:var(--ink2)}
+.hteam .none{color:var(--muted)}
+@media (max-width:640px){
+  .hdlg{width:100%;height:100%;max-height:none;margin:0;border-radius:0}
+  .hwrap{height:100%;max-height:none}
+  .hhead{padding:16px var(--gut) 10px}
+  .hlead{margin:0 var(--gut)}
+  .hbody{padding:4px var(--gut) 22px}
+  .hfoot{padding:12px var(--gut) calc(14px + env(safe-area-inset-bottom,0px))}
+  .hday{grid-template-columns:minmax(0,1fr) auto}
+  .hranges{grid-column:1/-1;grid-row:2}
+  .hranges:has(.hoff){display:none}
+  .hrange select{flex:1 1 7.5rem}
+  .hteam li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:349px){.hrange select{padding:.5rem 1.9rem .5rem .8rem;background-position:right .7rem center}}
+/* on a small screen the whole box scrolls, and only its title and its buttons stay put */
+@media (max-width:640px),(max-height:560px){
+  .hwrap{overflow:auto;overscroll-behavior:contain;scroll-padding:84px 0 100px}
+  .hwrap>*{flex:none}
+  .hhead,.hfoot{position:sticky;z-index:2;background:var(--surface)}
+  .hhead{top:0;padding-bottom:10px}
+  .hfoot{bottom:0}
+  .hlead{margin-top:0}
+  .hbody{flex:1 0 auto;overflow:visible}
+}
+
+/* cancelling a booking asks first, since the family is emailed */
+.dconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-.4rem 0 1.3rem;padding:13px 15px;border-radius:var(--cut);background:color-mix(in srgb,var(--err) 15%,var(--card))}
+.dconfirm p{flex:1 1 220px;margin:0}
+/* what we emailed the family */
+.dmails{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.dmails span{color:var(--muted)}
+/* moving a booking to another day or time */
+.dmove{display:grid;gap:8px;margin-top:1rem;padding-top:.9rem;border-top:2px solid var(--line)}
+.dmt{margin:0;font-weight:700}
+.dmrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dmove input{flex:1 1 150px;min-width:0}
+.dmove select{flex:1 1 225px;min-width:0} /* room for its longest line, or a row of its own */
+.dmove .dhint{margin:0}
+.dhint.err{color:var(--err)}
+.dmove .btn.busy,.sadd .btn.busy{pointer-events:none;opacity:.7}
+/* the Emails box: what ISO sends, and to whom */
+.epop{position:fixed;inset:auto;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:0;padding:18px 20px 16px;overflow:auto;border:0;border-radius:var(--cut-l);background:var(--surface);color:var(--ink);box-shadow:var(--lift)}
+.epop h2{margin:0 0 .35rem;font-size:1.5rem}
+.esw{align-items:flex-start;padding:11px 0;border-top:2px solid var(--line)}
+.esw input{margin-top:1px}
+.esw span{display:grid;gap:2px}
+.esw small{color:var(--muted);font-size:.95rem;font-weight:400;line-height:1.4}
+.estate:empty{display:none}
+.estate p{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.45}
+/* Service Hours */
+input[type=date]{-webkit-appearance:none;appearance:none} /* or iPhones make it wider than its place */
+input::-webkit-date-and-time-value{margin:0;text-align:left}
+@supports (-webkit-touch-callout:none){input[type=date]{padding-right:2.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238F8F95' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5.5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10.5h16M8.5 3.5v4M15.5 3.5v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;background-size:18px}} /* iPhones show no calendar mark of their own */
+.sbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stot li{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:379px){.stot li{grid-template-columns:minmax(0,1fr)}}
+.sadd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 6.5rem;gap:10px;align-items:end}
+.sf{display:grid;gap:4px;min-width:0;color:var(--ink2);font-weight:500;font-size:.98rem}
+.sf input:not([type=checkbox]){width:100%}
+.sf.swhat{grid-column:1/-1}
+.sadd .btn{justify-self:start}
+.slog{display:grid;margin:0;padding:0;list-style:none}
+.slog li{display:grid;grid-template-columns:4.8rem minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-height:58px;padding:8px 0;border-top:2px solid var(--line)}
+.slog li:first-child{border-top:0}
+.slog .sd{color:var(--muted);font-weight:500}
+.slog .sx{display:grid;gap:1px;min-width:0}
+.slog .sx b{overflow-wrap:anywhere}
+.slog small{color:var(--muted);font-size:.95rem}
+.slog .sconf{display:inline-flex;gap:2px}
+@media (max-width:640px){.sadd{grid-template-columns:minmax(0,1fr) 6.5rem}.sf.st{grid-column:1/-1}}
+/* the page printed from Service Hours */
+.printout{display:none}
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  body>*:not(.printout){display:none!important}
+  .printout{display:block;color:#000;font:11pt/1.45 var(--body)}
+  .printout h1{margin:0 0 4pt;font:700 20pt/1.2 var(--display)}
+  .printout h2{margin:18pt 0 6pt;font:700 13pt/1.2 var(--display)}
+  .printout .pmeta{margin:0 0 12pt;color:#444}
+  .printout table{width:100%;border-collapse:collapse}
+  .printout th,.printout td{padding:4pt 6pt;border-bottom:.5pt solid #999;text-align:left;vertical-align:top}
+  .printout th{border-bottom:1pt solid #000;font-weight:700}
+  .printout td:first-child{white-space:nowrap}
+  .printout .psign{margin-top:30pt}
+  .printout .pfoot{margin-top:18pt;color:#666;font-size:9pt}
+}
+
+/* Tutors: new tutor cards wait for an officer, who lists or verifies them for the website */
+.tutbtn .vbadge{width:1.15em;height:1.15em}
+#tutv.wait{color:var(--t-english)}
+.tseg{margin:14px 0 4px}
+.tseg .tn{margin-left:.3rem;opacity:.7}
+.tutlist{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.tutrow{display:grid;gap:.65rem;padding:17px 19px;border-radius:var(--cut-l);background:var(--bg2)}
+.tutrow[data-st=Waiting]{box-shadow:inset 0 0 0 3px var(--sun)}
+.tuthead{display:flex;align-items:center;gap:.75rem;min-width:0}
+.tutwho{min-width:0}
+.tutname{display:flex;align-items:center;gap:.35rem;margin:0;font-weight:700;font-size:1.12rem;line-height:1.25}
+.tutsub{margin:.1rem 0 0;color:var(--muted);line-height:1.35}
+.tutst{margin-left:auto;padding:.2rem .65rem;border-radius:var(--cut-s);background:var(--paper);font-weight:600;font-size:.95rem;text-align:right}
+.tutrow[data-st=Waiting] .tutst{background:var(--sun);color:var(--on-sun)}
+.tutpriv{display:flex;flex-wrap:wrap;gap:.2rem .9rem;padding:.6rem .85rem;border-radius:var(--cut);background:var(--paper);color:var(--ink2)}
+.tutpriv a{min-width:0;color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.tutfacts{display:grid;gap:.15rem}
+.tfact{margin:0;color:var(--ink2);line-height:1.45}
+.tfact b{font-weight:700}
+.tutbio{margin:0;line-height:1.5}
+.tutby{margin:0;color:var(--muted);font-size:.95rem}
+.tutrow .chip{background:var(--paper)}
+.tutrow .chip:hover{background:var(--paper2)}
+.tutrow .chip[aria-pressed=true]{background:var(--lake)}
+:root[data-theme=dark] .tutrow .chip[aria-pressed=true]{background:var(--lake3)}
+@media (max-width:560px){.tuthead{flex-wrap:wrap}.tutst{margin-left:0}}

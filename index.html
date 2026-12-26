@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/shantell-sans.woff2" crossorigin>
+<title>ISO – Isthmus Student Organization</title>
+<meta name="description" content="Free one-on-one tutoring for K–12 students in the Madison area, from student tutors in Humanities and STEM, in person or online.">
+<!-- The card shown when someone shares a link to the site. Most apps only show a picture from a full address, so og:url and
+     og:image hold the site's own. If the address changes, change it in both (backend/README.md, "Link Preview"). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ISO">
+<meta property="og:title" content="ISO – Isthmus Student Organization">
+<meta property="og:description" content="Free one-on-one tutoring for K–12 students in the Madison area, from student tutors in Humanities and STEM, in person or online.">
+<meta property="og:url" content="https://isotutoring.github.io/">
+<meta property="og:image" content="https://isotutoring.github.io/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The ISO logo above a lake shore, with the words: Free one-on-one tutoring for K–12 students in the Madison area.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17658F">
+<link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="assets/css/base.css?v=144">
+<link rel="stylesheet" href="assets/css/sections.css?v=144">
+<link rel="stylesheet" href="assets/css/pages.css?v=144">
+<link rel="stylesheet" href="assets/css/map.css?v=144">
+<link rel="stylesheet" href="assets/css/search.css?v=144">
+<link rel="stylesheet" href="assets/css/tutors.css?v=144">
+<link rel="stylesheet" href="assets/css/flow.css?v=144">
+<script>
+/* Before anything is drawn: daylight, or the night look if it was chosen here before, and the page this address asks for (base.css shows it from data-first),
+   so the first thing on screen is already the right page. It waits for the lettering, but never more than about a second, so the words don't
+   change shape once they're up. ui.js takes over from here; if it never arrives, the page still opens. */
+(function(d){
+  var t="";try{t=localStorage.getItem("msto-theme")}catch(e){}
+  d.setAttribute("data-theme",t==="dark"?"dark":"light");
+  var p=location.hash.slice(1),f=document.fonts,go=function(){d.classList.remove("wait")};
+  d.setAttribute("data-first",/^(home|mission|team|tutors|resources|book|map|faq|safety|news|terms|privacy|contact)$/.test(p)?p:"home");
+  if(f&&f.load&&window.Promise){d.classList.add("wait");setTimeout(go,1200);f.load('600 20px "Shantell Sans"').then(go,go)}
+  setTimeout(function(){d.classList.add("ready")},5000);
+})(document.documentElement);
+</script>
+<script src="assets/js/data.js?v=144" defer blocking="render"></script>
+<script src="assets/js/ui.js?v=144" defer blocking="render"></script>
+<script src="assets/js/features.js?v=144" defer blocking="render"></script>
+<script src="assets/js/tutors.js?v=144" defer blocking="render"></script>
+<script src="assets/js/search.js?v=144" defer blocking="render"></script>
+<script src="assets/js/press.js?v=144" defer></script>
+<script src="assets/js/table.js?v=144" defer></script>
+<noscript><style>.page{display:block!important}.foot{visibility:visible!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 740 352"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.9 105.8V344.9H65.2V105.8ZM102.8 306.3C138.7 339.2 176.4 349.6 224.4 349.6C270.8 349.6 340.7 329.7 340.7 272.6C340.7 186 176.6 207.2 176.6 168.5C176.6 149.1 208.3 146.1 222.3 146.1C251.9 146.1 274.7 154.6 300 169.1L327 130.7C294.9 109.8 260.8 99.7 222.5 99.7C206.9 99.7 190 101.4 175.2 106.1C143.4 116.2 116 141.8 116 176.9C116 264.2 279.6 236.9 279.6 278.1C279.6 298.4 244.5 303 229.6 303C191.3 303 165 291.5 134.5 269.5ZM492 84.2L485.6 103.8C469.1 107.5 453.8 111 438.4 118.5C394.7 139.8 364.9 180.2 364.9 229.7C364.9 308.3 436.5 351 508.1 351C564.7 351 620 326.3 645.4 273.3C652.4 258.6 656.3 242.5 656.3 226.1C656.3 199.2 649.3 181.7 634.7 159.6L639.3 112.6C607.5 90.1 567.3 79.1 528.5 79.1C514.2 79.1 505.7 80.7 492 84.2ZM512 146.2C557.8 146.2 597 177.9 597 225.5C597 274.6 555.9 305 509.4 305C465.3 305 424.6 275.1 424.6 228.5C424.6 180.4 465.4 146.2 512 146.2ZM410.4 56L480.5 88.4L485.1 76.3C502.3 71.3 511.8 69.5 529.8 69.5C570.5 69.5 618.3 81.7 649.7 108.3L704 90.3V140.3A12.6 11.4 0 0 0 701.7 160L693.3 231.6Q692.9 234.9 696.2 234.9H727.6Q730.9 234.9 730.4 231.6L716.4 160A12.6 11.4 0 0 0 714.1 140.3V86.8L738.9 78.1L568.4 1.1Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12.4 19.6 12M13.2 5.4 20 12l-6.4 6.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12.4 4.4 12M10.8 5.4 4 12l6.4 6.8"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7.4M9 7l8.2.2-.2 8.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 1.4 15.41 3.78 19.5 4.5 20.22 8.59 22.6 12 20.22 15.41 19.5 19.5 15.41 20.22 12 22.6 8.59 20.22 4.5 19.5 3.78 15.41 1.4 12 3.78 8.59 4.5 4.5 8.59 3.78Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.9 12.3 2.75 2.7 5.45-5.6" fill="none" stroke="var(--seal,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<!-- Lake Mendota's shore (m) and Lake Monona's (n) along the Isthmus, from OpenStreetMap (© OpenStreetMap contributors), turned so Mendota is at the
+     top and made flatter: the shallows (1), a deeper band (2) and the deep (3). -->
+  <symbol id="m1" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-14 -60L-14 72.8L14.8 87.2L27.4 91.9L45.7 97.1L65.8 101.5L98.6 107.7L117.4 111.7L132.6 115.6L140.8 118.7L146.6 122.5L157.7 128.2L174.5 134.7L184.6 138L263.2 160.9L279.4 165.9L312.2 177.5L321.8 180.4L350.2 187.1L368.4 190.3L389.9 193.3L400.3 194.3L423.8 195.7L451.9 196.6L514.4 197.5L548.7 198.8L581.4 200.6L591.5 200.8L597.3 200.6L602.1 200L606.3 200L612 200.8L627.8 204.7L636.4 206.3L648.6 207.9L683.2 210.5L698.1 211L714.6 211.1L729.2 210.6L764.7 208.2L797.2 204.7L847.4 198.1L878.3 194.6L896.6 193.8L924.5 193.6L944 192.5L958.8 190.4L979.5 186.6L1026.2 176.2L1057.1 170L1103.4 162.7L1116 160.3L1117.6 159.6L1121.9 159.6L1130.1 161.3L1136.5 162L1143.5 160.7L1145.3 160.7L1150.5 162.1L1154.4 162.3L1173.4 161.8L1186.6 160.7L1201 158.9L1205.2 158.2L1211.3 156.4L1234.7 153.5L1240.8 151.9L1245.9 150.2L1252.8 147.1L1255.8 145.2L1256.3 143.2L1254.3 141.6L1248.8 139.6L1248.1 137.7L1251.7 134.7L1258.9 131.4L1273.7 125.9L1284 122.5L1295.6 119.3L1306 117.1L1331.5 112.3L1343.6 109.5L1370.4 102.1L1382 99.4L1395.6 97.1L1408.3 95.7L1437.6 93.3L1445.7 92L1449.7 90.7L1454 86.6L1454 -60Z"/></symbol>
+  <symbol id="m2" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-20 -60L-20 50.8C-18.3 51 -13.3 50.9 -10 51.7C-6.7 52.4 -6.7 52.2 0 55.3C6.7 58.4 23.3 67.1 30 70.2C36.7 73.4 21.7 70.4 40 74.3C58.3 78.2 121.7 89.5 140 93.5C158.3 97.6 146.7 96.6 150 98.5C153.3 100.4 156.7 103.1 160 105C163.3 106.9 165 107.6 170 109.7C175 111.7 171.7 111.6 190 117.1C208.3 122.6 258.3 136 280 142.7C301.7 149.4 306.7 153.1 320 157.2C333.3 161.2 346.7 164.3 360 166.9C373.3 169.4 386.7 171.2 400 172.5C413.3 173.8 418.3 174 440 174.6C461.7 175.1 505 174.8 530 175.6C555 176.4 576.7 178.9 590 179.2C603.3 179.5 601.7 176.5 610 177.5C618.3 178.5 623.3 183.2 640 185.3C656.7 187.3 688.3 189.6 710 189.8C731.7 189.9 741.7 189.1 770 186.1C798.3 183.2 855 174.6 880 172.2C905 169.8 910 172.1 920 171.8C930 171.6 935 171.3 940 170.9C945 170.6 943.3 170.8 950 169.7C956.7 168.6 965 167.4 980 164.2C995 161 1020 154.4 1040 150.5C1060 146.6 1086.7 143.3 1100 141C1113.3 138.8 1115 137.4 1120 137C1125 136.6 1125 138.4 1130 138.7C1135 139.1 1145 139 1150 139.2C1155 139.5 1156.7 140.2 1160 140.3C1163.3 140.4 1163.3 140.6 1170 140.1C1176.7 139.5 1193.3 137.9 1200 136.9C1206.7 136 1205 135 1210 134.2C1215 133.4 1225 133.1 1230 132.2C1235 131.3 1236.7 132 1240 128.8C1243.3 125.5 1246.7 116.1 1250 112.6C1253.3 109 1255 109.6 1260 107.6C1265 105.5 1275 101.7 1280 100.1C1285 98.4 1281.7 99.2 1290 97.6C1298.3 96 1315 94.1 1330 90.6C1345 87.1 1370 79.2 1380 76.6C1390 74 1381.7 75.7 1390 75C1398.3 74.2 1421.7 72.9 1430 72.1C1438.3 71.2 1436.7 71.2 1440 70.1C1443.3 69 1446.7 66.4 1450 65.5C1453.3 64.5 1458.3 64.8 1460 64.6L1460 -60Z"/></symbol>
+  <symbol id="m3" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" overflow="visible"><path fill="currentColor" d="M-20 -420L-20 18.8C-18.3 18.9 -13.3 18.8 -10 19.2C-6.7 19.6 -3.3 20.3 0 21.2C3.3 22.1 3.3 21.5 10 24.5C16.7 27.6 33.3 36.3 40 39.4C46.7 42.6 33.3 40.1 50 43.6C66.7 47.1 123.3 57.4 140 60.6C156.7 63.9 146.7 62 150 63.1C153.3 64.2 155 64.4 160 67.1C165 69.8 173.3 75.9 180 79.2C186.7 82.4 181.7 81.1 200 86.6C218.3 92.1 268.3 105.5 290 112.2C311.7 118.9 318.3 123.1 330 126.8C341.7 130.4 348.3 131.9 360 134.1C371.7 136.4 386.7 139 400 140.4C413.3 141.8 418.3 142 440 142.5C461.7 143.1 505 142.8 530 143.6C555 144.3 576.7 146.8 590 147.1C603.3 147.4 605 145.5 610 145.4C615 145.4 613.3 145.3 620 146.7C626.7 148.2 635 152.4 650 154.2C665 156 690 157.8 710 157.7C730 157.7 741.7 156.8 770 153.9C798.3 150.9 855 142.3 880 140C905 137.7 910 140 920 139.8C930 139.7 931.7 139.9 940 138.9C948.3 137.8 953.3 137.1 970 133.6C986.7 130 1018.3 122 1040 117.8C1061.7 113.7 1088.3 110.6 1100 108.6C1111.7 106.6 1106.7 106.5 1110 105.9C1113.3 105.3 1113.3 104.8 1120 105C1126.7 105.1 1143.3 106.2 1150 106.7C1156.7 107.3 1156.7 108.1 1160 108.3C1163.3 108.5 1165 108.4 1170 108C1175 107.6 1185 106.7 1190 105.9C1195 105.1 1196.7 104.1 1200 103.4C1203.3 102.8 1206.7 102.9 1210 102C1213.3 101.1 1216.7 100.6 1220 98.2C1223.3 95.8 1226.7 90.4 1230 87.6C1233.3 84.7 1233.3 84.1 1240 81.2C1246.7 78.2 1263.3 72.1 1270 69.7C1276.7 67.3 1270 68.9 1280 66.9C1290 64.9 1313.3 61.4 1330 57.5C1346.7 53.6 1365 46.6 1380 43.8C1395 41 1411.7 41.5 1420 40.7C1428.3 39.9 1426.7 40.2 1430 39.2C1433.3 38.3 1436.7 36.1 1440 35C1443.3 34 1446.7 33.4 1450 33C1453.3 32.5 1458.3 32.7 1460 32.6L1460 -420Z"/></symbol>
+  <symbol id="n1" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMin slice" overflow="visible"><path fill="currentColor" d="M-14 240L-14 66L14.9 66L33.2 65.4L66.1 62.2L117.7 49L137.4 45L164.1 41L192.1 37.9L236.7 33.9L266.5 30.6L297.7 26.1L323.6 21.5L379.2 10.1L397.7 7.2L409.8 6L432 6.4L444.5 7.5L476.6 11.9L502.4 14.4L512.8 14.8L526.5 14.6L536.7 15.4L549.2 17.4L561.2 20.2L579.3 25.4L592.4 28.7L607.7 31.7L621.8 34L642.6 36.7L670.4 39.5L706 41.3L718.7 42.4L723.4 43.2L730.2 43.5L742.7 43.4L785.3 41.7L802.9 41.4L820.6 41.7L834.6 42.7L852.7 44.8L867.5 45.6L887.2 45.8L907.6 45.1L939.7 43.4L959.4 41.8L977.5 39.3L990.1 36.5L1004 31.8L1014.9 29.1L1028.7 26.9L1042.4 25.6L1063.7 24.6L1078.2 23.5L1093.8 21.6L1107.3 19.4L1125.9 15.5L1138.7 13.7L1152.5 12.7L1164.5 12.8L1181 14.1L1193.8 15.8L1209.8 18.6L1225.6 22.1L1249.7 27.9L1266.5 33L1285.2 39.9L1301.8 47.3L1325.4 59.1L1343.2 66.9L1365.1 74.8L1386.4 81.3L1454 99L1460 240Z"/></symbol>
+  <symbol id="n2" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMin slice" overflow="visible"><path fill="currentColor" d="M-20 240L-20 88C-11.7 88 15 88.6 30 87.9C45 87.2 50 87.9 70 83.9C90 79.8 113.3 69.2 150 63.8C186.7 58.3 248.3 56.9 290 51C331.7 45 376.7 31.9 400 28C423.3 24.2 413.3 26.4 430 27.9C446.7 29.4 481.7 35.4 500 36.9C518.3 38.4 525 34.5 540 36.9C555 39.3 580 48.6 590 51.4C600 54.1 588.3 51.7 600 53.4C611.7 55 641.7 59.4 660 61.1C678.3 62.7 698.3 62.5 710 63.3C721.7 64.2 713.3 66.1 730 65.9C746.7 65.8 795 63.1 810 62.6C825 62.2 810 62.1 820 63.1C830 64.1 845 68.8 870 68.9C895 69 951.7 64.8 970 63.8C988.3 62.8 971.7 65.2 980 62.8C988.3 60.4 1011.7 52 1020 49.6C1028.3 47.2 1018.3 48.9 1030 48.2C1041.7 47.5 1071.7 47.4 1090 45.3C1108.3 43.1 1130 37 1140 35.1C1150 33.2 1141.7 33.4 1150 33.7C1158.3 34 1181.7 36.1 1190 36.9C1198.3 37.7 1188.3 35.7 1200 38.4C1211.7 41.1 1248.3 50.2 1260 53.1C1271.7 56 1256.7 49.6 1270 56C1283.3 62.3 1326.7 84.5 1340 91C1353.3 97.4 1333.3 90 1350 94.5C1366.7 99 1423.3 113.7 1440 118C1456.7 122.4 1446.7 119.9 1450 120.4C1453.3 120.9 1458.3 120.9 1460 121L1460 240Z"/></symbol>
+  <symbol id="n3" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMin slice" overflow="visible"><path fill="currentColor" d="M-20 240L-20 120C-11.7 120 15 120.6 30 120C45 119.3 61.7 116.9 70 116.1C78.3 115.2 76.7 115.3 80 114.6C83.3 113.9 78.3 115.2 90 112.1C101.7 109.1 116.7 101.1 150 96.3C183.3 91.5 248.3 89.4 290 83.4C331.7 77.4 376.7 64.3 400 60.4C423.3 56.5 415 58.6 430 60C445 61.3 478.3 66.8 490 68.3C501.7 69.8 493.3 68.9 500 68.9C506.7 69 523.3 68.4 530 68.6C536.7 68.8 530 67.7 540 70.3C550 72.9 570 80.4 590 84.3C610 88.1 641.7 91.5 660 93.3C678.3 95.1 688.3 94.2 700 95C711.7 95.8 711.7 98 730 98C748.3 97.9 786.7 94.2 810 94.7C833.3 95.2 841.7 100.9 870 100.9C898.3 101 960 96.4 980 95.1C1000 93.8 981.7 95.8 990 93.3C998.3 90.9 1013.3 82.9 1030 80.2C1046.7 77.6 1078.3 78.1 1090 77.4C1101.7 76.7 1090 77.9 1100 76C1110 74.1 1135 67 1150 65.8C1165 64.6 1173.3 66 1190 69C1206.7 72 1238.3 80.6 1250 83.6C1261.7 86.6 1248.3 81.2 1260 86.7C1271.7 92.3 1308.3 111 1320 116.8C1331.7 122.6 1326.7 120.2 1330 121.6C1333.3 122.9 1321.7 120 1340 124.9C1358.3 129.8 1421.7 146.5 1440 151.2C1458.3 155.8 1446.7 152.4 1450 152.7C1453.3 153 1458.3 153 1460 153L1460 240Z"/></symbol>
+<!-- the State Capitol, which stands between the two lakes: the walls and the dome, the columns and windows, and the gold statue on top. It lies in the
+     same box as Lake Monona's shore, so the two always fit -->
+  <symbol id="capitol" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMin slice" overflow="visible"><path class="wall" d="M797 87V28.4L804 22.4L811 28.2L837.4 27.8V17.6L840.2 17.4V13.4L843.2 13.2V-4.6L841 -5V-8.2L844.6 -8.6V-12C844.2 -24.5 850.4 -33.6 857.6 -37L858.8 -37.6V-44L857.8 -44.6C858.8 -48 860.6 -49.6 862 -51C863.4 -49.6 865.2 -48 866.2 -44.6L865.2 -44V-37.6L866.4 -37C873.6 -33.6 879.8 -24.5 879.4 -12V-8.6L883 -8.2V-5L880.8 -4.6V13.2L883.8 13.4V17.4L886.6 17.6V27.8L913 28.2L920 22.4L927 28.4V87Z"/><path class="cuts" d="M849.6 8.2V-.4M855.8 8.2V-.4M862 8.2V-.4M868.2 8.2V-.4M874.4 8.2V-.4M851.2 43V31M858.4 43V31M865.6 43V31M872.8 43V31M819.5 41V34.6M828.5 41V34.6M895.5 41V34.6M904.5 41V34.6M804 41V32M920 41V32M842.6 25.4L862 15.4L881.4 25.4M851.4 -15.4C851.6 -23 853.4 -28.4 856.6 -32.4M862 -15.4V-33M872.6 -15.4C872.4 -23 870.6 -28.4 867.4 -32.4"/><path class="lady" d="M859.9 -50.6C860.3 -53.4 860.5 -55.6 860.5 -57C860.5 -58 860.9 -58.3 861.4 -58.5C860.3 -59.4 860.7 -61.7 862.2 -61.7C863.7 -61.7 864 -59.5 863 -58.6L867.3 -60.4L867.9 -58.8L863.7 -56C863.6 -54.4 863.8 -52.4 864.1 -50.6Z"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 48 48"><path class="hull" d="M5.6 33.4H42.6C41.2 39 37.4 41.6 31.8 41.6H16.8C11.4 41.6 7.4 39 5.6 33.4Z"/><path class="sail" d="M25.8 5.4C33 12 37.4 20.4 38.4 30.6L25.8 30.2ZM22.6 10.8C19.6 18.4 15.2 25 9.4 30L22.6 30.2Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r=".55" fill="currentColor"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.2 10.6v5.9M8.2 7.7v.1M11.6 16.5v-5.9M11.6 13.3c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.3"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="site" id="site">
+  <a class="brand" href="#home" aria-label="ISO home"><svg class="logo" viewBox="0 0 740 352" aria-hidden="true"><use href="#i-logo"/></svg></a>
+  <nav class="nav" aria-label="Main">
+    <ul id="navlist">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#mission" data-nav="mission">Mission</a></li>
+      <li><a href="#team" data-nav="team">Team</a></li>
+      <li><a href="#tutors" data-nav="tutors">Tutors</a></li>
+      <li><a href="#resources" data-nav="resources">Resources</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+      <li class="more" id="more">
+        <button type="button" class="navbtn" id="morebtn" aria-expanded="false" aria-controls="moremenu">More<span class="chev" aria-hidden="true"></span></button>
+        <ul class="menu" id="moremenu">
+          <li><a href="#map" data-nav="map">Map</a></li>
+          <li><a href="#faq" data-nav="faq">FAQ</a></li>
+          <li><a href="#safety" data-nav="safety">Safety &amp; Expectations</a></li>
+          <li><a href="#news" data-nav="news">News &amp; Events</a></li>
+          <li><a href="#terms" data-nav="terms">Terms and Conditions</a></li>
+          <li><a href="#privacy" data-nav="privacy">Privacy</a></li>
+          <li class="mofc"><a href="account/?as=student">Student Sign-In</a></li>
+          <li class="mofc"><a href="account/?as=tutor">Tutor Sign-In</a></li>
+          <li class="mofc"><a href="officers/">Officer Sign-In</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <button type="button" class="kbtn" id="kbtn" aria-label="Search the site" aria-haspopup="dialog" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+  <button type="button" class="themebtn" id="themebtn" aria-label="Switch to dark mode" aria-pressed="false"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M4.7 4.7l1.5 1.5M17.8 17.8l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.5A8.3 8.3 0 0 1 9.5 3.8a8.3 8.3 0 1 0 10.7 10.7z"/></svg></button>
+  <a class="btn sm cta caps" href="#book" data-nav="book">BOOK</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<!-- on a phone the menu is the lake itself, poured over the page (base.css) -->
+<div class="drawer" id="drawer"><div class="dscroll">
+  <ul><li><a href="#home">Home</a></li><li><a href="#mission">Mission</a></li><li><a href="#team">Team</a></li><li><a href="#tutors">Tutors</a></li><li><a href="#resources">Resources</a></li><li><a href="#book">Book</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="drawer-more"><a href="#map">Map</a><a href="#faq">FAQ</a><a href="#safety">Safety &amp; Expectations</a><a href="#news">News &amp; Events</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a class="dofc" href="account/?as=student">Student Sign-In</a><a class="dofc" href="account/?as=tutor">Tutor Sign-In</a><a class="dofc" href="officers/">Officer Sign-In</a></div>
+</div><div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg></div></div>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="page" id="home" aria-labelledby="h-home">
+  <div class="phead hero">
+    <div class="wrap">
+      <p class="name">Isthmus Student Organization</p>
+      <h1 id="h-home">Students helping students succeed.</h1>
+      <p class="lead">Free one-on-one tutoring for K–&#8288;12 students in the Madison area, from student tutors who remember what it’s like to be stuck on a problem.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Request a Tutor</a>
+        <a class="btn ghost" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Tutor</a>
+      </div>
+      <div class="buoys" id="buoys" aria-hidden="true"></div>
+    </div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:46%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div>
+  </div>
+
+  <div class="wrap shots" id="shots" hidden></div>
+
+  <section class="statement wrap" aria-label="Our Mission">
+    <p class="lit" id="lit">Our mission is to give every K–&#8288;12 student in the Madison area access to academic support, taught by students who care about their success.</p>
+    <dl class="stats" data-stagger>
+      <div><dt>Grades</dt><dd>K–&#8288;12</dd></div>
+      <div><dt>Subjects</dt><dd>17</dd></div>
+      <div><dt>Student-Led</dt><dd>100%</dd></div>
+      <div><dt>Cost to Families</dt><dd>$0</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec entry" id="iso-entry" aria-labelledby="h-iso">
+    <div class="wrap egrid">
+      <article class="ebody">
+        <h2 id="h-iso" class="etitle">iso</h2>
+        <p class="elead">In <a href="#mission">education</a>, an <b>iso</b> (<span class="ipa">/ˈaɪsoʊ/</span>) (bball. <i>isolation</i>,<sup class="ref"><button type="button" aria-describedby="iso-ref-1">[1]</button></sup> one-on-one play), also called <b>iso tutoring</b>, is a free <a href="#book">learning session</a> containing one student and one <a href="#team">student tutor</a>, with the structure <span class="formula"><span class="st">St</span>−<span class="tu">Tu</span></span>.</p>
+        <ol class="refs"><li id="iso-ref-1"><span class="rn">1.</span><b class="up" aria-hidden="true">^</b>In basketball, an iso clears one side of the floor so one player can go one-on-one. It’s also our name: ISO, the Isthmus Student Organization.</li></ol>
+      </article>
+      <figure class="mol rv" aria-label="The structure St−Tu: one student bonded to one tutor">
+        <span class="atom" style="--fc:var(--f-science)"><b>St</b><span>Student</span></span>
+        <i class="molbond" aria-hidden="true"></i>
+        <span class="atom" style="--fc:var(--f-english)"><b>Tu</b><span>Tutor</span></span>
+        <figcaption>One-on-One Bond</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="explore" aria-labelledby="h-explore">
+    <div class="wrap explore">
+      <div class="ex-main">
+        <h2 id="h-explore">Find Your Subject</h2>
+        <p class="sub">Search 17 subjects across Humanities and STEM, then book a session in one step.</p>
+        <label class="search"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Search subjects</span><input id="q" type="search" placeholder="Try “essay” or “equations”" autocomplete="off"></label>
+        <div class="seg" id="dept" role="group" aria-label="Department"><button type="button" class="chip" aria-pressed="true" data-d="All">All</button><button type="button" class="chip" aria-pressed="false" data-d="Humanities">Humanities</button><button type="button" class="chip" aria-pressed="false" data-d="STEM">STEM</button></div>
+        <div class="subjlist" id="subjlist" role="listbox" aria-label="Subjects"></div>
+      </div>
+      <aside class="excard rv" id="excard" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-why">
+    <div class="wrap two">
+      <h2 id="h-why">Why ISO</h2>
+      <div class="why" data-stagger>
+        <div class="why-row"><h3>Passion for Helping</h3><p>Our tutors are students who want to see others succeed.</p></div>
+        <div class="why-row"><h3>Real Skills</h3><p>Tutors build teaching, communication, and leadership skills they can use anywhere.</p></div>
+        <div class="why-row"><h3>Service Hours</h3><p>As a not-for-profit, we give tutors service hours for the time they give back.</p></div>
+        <div class="why-row"><h3>Support for Every Student</h3><p>We focus on academic support for underprivileged students.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">How it Works</h2>
+      <ol class="steps" data-stagger>
+        <li><b class="n" aria-hidden="true">1</b><h3>Book a Consultation</h3><p>Pick a day and time for a first meeting with the student and a parent or guardian.</p></li>
+        <li><b class="n" aria-hidden="true">2</b><h3>Meet and Match</h3><p>We talk through what the student needs, answer your questions, and find the right tutor.</p></li>
+        <li><b class="n" aria-hidden="true">3</b><h3>Start Learning</h3><p>Meet one on one, in person or online, on days and times that work for you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-start">
+    <div class="wrap">
+      <h2 id="h-start">Get Started</h2>
+      <div class="plans" data-stagger>
+        <div class="plan"><p class="pk">For New Families</p><h3>Initial Consultation</h3><ul class="checks"><li>Meet with the student and a parent/guardian</li><li>Talk through what the student needs</li><li>Ask us anything</li><li>Find the right tutor</li></ul><a class="btn" href="#book" data-type="Initial Consultation">Book a Consultation</a></div>
+        <div class="plan dark"><p class="pk">1-on-1 with a Student Tutor</p><h3>Tutoring Sessions</h3><ul class="checks"><li>K–&#8288;12, Humanities and STEM</li><li>In person or online</li><li>Pick a day and time that works</li></ul><a class="btn caps" href="#book" data-type="Tutoring Session">BOOK</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-tutor">
+    <div class="wrap">
+      <h2 id="h-tutor">Want to Tutor?</h2>
+      <p>Join ISO as a peer volunteer. Help students succeed, build real skills, and earn service hours.</p>
+      <a class="btn" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Peer Volunteer</a>
+    </div>
+  </section>
+</section>
+
+<!-- MISSION -->
+<section class="page" id="mission" aria-labelledby="h-mission">
+  <div class="phead"><div class="wrap"><h1 id="h-mission">Mission</h1><p class="lead">Every K–&#8288;12 student in the Madison area should have someone in their corner, and often the best person for the job is a student who has been there.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:72%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap two">
+    <h2>Why We Exist</h2>
+    <div class="prose">
+      <p>ISO exists to make academic support available to K–&#8288;12 students across the Madison area, especially students who might not otherwise have access to it. We are a student-led, not-for-profit organization, so the people tutoring are students too, close enough to remember what it feels like to be stuck on a problem.</p>
+      <p>We believe good tutoring is about more than getting the right answer. It builds confidence, curiosity, and the habit of asking questions. The same is true for our tutors, who grow their teaching, communication, and leadership skills while giving back and earning service hours.</p>
+      <p>We’re starting in Madison and plan to grow across the greater Madison area, one tutor and one student at a time.</p>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>What We Stand For</h2>
+    <div class="why quad" data-stagger>
+      <div class="why-row"><h3>Students Who Care</h3><p>Our tutors are passionate about helping others succeed, and they choose to be here because of it.</p></div>
+      <div class="why-row"><h3>Skills That Last</h3><p>Explaining an idea clearly is a skill. Tutors practice teaching, communication, and leadership in real sessions.</p></div>
+      <div class="why-row"><h3>Giving Back</h3><p>As a not-for-profit, we give tutors service hours for the time they volunteer to their community.</p></div>
+      <div class="why-row"><h3>Access for Every Student</h3><p>We focus on offering academic support to underprivileged students, at no cost to families.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>How We Help</h2>
+    <div class="duo" data-stagger>
+      <div class="tile"><h3>In-Person Tutoring</h3><p>Meet your tutor face to face at a local location in the Madison area.</p></div>
+      <div class="tile"><h3>Online Tutoring</h3><p>Meet over video from home, wherever you are in the area.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Subjects We Tutor</h2>
+    <div class="groups" id="groups" data-stagger></div>
+    <div class="actions"><a class="btn" href="#book">Request a Tutor</a><a class="btn ghost" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Tutor</a></div>
+  </div></section>
+</section>
+
+<!-- TEAM -->
+<section class="page" id="team" aria-labelledby="h-team">
+  <div class="phead"><div class="wrap"><h1 id="h-team">Team</h1><p class="lead">The students who run ISO. Select a person to read their bio.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:58%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap">
+    <h2>Executive Team</h2><div class="people" id="teamgrid" data-stagger></div>
+    <h2 class="gap">Subject Leads</h2><div class="people" id="leadgrid" data-stagger></div>
+    <h2 class="gap">Tutors</h2><div id="tutorgrid"></div>
+  </div></section>
+</section>
+
+<!-- TUTORS -->
+<section class="page" id="tutors" aria-labelledby="h-tutors">
+  <div class="phead"><div class="wrap"><h1 id="h-tutors">Tutors</h1><p class="lead">Student volunteers who tutor across the Madison area. A blue check means an ISO officer has verified them.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:80%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap">
+    <div class="join tfind"><div><h3>Find the Nearest Tutor</h3><p>Sign in with Google and add your rough location. We’ll show the tutors nearest you, and you can ask for one in a click.</p></div>
+      <div class="actions"><a class="btn" href="account/?as=student">Student Sign-In</a><a class="btn ghost" href="account/?as=tutor">Tutor Sign-In</a></div></div>
+    <div class="tbar" id="tbar"></div>
+    <div id="tlist" aria-live="polite"></div>
+    <p class="note tnote"><svg class="vbadge" aria-hidden="true"><use href="#i-verified"/></svg><span><b>Verified</b> means an ISO officer has confirmed the tutor is a real student volunteer and that they agreed to our expectations. It isn’t a background check. Sessions happen in public places or online, and tutors never see your address. <a href="#safety">Safety &amp; Expectations</a></span></p>
+  </div></section>
+</section>
+
+<!-- RESOURCES -->
+<section class="page" id="resources" aria-labelledby="h-res">
+  <div class="phead"><div class="wrap"><h1 id="h-res">Resources</h1><p class="lead">Free study tools for students, families, and tutors.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:63%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap">
+    <div class="seg" role="group" aria-label="Filter by subject" id="filters"></div>
+    <div class="reslist" id="reslist"></div>
+    <p class="note">Links open each resource’s own website. ISO isn’t affiliated with these organizations.</p>
+  </div></section>
+</section>
+
+<!-- BOOK -->
+<section class="page" id="book" aria-labelledby="h-book">
+  <div class="phead"><div class="wrap"><h1 id="h-book">Book a Session</h1><p class="lead">New to ISO? Start with an initial consultation. Already met us? Book a tutoring session. Your selection is a request: send it to us and we’ll email you to confirm.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:76%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap mgwrap" id="mgwrap" hidden><div class="box manage" id="manage" role="region" aria-labelledby="mg-t" tabindex="-1"></div></div><div class="wrap book">
+    <div class="box bsess rv">
+      <h3>Your Session</h3>
+      <div class="reqt" id="reqtutor" hidden></div>
+      <div class="field"><span class="lbl" id="type-l">Session Type</span><div class="seg" role="group" aria-labelledby="type-l" id="type"><button type="button" class="chip" aria-pressed="true" data-v="Initial Consultation">Initial Consultation</button><button type="button" class="chip" aria-pressed="false" data-v="Tutoring Session">Tutoring Session</button></div><p class="hint" id="typehint"><span class="on">A first meeting with the student and a parent/guardian to talk about what the student needs.</span><span>A session with your tutor. New to ISO? Start with an initial consultation.</span></p></div>
+      <div class="field"><label for="subject" id="subject-l">Subject</label><select id="subject"><option value="">Choose a Subject</option></select></div>
+      <div class="field"><label for="grade">Grade</label><select id="grade"><option value="">Choose a Grade</option><option>Kindergarten</option></select></div>
+      <div class="field"><label for="goal">Main Goal (optional)</label><select id="goal"><option value="">Choose a Goal</option><option>Homework Help</option><option>Catching Up in Class</option><option>Preparing for a Test</option><option>Getting Ahead</option><option>Building Confidence</option><option>Something Else</option></select></div>
+      <div class="field"><span class="lbl" id="fmt-l">Format</span><div class="seg" role="group" aria-labelledby="fmt-l" id="fmt"><button type="button" class="chip" aria-pressed="false" data-v="In-Person"><svg class="ic"><use href="#i-pin"/></svg>In-Person</button><button type="button" class="chip" aria-pressed="false" data-v="Online"><svg class="ic"><use href="#i-video"/></svg>Online</button></div></div>
+    </div>
+    <div class="box btime rv">
+      <h3><span id="dt-t">Day and Time</span></h3>
+      <div class="calhead"><button class="mbtn" id="prev" type="button" aria-label="Previous month"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><b id="monthlabel" aria-live="polite">Month</b><button class="mbtn" id="next" type="button" aria-label="Next month"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <div class="cal" id="dow" aria-hidden="true"></div>
+      <div class="cal calgrid" id="calgrid" role="group" aria-label="Available days"></div>
+      <p class="hint" id="slothint">Highlighted days have open times. Choose one to see them.</p>
+      <div class="slots" id="slots" role="group" aria-label="Open times"></div>
+      <div class="wl" id="wl" hidden>
+        <p class="hint" id="wlhint"></p>
+        <div class="field"><span class="lbl" id="wd-l">Days That Work</span><div class="wdays" role="group" aria-labelledby="wd-l" aria-describedby="wd-h" id="wdays"><button type="button" class="chip" aria-pressed="false" data-v="Mon" aria-label="Monday">Mon</button><button type="button" class="chip" aria-pressed="false" data-v="Tue" aria-label="Tuesday">Tue</button><button type="button" class="chip" aria-pressed="false" data-v="Wed" aria-label="Wednesday">Wed</button><button type="button" class="chip" aria-pressed="false" data-v="Thu" aria-label="Thursday">Thu</button><button type="button" class="chip" aria-pressed="false" data-v="Fri" aria-label="Friday">Fri</button><button type="button" class="chip" aria-pressed="false" data-v="Sat" aria-label="Saturday">Sat</button><button type="button" class="chip" aria-pressed="false" data-v="Sun" aria-label="Sunday">Sun</button></div><p class="hint small" id="wd-h">Choose as many as you like, or none if any day works.</p></div>
+        <div class="field"><label for="b-part">Time of Day</label><select id="b-part"><option value="">Any Time</option><option value="mornings">Mornings (Before Noon)</option><option value="afternoons">Afternoons (Noon to 5 PM)</option><option value="evenings">Evenings (After 5 PM)</option></select></div>
+      </div>
+      <p class="wlink" id="wlink" hidden><button type="button" class="linkbtn" id="wlgo">None of these times work? Join the waitlist.</button></p>
+    </div>
+    <div class="box summary rv">
+      <h3>Your Request</h3>
+      <ul class="sumlist" id="sumlist"></ul>
+      <p id="summary" class="hint" aria-live="polite"></p>
+      <div class="bdet" id="bdet">
+        <p class="lbl bdh">Your Details</p>
+        <div class="field fl"><input id="b-student" autocomplete="off" maxlength="120" placeholder=" " required><label for="b-student">Student Name</label><p class="err" id="e-b-student"></p></div>
+        <div class="field fl"><input id="b-guardian" autocomplete="name" maxlength="120" placeholder=" "><label for="b-guardian">Parent or Guardian (optional)</label></div>
+        <div class="field fl"><input id="b-email" type="email" autocomplete="email" maxlength="200" placeholder=" " required><label for="b-email">Email</label><p class="err" id="e-b-email"></p></div>
+        <div class="field fl"><textarea id="b-notes" maxlength="1900" placeholder=" "></textarea><label for="b-notes">Notes (optional)</label></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="b-web" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="go" aria-disabled="true">Send Request</button><button type="button" class="btn ghost" id="copy" disabled>Copy</button></div>
+      <p class="hint" id="copied" role="status"></p>
+      <p class="hint small" id="sendnote">The button opens your email app. You can also email <span class="email-text"></span>. <a href="#privacy">How we use your information</a>.</p>
+      <div class="ok" id="bok" hidden role="status" tabindex="-1"></div>
+    </div>
+  </div>
+  <p class="wrap note">Want to tutor instead? <a href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Sign up to become a peer volunteer</a>.</p></section>
+</section>
+
+<!-- MAP -->
+<section class="page" id="map" aria-labelledby="h-map">
+  <div class="phead"><div class="wrap"><h1 id="h-map">Map</h1><p class="lead">Madison in 3D, built from real map data. The little red schoolhouses are the area’s high schools: pick one to see who tutors nearby.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:64%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap mapgrid">
+    <div class="mapbox drawing rv" id="mapbox">
+      <svg id="mapsvg" viewBox="0 0 1000 700" role="img" aria-label="Illustrative map of Madison, Wisconsin, showing Lake Mendota, Lake Monona, Lake Wingra and nearby areas">
+        <g id="mapg">
+          <rect class="land" width="1000" height="700"/>
+          <path class="park" d="M350 548C400 536 480 540 522 560C542 576 520 592 470 594C410 597 360 588 345 568Z"/>
+          <path class="water lake" d="M80 230C90 170 170 120 260 105C350 92 440 110 505 150C545 176 555 215 540 245C528 268 500 280 480 292C440 300 400 292 360 300C320 308 290 318 250 312C190 304 150 290 115 272C90 260 76 248 80 230Z"/>
+          <path class="water lake" d="M470 375C500 350 570 345 640 360C700 372 750 400 770 445C785 480 760 520 710 535C650 550 590 540 540 520C500 505 470 480 462 440C456 410 455 390 470 375Z"/>
+          <path class="water lake" d="M330 470C350 455 400 452 430 466C455 478 450 505 420 515C385 525 345 520 328 500C320 488 322 477 330 470Z"/>
+          <path class="water lake" d="M820 590C870 570 940 575 975 600C990 630 960 665 905 675C850 680 805 655 800 625C798 608 805 598 820 590Z"/>
+          <path class="road hwy rd" pathLength="1" d="M20 560C190 600 380 610 560 598C720 586 860 540 990 470"/>
+          <path class="road hwy rd" pathLength="1" d="M930 20C920 170 890 300 850 420C830 480 810 540 790 600C780 640 770 670 760 700"/>
+          <path class="road rd" pathLength="1" d="M520 330L880 150"/>
+          <path class="road rd" pathLength="1" d="M40 340C200 340 330 332 480 325"/>
+          <path class="road rd" pathLength="1" d="M170 380C250 420 300 430 330 440"/>
+          <path class="road rd" pathLength="1" d="M540 262C575 275 585 300 600 348"/>
+          <text class="mlabel" x="245" y="205" text-anchor="middle">Lake Mendota</text>
+          <text class="mlabel" x="615" y="460" text-anchor="middle">Lake Monona</text>
+          <text class="mlabel s" x="385" y="497" text-anchor="middle">Lake Wingra</text>
+          <text class="mlabel s" x="880" y="632" text-anchor="middle">Lake Waubesa</text>
+          <g id="schools"></g>
+          <g id="pins"></g>
+        </g>
+      </svg>
+      <div class="maptip" id="maptip" role="tooltip"></div>
+      <div class="mapctl"><button type="button" class="mbtn" id="zin" aria-label="Zoom in">+</button><button type="button" class="mbtn" id="zout" aria-label="Zoom out">&minus;</button><button type="button" class="mbtn" id="zreset" aria-label="Reset map view">&#8634;</button></div>
+      <span class="mapnote">Illustrative map, not to scale</span>
+    </div>
+    <div class="box mapside rv" id="mapinfo" aria-live="polite"></div>
+  </div>
+  <div class="actions center"><button type="button" class="btn ghost" id="mtour" aria-pressed="false">Take a Tour</button></div></section>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="faq" aria-labelledby="h-faq">
+  <div class="phead"><div class="wrap"><h1 id="h-faq">Questions, Answered</h1><p class="lead">Quick answers to common questions. Don’t see yours? Send us a message.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:69%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap faqwrap">
+    <div class="faq" id="faqlist" data-stagger></div>
+    <aside class="box askbox rv"><h3>Still Have a Question?</h3><p class="hint">We’re happy to help. Send us a note and we’ll get back to you.</p><a class="btn" href="#contact">Ask a Question</a></aside>
+  </div></section>
+</section>
+
+<!-- SAFETY -->
+<section class="page" id="safety" aria-labelledby="h-safety">
+  <div class="phead"><div class="wrap"><h1 id="h-safety">Safety &amp; Expectations</h1><p class="lead">Learning works best when everyone feels safe, respected, and prepared.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:82%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap two">
+    <h2>What Tutoring Is</h2>
+    <div class="prose"><p>ISO tutors are student volunteers. They help students learn, build confidence, and keep up with schoolwork. They support what students learn in class and don’t replace teachers.</p></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Our Expectations</h2>
+    <div class="trio" data-stagger>
+      <div class="tile"><h3>For Tutors</h3><p class="pk">What We Ask of Every Tutor</p><ul class="checks"><li>Arrive on time and prepared</li><li>Keep sessions focused on helping the student learn</li><li>Meet only in public places or online</li><li>Be patient, kind, and respectful</li><li>Ask a subject lead or an officer when you’re unsure</li><li>Tell us right away if something feels off</li></ul></div>
+      <div class="tile"><h3>For Families</h3><p class="pk">How You Can Help Sessions Go Well</p><ul class="checks"><li>Share what your student needs help with</li><li>Take part in the Initial Consultation</li><li>Let us know early if plans change</li><li>Pick a public place, like a library, for in-person sessions</li><li>Tell us about any concerns</li><li>Encourage your student to bring questions</li></ul></div>
+      <div class="tile"><h3>For Online Sessions</h3><p class="pk">A Good Setup for Video Tutoring</p><ul class="checks"><li>Meet in the way we confirm with you</li><li>Find a quiet, well-lit spot</li><li>Keep the focus on schoolwork</li><li>Let us know if you have trouble connecting</li></ul></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap two">
+    <h2>Meeting Safely</h2>
+    <div class="prose"><p>In-person sessions happen in public places, like a school or a public library, near the schools tutors list. Tutors never ask for a family’s address or meet in a private home, and a parent or guardian always knows when and where a session happens. Families find tutors with a rough location only, and tutors never see it.</p><p>A blue check means an ISO officer has verified the tutor, a real student volunteer who agreed to these expectations. It isn’t a background check, so use the care you would anywhere. If something feels wrong, stop the session and tell us. In an emergency, call 911.</p></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Questions or Concerns?</h2><p>If anything doesn’t feel right, or you just want to know more, reach out. We’re happy to talk.</p><a class="btn" href="#contact">Contact Us</a></div></section>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news" aria-labelledby="h-news">
+  <div class="phead"><div class="wrap"><h1 id="h-news">News &amp; Events</h1><p class="lead">Announcements and upcoming events from ISO.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:60%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap"><div class="seg" role="group" aria-label="Filter by type" id="newsfilters"></div><div class="newslist" id="newslist"></div></div></section>
+</section>
+
+<!-- TERMS -->
+<section class="page" id="terms" aria-labelledby="h-terms">
+  <div class="phead"><div class="wrap"><h1 id="h-terms">Terms and Conditions</h1><p class="lead">How ISO and this website work. Last updated December 2026.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:74%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap terms" id="termslist" data-stagger></div></section>
+</section>
+
+<!-- PRIVACY -->
+<section class="page" id="privacy" aria-labelledby="h-privacy">
+  <div class="phead"><div class="wrap"><h1 id="h-privacy">Privacy</h1><p class="lead">What we collect, why, and who sees it. Last updated December 2026.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:56%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap terms" id="privacylist" data-stagger></div></section>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact" aria-labelledby="h-contact">
+  <div class="phead"><div class="wrap"><h1 id="h-contact">Contact</h1><p class="lead">Need a tutor, want to become one, or have a question? Send us a message.</p></div>
+    <div class="shore" aria-hidden="true"><svg class="w1"><use href="#m1"/></svg><svg class="w2"><use href="#m2"/></svg><svg class="w3"><use href="#m3"/></svg><span class="boat" style="--at:70%"><svg viewBox="0 0 48 48"><use href="#i-boat"/></svg></span></div></div>
+  <section class="sec"><div class="wrap contact">
+    <div class="cinfo" data-stagger>
+      <a class="crow email-link"><span>Email</span><b class="email-text"></b></a>
+      <a class="crow" href="#book"><span>Book</span><b>Request a consultation or tutoring time</b></a>
+      <a class="crow" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener"><span>Tutor</span><b>Sign up as a peer volunteer</b></a>
+    </div>
+    <div class="box rv">
+      <form id="form" novalidate>
+        <div class="field fl"><input id="name" autocomplete="name" placeholder=" " required><label for="name">Name</label><p class="err" id="e-name"></p></div>
+        <div class="field fl"><input id="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Email</label><p class="err" id="e-email"></p></div>
+        <div class="field"><label for="role">I Am a…</label><select id="role" required><option value="">Choose One</option><option>Student Looking for a Tutor</option><option>Student Who Wants to Tutor</option><option>Parent/Guardian</option><option>School</option><option>Organization</option><option>Other</option></select><p class="err" id="e-role"></p></div>
+        <div class="field"><label for="topic">Topic</label><select id="topic" required><option value="">Choose a Topic</option><option>Getting a Tutor</option><option>Becoming a Tutor</option><option>A Session I Booked</option><option>Partnering With ISO</option><option>Something Else</option></select><p class="err" id="e-topic"></p></div>
+        <div class="field fl"><textarea id="msg" maxlength="1900" placeholder=" " required></textarea><label for="msg">Message</label><p class="err" id="e-msg"></p></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input id="c-web" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Send Message</button>
+        <p class="hint small fpriv">We use your message only to reply. <a href="#privacy">Privacy</a></p>
+      </form>
+      <div class="ok" id="ok" hidden role="status" tabindex="-1"></div>
+    </div>
+  </div></section>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="shore" aria-hidden="true"><svg class="capitol"><use href="#capitol"/></svg><svg class="w1"><use href="#n1"/></svg><svg class="w2"><use href="#n2"/></svg><svg class="w3"><use href="#n3"/></svg></div>
+  <div class="fbody"><div class="wrap">
+    <div class="fcols">
+      <div class="fiso"><svg class="logo" viewBox="0 0 740 352" role="img" aria-label="ISO"><use href="#i-logo"/></svg><p>A student-led not-for-profit offering K–&#8288;12 tutoring in the Madison area.</p><a class="btn sm" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Tutor</a><div class="socials" id="socials" hidden></div></div>
+      <nav class="flinks" aria-labelledby="fl-a"><h2 id="fl-a">About</h2><a href="#mission">Mission</a><a href="#team">Team</a><a href="#news">News &amp; Events</a><a href="#contact">Contact</a></nav>
+      <nav class="flinks" aria-labelledby="fl-h"><h2 id="fl-h">Get Help</h2><a href="#book">Book a Session</a><a href="#tutors">Tutors</a><a href="#resources">Resources</a><a href="#map">Map</a></nav>
+      <nav class="flinks" aria-labelledby="fl-k"><h2 id="fl-k">Good to Know</h2><a href="#faq">FAQ</a><a href="#safety">Safety &amp; Expectations</a><a href="#terms">Terms and Conditions</a><a href="#privacy">Privacy</a></nav>
+    </div>
+    <div class="fine"><span>© <span id="year">2026</span> ISO, the Isthmus Student Organization. Madison, Wisconsin.</span><span>The edges of the water are the real shores of our two lakes. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span></div>
+  </div></div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 20 12 4.6M5.4 11 12 4.2l6.8 6.4"/></svg></button>
+
+<dialog class="tform" id="tform" aria-labelledby="tf-t"><div class="tfbox win">
+  <div class="tfhead"><h2 id="tf-t">Become a Tutor</h2><p>Student tutors volunteer across every subject we offer. Join them, build real skills, and earn service hours.</p>
+    <button class="m-close tfx" type="button" data-tfclose aria-label="Close the tutor form">&times;</button></div>
+  <div class="tfframe"><div class="tfload" aria-hidden="true"><i></i>Loading the form…</div></div>
+  <p class="tfalt">Trouble loading? <a href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener" data-tfout>Open the form in a new tab</a>.</p>
+</div></dialog>
+<div class="modal" id="modal" hidden><div class="scrim" id="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-name"><button class="m-close" id="m-close" type="button" aria-label="Close bio">&times;</button><div id="m-content"></div></div></div>
+
+<!-- The 3D map: a big library and the scripts that draw with it, so they don't run here. ui.js loads them, in this order, once the page
+     has been quiet for a moment, or as soon as someone heads for the map. -->
+<script type="text/plain" data-later data-src="assets/js/lib/three.min.js"></script>
+<script type="text/plain" data-later data-src="assets/js/prepare.js?v=144"></script>
+<script type="text/plain" data-later data-src="assets/js/madison-geo.js?v=138"></script>
+<script type="text/plain" data-later data-src="assets/js/map3d.js?v=144"></script>
+</body>
+</html>

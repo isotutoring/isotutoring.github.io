@@ -1,0 +1,64 @@
+/* Tutor cards and the verified check, shared by the Tutors page, the map, the Book page and the Sign-In page (account/). */
+:root{--verified:#1877F2}
+:root[data-theme=dark]{--verified:#58A6FF}
+
+/* the check: a blue seal with a white tick, like the ones people know from social apps */
+.vbadge{display:inline-block;width:1.12em;height:1.12em;flex:none;color:var(--verified);vertical-align:-.16em}
+.vtip{position:relative;display:inline-flex;align-items:center}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4vw,20px);margin:0;padding:0;list-style:none}
+.tcard{position:relative;display:flex;flex-direction:column;gap:.8rem;padding:20px 20px 18px;border-radius:var(--cut-l);background:var(--bg2)}
+.tgrid>:nth-child(even).tcard{border-radius:36px 27px 33px 25px/28px 36px 26px 34px}
+.tcard.best{box-shadow:inset 0 0 0 4px var(--sun)}
+.thead{display:flex;align-items:center;gap:.8rem}
+.tav{display:grid;place-items:center;flex:none;width:54px;height:52px;border-radius:52% 48% 54% 46%/48% 54% 46% 52%;background:var(--tc);color:#fff;font:700 1.24rem/1 var(--body)}
+.tname{display:flex;align-items:center;gap:.35rem;margin:0;font:700 1.24rem/1.2 var(--body)}
+.tmeta{margin:.1rem 0 0;color:var(--muted);line-height:1.35}
+.tsubs{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.tsubs li{padding:.2rem .65rem;border-radius:var(--cut-s);background:var(--paper);font-weight:500;font-size:.96rem;line-height:1.35}
+.tbio{margin:0;line-height:1.5}
+.tfacts{display:grid;gap:.25rem;margin:0;color:var(--ink2);font-size:.98rem;line-height:1.4}
+.tfacts b{font-weight:600}
+.tnear{font-weight:700;color:var(--ink)}
+.tfoot{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:auto;padding-top:.2rem}
+.tbusy{color:var(--muted)}
+.tnone{padding:clamp(22px,3vw,36px);border-radius:var(--cut-l);background:var(--bg2)}
+.tnone p{max-width:40em;margin:0;font-size:1.08rem}
+.tnone .actions{margin-top:1rem}
+/* an open spot: an empty card until a tutor for that subject is listed */
+.tcard.tspot{background:none;box-shadow:inset 0 0 0 2.5px var(--line2)}
+.tspot .tav{opacity:.92}
+.tspots{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 20px}
+.tspots p{max-width:42em;margin:0;font-size:1.08rem}
+.tav.sm{width:38px;height:36px;font-size:.95rem}
+.mtname{display:inline-flex;align-items:center;gap:.3rem;font-weight:700}
+
+/* ---------- the Tutors page ---------- */
+.tfind{margin-bottom:clamp(24px,3vw,40px)}
+.tfind .actions{justify-content:flex-end}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+.tbar select{width:auto;max-width:100%;min-height:46px;padding:.3rem 2.5rem .3rem 1rem;font-weight:600;font-size:1rem}
+.tbar .chip{min-height:46px}
+.vchip{display:inline-flex;align-items:center;gap:.4rem}
+.chip[aria-pressed=true] .vbadge{color:#fff}
+.chip[aria-pressed=true] .vbadge{--seal:var(--lake)}
+.tcount{margin-left:auto;color:var(--muted)}
+.tmore{margin-top:24px}
+.tmuted{margin-left:.2rem;opacity:.75;font-weight:500}
+.tnote{display:flex;align-items:flex-start;gap:.6rem;max-width:50em;margin-top:28px}
+.tnote .vbadge{margin-top:.18em;font-size:1.15rem}
+@media (max-width:760px){.tfind .actions{justify-content:flex-start}}
+@media (max-width:520px){.tfind .actions .btn{flex:1 1 100%}}
+/* phones: the two menus share one line */
+@media (max-width:640px){.tbar select{flex:1 1 0;min-width:calc(50% - 5px)}}
+@media (max-width:349px){.tbar select{flex-basis:100%}}
+/* tablets: the menus give way, so the count stays on their line */
+@media (min-width:744px) and (max-width:900px){.tbar select{flex:1 1 150px;min-width:0}}
+
+/* ---------- the Book page: the tutor a family asked for ---------- */
+.reqt{margin:0 0 1.2rem;padding:.85rem 1rem .9rem;border-radius:var(--cut);background:var(--paper)}
+.reqchip{display:flex;align-items:center;gap:.6rem;margin-top:.4rem}
+.reqx{display:grid;place-items:center;flex:none;width:40px;height:38px;margin-left:auto;padding:0;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);font:600 1.4rem/1 var(--body);cursor:pointer;transition:background .16s}
+.reqx:hover{background:var(--bg3)}
+.reqmsg{margin:.5rem 0 0;color:var(--ink2);line-height:1.45}
+.reqmsg:empty{display:none}
