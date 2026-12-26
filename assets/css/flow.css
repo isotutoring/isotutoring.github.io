@@ -38,6 +38,7 @@
 html[data-turn=sail] .phead>.shore,html:is([data-turn=pour],[data-turn=menu])[data-melt~=in] .phead>.shore{view-transition-name:shore}
 html[data-turn=sail] .phead>.wrap,html:is([data-turn=pour],[data-turn=menu])[data-melt~=in] .phead>.wrap{view-transition-name:words}
 html[data-melt~=whole] :is(.shore,.phead>.wrap){view-transition-name:none!important}
+html:is([data-turn=sail],[data-turn=pour],[data-turn=menu]) .phead{background-image:none} /* while it moves, all of the blue belongs to the shore */
 /* the old words are nearly gone before the new ones come, so the two are never on top of each other */
 html:is([data-turn=sail],[data-turn=pour])::view-transition-old(root){animation:fadeout .1s linear both}
 html:is([data-turn=sail],[data-turn=pour])::view-transition-new(root){animation:fadein .2s linear .06s both}

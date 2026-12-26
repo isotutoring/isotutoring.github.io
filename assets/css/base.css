@@ -145,8 +145,9 @@ header .cta{margin-left:.6rem}
 @media (max-width:760px){.logo{height:30px}header .cta{min-height:40px;padding:.3rem .95rem;margin-left:.3rem;font-size:.98rem}}
 @media (max-width:349px){.logo{height:27px}header .kbtn,header .themebtn{width:34px}header .cta{padding-inline:.8rem;margin-left:.2rem}.burger{width:40px;margin-left:0}.burger span{left:9px;right:9px}}
 
-/* the menu on a phone: the lake pours over the page, its shore first */
-.drawer{position:fixed;inset:0;z-index:55;color:var(--on-lake);visibility:hidden;transform:translateY(calc(-100% - 96px));transition:transform .24s cubic-bezier(.45,0,.8,.55),visibility 0s .24s}
+/* the menu on a phone: the lake pours over the page, its shore first. The box itself is blue too: under the address bar, where no menu can reach,
+   Safari on the iPhone goes on in the color of the box, and it left a white strip there */
+.drawer{position:fixed;inset:0;z-index:55;background:var(--lake);color:var(--on-lake);visibility:hidden;transform:translateY(calc(-100% - 96px));transition:transform .24s cubic-bezier(.45,0,.8,.55),visibility 0s .24s}
 .drawer.open{visibility:visible;transform:none;transition:transform .38s var(--flow),visibility 0s}
 .dscroll{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.5rem;height:100%;padding:calc(var(--bar) + 20px) var(--gut) 40px;overflow:auto;background:var(--lake)}
 .drawer .shore{position:absolute;left:0;right:0;top:calc(100% - 1px);height:96px;margin:0}
@@ -160,14 +161,17 @@ header .cta{margin-left:.6rem}
 .drawer-more .dofc:last-child{font-weight:500}
 
 /* ---------- the water: at the top of every page, down to the shore ---------- */
-.phead{position:relative;padding-top:calc(var(--bar) + clamp(30px,5.2vw,78px));color:var(--on-lake)}
+.phead{--sea:clamp(104px,15.3vw,290px);position:relative;padding-top:calc(var(--bar) + clamp(30px,5.2vw,78px));color:var(--on-lake);
+  background:linear-gradient(var(--lake),var(--lake)) no-repeat;background-size:100% calc(100% - var(--sea) + 2px)} /* blue of its own down to the shore, so the white words never stand on white */
 .phead>.wrap{position:relative;z-index:2;cursor:default}
 .phead h1{max-width:12em}
 .phead .lead{max-width:34em;margin-top:clamp(12px,1.5vw,22px)}
 .phead :is(a,button){cursor:pointer}
 /* three sheets of water: the shallows, a deeper band and the deep, each cut along the real shore. (The shapes are in the page's own HTML) */
-.phead,.shore{overflow-x:clip} /* the water is a little wider than the page, so it can move */
-.shore{position:relative;z-index:0;height:clamp(104px,15.3vw,290px);margin-top:clamp(-46px,-2.6vw,-8px)}
+/* the water is a little wider than the page, so it can move. Only one box may trim it: with one inside another, Safari on the iPhone
+   left most of the blue unpainted, and the title was white on white */
+.phead,:not(.phead)>.shore{overflow-x:clip}
+.shore{position:relative;z-index:0;height:var(--sea,104px);margin-top:clamp(-46px,-2.6vw,-8px)}
 .shore::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:1600px;background:var(--lake)}
 .shore svg.capitol,.shore svg.w1,.shore svg.w2,.shore svg.w3{position:absolute;left:-2%;top:0;width:104%;max-width:none;height:100%;overflow:visible;pointer-events:none}
 .phead .shore use{pointer-events:visiblePainted} /* so ui.js can tell water from land */
@@ -266,7 +270,7 @@ html[data-melt~=in] :is(header.site,.menu,.chev,.burger span,.drawer,.drawer *,.
 @media print{ /* on paper the writing is dark on white, without the water */
   .js .rv,.lit .lw{opacity:1!important;translate:none!important}
   header.site,.totop,.shore,.buoys{display:none!important}
-  .phead,.foot{padding-top:0;color:#14262F}.fbody{background:none}
+  .phead,.foot{padding-top:0;color:#14262F}.phead,.fbody{background:none}
 }
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}

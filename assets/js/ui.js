@@ -117,6 +117,8 @@ const glide = (el, room = 24) => window.scrollTo({top: Math.max(0, topOf(el) + s
 if ("IntersectionObserver" in window) {
   const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("still", !e.isIntersecting)));
   $$(".page .shore, .buoys, .mol").forEach(el => rest.observe(el));
+  // near the end of the page, what lies beyond it is water (sections.css)
+  new IntersectionObserver(es => document.documentElement.classList.toggle("asea", es[es.length - 1].isIntersecting)).observe($(".foot"));
 }
 window.MSTOUI = {$, $$, esc, reveal, melt, glide, wave};
 // the menu bar's line under the page you're on. It's one line that moves, so it can glide from name to name (a page in the More menu puts it on More)

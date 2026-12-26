@@ -184,3 +184,11 @@
 
 @media (max-width:359px){:is(.band,.plan,.ok,.join) .btn{max-width:100%;padding-inline:1rem;font-size:clamp(.92rem,4.7vw,1.05rem);white-space:normal}} /* the longest buttons keep inside their blocks */
 @media (max-width:389px){.search input,.search input:focus{font-size:1.14rem}}
+
+/* Safari on the iPhone and iPad fills the space behind its address bar, and past the end of the page, with the page's own color. Down there that
+   has to be water, not a white strip: once the last lake is on screen, the page turns into water (ui.js), and the land brings its own white */
+@supports (-webkit-touch-callout:none){
+  main,main::after{background:var(--bg)}
+  main::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px} /* the land between the page and the last shore */
+  html.asea,html.asea body{background:var(--lake)}
+}

@@ -4,6 +4,13 @@
 .kpal[hidden] .kback{opacity:0}
 @starting-style{.kpal:not([hidden]) .kback{opacity:0}}
 .kback{position:absolute;inset:0;transition:opacity .2s}
+/* Safari on the iPhone fills the strip under its address bar with the color of the box, and with whatever white it finds there if the box has none.
+   So there the box itself is the darkness, and it fades as one */
+@supports (-webkit-touch-callout:none){
+  .kpal .kback{background:none}.kpal{background:rgba(9,38,54,.62);transition:display .16s allow-discrete,opacity .16s}.kpal[hidden]{opacity:0}
+  :root[data-theme=dark] .kpal{background:rgba(3,12,18,.74)}:root[data-theme=dark] .kpal .kback{background:none}
+  @starting-style{.kpal:not([hidden]){opacity:0}}
+}
 .kbox{position:relative;display:flex;flex-direction:column;width:min(660px,100%);max-height:min(620px,calc(100dvh - 120px));overflow:hidden;border-radius:var(--cut-l);background:var(--surface);box-shadow:var(--lift)}
 .kin{display:flex;align-items:center;gap:.7rem;padding:.55rem .6rem .55rem 1.2rem;border-bottom:3px solid var(--bg2)}
 .kin svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--muted);stroke-width:2.3;stroke-linecap:round}
