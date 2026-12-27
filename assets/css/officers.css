@@ -81,7 +81,11 @@ textarea{resize:vertical;line-height:1.5}
 body:has(#board:not([hidden])) .otop{padding-inline:max(var(--gut),calc((100% - 1520px)/2 + var(--gut)))} /* the bar is as wide as the board */
 .board{max-width:1520px;margin:0 auto;padding:clamp(18px,2.6vw,36px) var(--gut) 72px}
 .bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
-.bhead h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+/* the two sides of the board: their names are the way from one to the other, and the yellow line is under the one you're on, as in the site's menu */
+.views{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.4vw,38px)}
+.views button{position:relative;padding:0 0 .25em;border:0;background:none;color:var(--muted);font:800 clamp(2rem,4.4vw,3.6rem)/1.06 var(--display);letter-spacing:-.012em;cursor:pointer;transition:color .16s}
+.views button:is(:hover,[aria-pressed=true]){color:var(--ink)}
+.views button[aria-pressed=true]::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:5px;border-radius:3px 2px 4px 2px;background:var(--sun)}
 
 /* how many requests have each status. Choose one to see only those */
 .tiles{display:flex;gap:9px;max-width:100%;padding:4px 4px 6px;margin:-4px -4px -6px;overflow-x:auto;scrollbar-width:none}
@@ -109,6 +113,7 @@ body:has(#board:not([hidden])) .otop{padding-inline:max(var(--gut),calc((100% - 
 .hrsbtn{margin-left:auto}
 .hrsbtn b.unset{color:var(--t-english)}
 .alerts b.off{color:var(--muted)}
+#svcv{color:var(--t-english)}
 
 /* the list, and the request you chose beside it */
 .split{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);gap:22px;align-items:start}
@@ -209,18 +214,19 @@ p.none{margin:0}
   .bbar .kinds,.bbar .search{flex:1 1 100%;max-width:none}
   .bbar .kinds{display:flex;flex-wrap:nowrap;gap:6px}
   .kinds .chip{flex:1 1 auto;justify-content:center;padding:0 .55rem}
-  .bbar .pill{flex:1 1 40%;justify-content:center;gap:.4rem;margin-left:0;padding:0 .6rem;font-size:.96rem;white-space:nowrap}
+  .bbar .pill{flex:1 1 44%;justify-content:center;gap:.4rem;margin-left:0;padding:0 .4rem;font-size:.96rem;white-space:nowrap}
   .bbar .pill>*{flex:none}
-  .bbar :is(.hrsbtn,.tutbtn){flex-basis:52%} /* "Your Hours 5 Days" needs more room than "Service Hours" */
+  .bbar :is(.hrsbtn,.tutbtn){flex-basis:50%} /* "Your Hours 5 Days" needs more room than "Service Hours 2" */
   .dgrid{grid-template-columns:minmax(0,1fr)}
   .dcard dl>div{grid-template-columns:minmax(0,1fr);gap:0}
   .item{grid-template-columns:auto minmax(0,1fr)}
   .iside{grid-column:2;grid-row:2;grid-auto-flow:column;justify-content:start;align-items:center;gap:10px}
 }
-@media (max-width:379px){.bbar .pill svg{display:none}.kinds .chip{font-size:.95rem}}
+@media (max-width:389px){.bbar .pill svg{display:none}}
+@media (max-width:379px){.kinds .chip{font-size:.95rem}}
 @media (max-width:349px){.bbar .kinds{flex-wrap:wrap}.kinds .chip{flex:1 1 40%}.bbar .pill{font-size:.92rem}.tile{min-width:84px;padding-inline:12px}}
 @media (max-width:319px){.bbar #hrsbtn{flex-basis:100%}}
-@media (max-width:359px){.drow{flex-wrap:wrap}.drow input{flex:1 1 100%}}
+@media (max-width:359px){.drow{flex-wrap:wrap}.drow input{flex:1 1 100%}.views{gap:0 .95rem}.views button{font-size:1.7rem}.lacts .mini{padding-inline:.5rem}}
 
 /* the note that says it's made up, and the little messages that confirm what you did */
 .sampleflag{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:.8rem;max-width:calc(100vw - 24px);padding:.45rem .5rem .45rem 1.1rem;border-radius:var(--cut);background:var(--sun);color:var(--on-sun);box-shadow:var(--lift);white-space:nowrap;transform:translateX(-50%)}
@@ -415,3 +421,83 @@ input::-webkit-date-and-time-value{margin:0;text-align:left}
 .tutrow .chip[aria-pressed=true]{background:var(--lake)}
 :root[data-theme=dark] .tutrow .chip[aria-pressed=true]{background:var(--lake3)}
 @media (max-width:560px){.tuthead{flex-wrap:wrap}.tutst{margin-left:0}}
+
+/* ---------- the Students side: every student and family, their tutor, and how it's going (students.js) ---------- */
+.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 .6rem .2rem}
+.lhead .lcount{margin:0}
+.lacts{display:flex;flex-wrap:wrap;gap:6px}
+.lacts .mini{min-height:38px;margin:0}
+/* a student's lines get the whole width: only their name shares it with where they stand */
+#stlist .item{gap:1px 12px}
+#stlist .imain{display:contents}
+#stlist .iside{grid-area:1/3}
+#stlist :is(.isub,.imeta){grid-column:2/-1}
+.stgrid{margin-top:1.3rem}
+@media (max-width:999px){#stlist .item{grid-template-columns:auto minmax(0,1fr) auto}}
+@media (max-width:520px){#sttiles{display:grid;grid-template-columns:auto auto auto;gap:7px;width:calc(100% + 8px);max-width:none}#sttiles .tile{align-content:start;min-width:0;padding-inline:11px}}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.dacts .mini{min-height:38px;margin:0}
+.dcard h4{margin:1.5rem 0 .75rem;font-size:1.08rem;letter-spacing:0}
+.dcard h3+h4{margin-top:0}
+.dcard .btn .ic{width:19px;height:19px}
+.dcard .subjs{margin-top:1.6rem}
+.dcard .subj>h4{margin:0 0 .75rem;font-size:1.14rem}
+.dcard .nums{display:flex;flex-wrap:wrap;gap:14px clamp(22px,7cqw,60px)}
+.dcard .nums>div{display:flex;gap:0}
+.dcard .nums dt{color:var(--ink2)}
+.dcard .nums dd{font-size:2.5rem}
+.dcard .sn .mini{min-height:38px;margin:0}
+.dcard .dconfirm{margin:.8rem 0 0}
+/* the emails so far: press one to read it */
+.sentbox details{border-top:2px solid var(--line)}
+.sentbox summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .8rem;padding:.6rem 0;cursor:pointer;list-style:none}
+.sentbox summary .ic{grid-area:1/2/3/3;width:20px;height:20px;color:var(--muted);transition:transform .24s var(--ease)}
+.sentbox details[open] summary .ic{transform:rotate(45deg)}
+.sentbox summary::-webkit-details-marker{display:none}
+.sentbox summary b{font-weight:600}
+.sentbox summary:hover b{text-decoration:underline;text-underline-offset:3px}
+.sentbox small{color:var(--muted);font-size:.95rem}
+.sentbox .dtext{padding-bottom:.8rem;color:var(--ink2)}
+.sentbox>.mini{margin:.3rem 0 0}
+/* a tutor and what goes with them */
+.pairs,.fitlist{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.pair{display:flex;align-items:center;gap:.8rem}
+.pair .tutwho{flex:1}
+.pair>.mini{flex:none;margin:0}
+.tutsub a{color:var(--accent);text-underline-offset:3px}
+.fitlist>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.65rem 1rem}
+.fitlist>li>:is(.fits,.mform){grid-column:1/-1}
+.fitlist>li>.btn{grid-area:1/2;margin:0}
+.fitlist>li+li{padding-top:15px;border-top:2px solid var(--line)}
+.fitlist>li.on{padding:16px;border:0;border-radius:var(--cut);background:color-mix(in srgb,var(--sun) 15%,var(--paper))}
+.mform{display:grid;gap:12px;margin-top:.3rem;padding-top:.9rem;border-top:2px solid var(--line)}
+.mform .esw{padding:0;border:0}
+.mform .chip{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mform .chip:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.mform .chip[aria-pressed=true]{background:var(--lake)}
+:root[data-theme=dark] .mform .chip[aria-pressed=true]{background:var(--lake3)}
+/* what they asked for: each opens under Requests */
+.asks{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.asks button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;min-height:48px;padding:.5rem .95rem;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);font:500 1.02rem/1.35 var(--body);text-align:left;cursor:pointer;transition:background .16s}
+.asks button:hover{background:var(--bg3)}
+.asks .idot{margin:0}
+.asks .s-Done .idot,.asks .s-Cancelled .idot{background:none;box-shadow:inset 0 0 0 2.5px var(--sc)}
+@media (max-width:999px){.asks button{background:var(--paper)}.asks button:hover{background:var(--paper2)}}
+@container (max-width:340px){.pair{flex-wrap:wrap}.pair .tutwho{flex:1 1 60%}.pair>.mini{min-height:38px;margin-left:calc(38px + .8rem)}
+  .fitlist>li>:is(.pair,.btn){grid-area:auto/1/auto/-1}.fitlist>li>.btn{justify-self:start}}
+/* writing an email: it reads the way the family gets it */
+.wform{display:grid;gap:15px}
+.wform .sf>span{font-weight:600}
+.wform select{width:100%}
+.wto{margin:0;overflow-wrap:anywhere}
+.wto span{margin-left:.4rem;color:var(--muted)}
+.wtos{max-height:178px;margin:0;overflow:auto}
+.wletter{display:grid;gap:10px;padding:15px 17px 16px;border-radius:var(--cut);background:var(--bg2);color:var(--ink);font-weight:400;font-size:1.02rem}
+.wletter p{margin:0}
+.wletter small{display:block;color:var(--muted);font-size:.96rem}
+.wletter textarea{width:100%;min-height:190px}
+.wform>.dhint{margin:0}
+/* a session a tutor added themselves, for an officer to count */
+.slog .claim .sconf{flex-wrap:wrap;gap:6px}
+.slog .claim .mini{min-height:38px;margin:0}
+@media (max-width:640px){.slog .claim{grid-template-columns:4.8rem minmax(0,1fr)}.slog .claim .sconf{grid-column:2}}

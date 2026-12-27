@@ -1,5 +1,5 @@
-/* ISO Officer Dashboard (officers/index.html). Officers sign in with Google, then see and manage every request in
-   ISO's Google Sheet. It talks only to ISO's request backend (backend/google-apps-script/Code.gs), which checks each
+/* ISO Officer Dashboard (officers/index.html). Officers sign in with Google, then see and manage every request, student
+   and family in ISO's Google Sheet (students.js has the Students side). It talks only to ISO's request backend (backend/google-apps-script/Code.gs), which checks each
    sign-in with Google and lets in only the accounts on its officer list. Requests are kept in memory while the page
    is open: never saved on the computer, and cleared at sign-out or when the sign-in expires. */
 (() => {
@@ -26,6 +26,7 @@ const view = {kind: "all", status: "Open", q: ""};
 let selected = null;
 const drafts = {}; // what you've typed but not sent, per request, so a refresh never wipes it
 const gone = new Set(); // what was deleted here, so a list that was already on its way doesn't bring it back
+let side = "requests"; // the side of the board that's showing: "requests", or "students"
 const CALLED = {booking: "booking", waitlist: "waitlist request", message: "message"};
 
 /* ---------- small helpers ---------- */
@@ -289,6 +290,8 @@ function openBoard() {
   schedule();
   $("#main").focus({preventScroll: true});
   fetchTutors(); // their names, for assigning one
+  $('#views [data-v="students"]').hidden = !students();
+  if (students()) { S.pull(); if (location.hash === "#students") showSide("students"); }
 }
 // Back to the sign-in card, with every request, draft and timer cleared from the page.
 function showGate(msg, tone) {
@@ -296,6 +299,7 @@ function showGate(msg, tone) {
   items = []; selected = null; me = null; lastLoad = 0; sheetUrl = ""; sheetId = null;
   Object.keys(drafts).forEach(k => delete drafts[k]); gone.clear();
   closeDetail(false);
+  showSide("requests"); S.clear();
   $("#list").textContent = ""; $("#tiles").textContent = ""; $("#lcount").textContent = "";
   const det = $("#detail"); det.textContent = ""; det.dataset.key = "";
   $("#q").value = ""; view.q = "";
@@ -334,7 +338,7 @@ function schedule() {
   clearTimers();
   timers.push(setInterval(syncLabel, 30000));
   if (mode === "sample") return;
-  timers.push(setInterval(() => { if (document.visibilityState === "visible") load(false); }, 120000));
+  timers.push(setInterval(() => { if (document.visibilityState === "visible") again(); }, 120000));
   // Google sign-ins last about an hour. Two minutes before the end, ask Google for a fresh one (often without a click);
   // if none comes, the page locks itself and clears the requests.
   const left = tokenExp - Date.now();
@@ -344,9 +348,10 @@ function schedule() {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !isBoard() || mode === "sample") return;
   if (Date.now() >= tokenExp) lock("Your sign-in expired. Sign in again to keep working.");
-  else if (Date.now() - lastLoad > 45000) load(false);
+  else if (Date.now() - lastLoad > 45000) again();
 });
-$("#refresh").addEventListener("click", () => load(false));
+const again = all => { load(false); if (students() && (all || side === "students")) S.pull(); }; // the latest of what's showing
+$("#refresh").addEventListener("click", () => again(true));
 function syncLabel() {
   const el = $("#sync"), s = (Date.now() - lastLoad) / 1000;
   el.textContent = !lastLoad ? "" : mode === "sample" ? "Sample data" : s < 60 ? "Updated just now" : "Updated " + Math.floor(s / 60) + " min ago";
@@ -365,7 +370,8 @@ function render(fresh = [], refilter = false) {
   const vis = visible();
   // on wide screens a request is always open beside the list: the one you chose, or else the first
   if (wide.matches && (!items.some(i => i.id === selected) || (refilter && !vis.some(i => i.id === selected)))) selected = vis[0] ? vis[0].id : null;
-  drawTiles(); drawList(vis, fresh); drawDetail(); drawAlerts(); drawHoursBtn(); drawNames(); syncLabel();
+  drawTiles(); drawList(vis, fresh); drawDetail(); drawAlerts(); drawHoursBtn(); drawNames(); drawClaims(); syncLabel();
+  if (side === "students") S.draw();
   const n = items.filter(i => i.status === "New").length;
   document.title = (n ? "(" + n + ") " : "") + "Officer Dashboard – ISO";
 }
@@ -424,8 +430,8 @@ function emailsOf(s) {
 // a booking whose day hasn't passed: cancelling it emails the family (when family emails are on)
 const ahead = it => { const d = dayOf(it.day); return !!d && d >= isoToday(); };
 function drawDetail(force) {
-  const box = $("#detail"), it = items.find(i => i.id === selected) || null, dr = it ? drafts[it.id] : null;
-  const key = it ? JSON.stringify(it) + sheetUrl + hoursKey() + family + JSON.stringify(dr ? [dr.move, dr.cancel, dr.del] : null) : "none:" + items.length;
+  const box = $("#detail"), it = items.find(i => i.id === selected) || null, dr = it ? drafts[it.id] : null, kid = it && students() ? S.studentOf(it.id) : null;
+  const key = it ? JSON.stringify(it) + sheetUrl + hoursKey() + family + (kid ? kid.id + JSON.stringify(kid.now) : "") + JSON.stringify(dr ? [dr.move, dr.cancel, dr.del] : null) : "none:" + items.length;
   if (!force && box.dataset.key === key) return; // nothing changed: leave it alone, so whatever you're typing stays put
   const focusF = box.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
   box.dataset.key = key;
@@ -460,7 +466,8 @@ function drawDetail(force) {
       !fam && it.choice ? row("Topic", it.choice) : null,
       sent.length ? row("Emails Sent", h("ul", {class: "dmails"}, sent.map(e => h("li", {}, e.label,
         e.at ? h("span", {}, " · " + tight(e.at.toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}))) : null)))) : null),
-    it.email && h("a", {class: "btn sm", href: replyLink(it)}, "Reply by Email"));
+    h("div", {class: "dacts"}, it.email && h("a", {class: "btn sm", href: replyLink(it)}, "Reply by Email"),
+      kid && h("button", {type: "button", class: "btn ghost sm", "data-f": "kid", onclick: () => goSide("students", () => S.open(kid.id))}, "Open " + firstWord(kid.name) + "’s Page")));
 
   const request = fam && h("section", {class: "dcard"}, h("h3", {}, wl ? "Waitlist" : "Request"),
     h("dl", {},
@@ -481,11 +488,14 @@ function drawDetail(force) {
 
   let tutor = null;
   if (booking) {
+    // the tutor they're matched with, one press away. For this subject first, if they have a few
+    const theirs2 = live && kid && !it.tutor ? kid.now.slice().sort((a, b) => b.subjects.includes(it.subject) - a.subjects.includes(it.subject)).slice(0, 2) : [];
     const input = h("input", {type: "text", list: "tutorlist", maxlength: "80", placeholder: it.requested ? "They asked for " + asked(it.requested) : "Tutor’s name", autocomplete: "off", "data-f": "tutor", "aria-label": "Tutor’s name"});
     input.value = d.tutor != null ? d.tutor : it.tutor;
     input.addEventListener("input", () => { draft(it.id).tutor = input.value; });
     tutor = h("section", {class: "dcard"}, h("h3", {}, "Tutor"),
       h("form", {class: "drow", onsubmit: e => { e.preventDefault(); setTutor(it.id, input.value); }}, input, h("button", {type: "submit", class: "btn sm", "data-f": "assign"}, it.tutor ? "Save" : "Assign")),
+      theirs2.length ? h("div", {class: "dacts"}, theirs2.map(m => h("button", {type: "button", class: "mini", "data-f": "own-" + m.id, onclick: () => setTutor(it.id, m.name)}, icon("plus"), m.name + ", " + firstWord(kid.name) + "’s Tutor"))) : null,
       h("p", {class: "dhint"}, it.tutor ? "To remove the tutor, clear the name and save." : "Pick one of your tutors, or type a name."));
   }
 
@@ -556,6 +566,7 @@ async function doDelete(id) {
   items = items.filter(x => x.id !== id);
   items.forEach(x => { if (there && x.row > it.row) x.row--; }); // in the Sheet, everything under it moved up one
   if (svc) svc.sessions = svc.sessions.filter(x => x.id !== id);
+  if (students()) S.pull();
   toast(there ? "Deleted " + (it.name ? it.name + "’s " : "the ") + CALLED[it.kind] + "." : "Another officer already deleted it.");
   if (!open) return answered(render); // you've opened another one since
   if (wide.matches) return answered(() => { selected = next && next.id; render(); $("#detail").scrollTop = 0; $("#detail").focus({preventScroll: true}); });
@@ -721,19 +732,58 @@ function select(id) {
   $$("#list .item").forEach(b => (b.dataset.id === id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
   drawDetail();
   if (!wide.matches) {
-    if (!$("#board").classList.contains("open")) { $("#board").classList.add("open"); root.classList.add("dopen"); history.pushState({isoDetail: true}, ""); }
+    slide();
     $("#detail").scrollTop = 0;
     $("#detail").focus({preventScroll: true});
   }
 }
+// on a phone, what you choose slides in over its list, and the back button slides it away again
+const setOpen = on => { $("#board").classList.toggle("open", on); root.classList.toggle("dopen", on); };
+function slide() { if (!$("#board").classList.contains("open")) { setOpen(true); history.pushState({isoDetail: true}, ""); } }
 function closeDetail(byButton) {
   if (!$("#board").classList.contains("open")) return;
-  $("#board").classList.remove("open"); root.classList.remove("dopen");
-  if (byButton && history.state && history.state.isoDetail) history.back();
+  setOpen(false);
+  // opened from the other side of the board, it leaves its place in the list: the back button still goes to where you came from
+  if (byButton && history.state && history.state.isoDetail) { if (history.state.jumped) history.replaceState(null, ""); else history.back(); }
+  if (side === "students") return S.focusList();
   const b = selected && $('#list [data-id="' + CSS.escape(selected) + '"]');
   if (b) b.focus({preventScroll: true});
 }
-window.addEventListener("popstate", () => closeDetail(false));
+window.addEventListener("popstate", e => {
+  const to = students() && location.hash === "#students" ? "students" : "requests", open = !wide.matches && !!(history.state && history.state.isoDetail);
+  if (!isBoard() || (to === side && !open)) return closeDetail(false);
+  const change = () => { setOpen(open); if (to !== side) showSide(to); };
+  if (e.hasUAVisualTransition) change(); else soft(change);
+});
+
+/* ---------- the two sides of the board: Requests, and Students ---------- */
+const students = () => (mode === "sample" ? null : S); // the made-up preview has no students
+const firstWord = s => String(s || "").trim().split(/\s+/)[0] || "Their";
+function showSide(v) {
+  const st = v === "students";
+  side = v;
+  ["#kinds", "#tiles", "#qbox", "#reqside"].forEach(x => { $(x).hidden = st; });
+  ["#sttiles", "#stqbox", "#stside"].forEach(x => { $(x).hidden = !st; });
+  $$("#views button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  if (st) { S.draw(); if (S.stale()) S.pull(); }
+}
+// then: what to open there, when it's a way from a request to its student, or back
+function goSide(v, then) {
+  history.pushState(then && !wide.matches ? {isoDetail: true, jumped: true} : null, "", location.pathname + location.search + (v === "students" ? "#students" : ""));
+  soft(() => { showSide(v); if (then) then(); if (wide.matches || !then) window.scrollTo({top: 0, behavior: "instant"}); });
+}
+$("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.v !== side) goSide(b.dataset.v); });
+$(".skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); }); // the address says which side is open, so it keeps out of that
+function openRequest(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  goSide("requests", () => {
+    view.kind = "all"; view.q = $("#q").value = ""; view.status = inStatus(it, "Open") ? "Open" : it.status;
+    $$("#kinds .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.k === "all")));
+    selected = id; render();
+    $("#detail").scrollTop = 0; $("#detail").focus({preventScroll: true});
+  });
+}
 wide.addEventListener("change", () => { if (wide.matches) closeDetail(false); render(); });
 $("#list").addEventListener("click", e => {
   const b = e.target.closest(".item"); if (!b) return;
@@ -762,9 +812,9 @@ let qT = 0;
 $("#q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { view.q = e.target.value; render([], true); }, 90); });
 $("#q").addEventListener("keydown", e => { if (e.key === "Escape" && e.target.value) { e.stopPropagation(); clearTimeout(qT); e.target.value = ""; view.q = ""; render([], true); } });
 document.addEventListener("keydown", e => {
-  if ($("#hours").open || $("#service").open || $("#tutdlg").open || popOpen()) return; // the dialogs and the Emails box handle their own keys
+  if ($("#hours").open || $("#service").open || $("#tutdlg").open || $("#write").open || popOpen()) return; // the dialogs and the Emails box handle their own keys
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
-  if (e.key === "/" && isBoard() && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "/" && isBoard() && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); $(side === "students" ? "#stq" : "#q").focus(); }
   else if (e.key === "Escape" && $("#board").classList.contains("open")) closeDetail(true);
 });
 
@@ -825,8 +875,8 @@ async function addNote(id, area, form) {
     answered(() => { btn.disabled = false; btn.textContent = "Add Note"; render(); });
   }
 }
-function copy(text) {
-  const done = ok => toast(ok ? "Email copied." : "Couldn’t copy. Select the email address instead.", !ok);
+function copy(text, said) {
+  const done = ok => toast(ok ? said || "Email copied." : "Couldn’t copy. Select the email address instead.", !ok);
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
   else done(false);
 }
@@ -1172,6 +1222,7 @@ async function fetchTutors() {
     if (["signin", "denied", "setup"].includes(err.code)) { handle(err, false); return; }
     tfailed = err.code === "unknown" ? NEWER : err.message;
   }
+  if (side === "students") S.draw(); // the matches go by them
   if ($("#tutdlg").open) answered(drawTutors);
 }
 const tfocus = f => { const el = $('#tutdlg [data-f="' + CSS.escape(f) + '"]'); if (el) el.focus({preventScroll: true}); };
@@ -1228,6 +1279,7 @@ async function setTutorStatus(t, status) {
     const r = await api("setTutor", {id: t.id, status});
     tut = {list: (r.tutors || []).map(tidyTutor), families: Number(r.families) || 0};
     takeTutors(tut.list.filter(x => x.status === "Waiting").length);
+    if (side === "students") S.draw();
     tmsg = {text: t.name + (status === "Verified" ? " is verified, with the blue check on the website." : status === "Listed" ? " is listed on the website." : status === "Hidden" ? " is hidden from the website." : " is back to waiting."), tone: "ok"};
     toast(tmsg.text);
   } catch (err) {
@@ -1247,8 +1299,8 @@ $("#tutdlg").addEventListener("click", e => { if (e.target === e.currentTarget) 
 $("#tutdlg").addEventListener("close", () => { tmsg = null; if (isBoard()) $("#tutbtn").focus({preventScroll: true}); });
 
 /* ---------- Service Hours: the time each tutor has given ---------- */
-// Each booking marked Done with a tutor counts as one session. Officers add the rest here (weekly sessions set up by email,
-// say), or type them straight into the Service Hours tab. School years run July to June, the way schools count service hours.
+// Each booking marked Done with a tutor counts as one session. A session a tutor added themselves (with a note about it) waits here until an
+// officer counts it. Officers add the rest, or type it straight into the Service Hours tab. School years run July to June, the way schools count service hours.
 let svc = null, sfailed = "", sconfirm = "", sbusy = false, smsg = null, syear = null, stutor = "";
 let sform = {tutor: "", date: "", hours: "1", what: ""};
 const keyDate = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
@@ -1281,10 +1333,15 @@ function openService() {
   $("#svc-t").focus();
   fetchService();
 }
+const takeService = r => { svc = {session: Number(r.session) || 60, sessions: r.sessions || [], entries: r.entries || [], claims: r.claims || []}; };
+function drawClaims() { // how many of those are waiting, on the button
+  const n = students() ? S.claims() : 0;
+  $("#svcv").textContent = n ? String(n) : "";
+  $("#svcbtn").setAttribute("aria-label", "Service Hours" + (n ? ", " + n + (n === 1 ? " session" : " sessions") + " to count" : ""));
+}
 async function fetchService() {
   try {
-    const r = await api("service");
-    svc = {session: Number(r.session) || 60, sessions: r.sessions || [], entries: r.entries || []};
+    takeService(await api("service"));
     sfailed = "";
     drawNames();
   } catch (err) {
@@ -1336,8 +1393,8 @@ function drawService() {
       rows.length ? h("ul", {class: "slog"}, rows.map(r => h("li", {class: r.auto ? "auto" : null},
         h("span", {class: "sd"}, shortKey(r.date)),
         h("span", {class: "sx"}, h("b", {}, r.tutor + " · " + hoursWords(r.hours)),
-          h("small", {}, [r.what, r.auto ? "From a booking marked Done" : r.by ? "Added by " + r.by : ""].filter(Boolean).join(" · "))),
-        r.auto ? null : sconfirm === r.id
+          h("small", {}, [r.what, r.noted ? "Added by the tutor" : r.auto ? "From a booking marked Done" : r.by ? "Added by " + r.by : ""].filter(Boolean).join(" · "))),
+        r.auto && !r.noted ? null : sconfirm === r.id
           ? h("span", {class: "sconf"},
             h("button", {type: "button", class: "mini", "data-f": "sdel-yes", onclick: () => removeHours(r.id)}, "Remove"),
             h("button", {type: "button", class: "mini", "data-f": "sdel-no", onclick: () => soft(() => { sconfirm = ""; drawService(); focusIn("sdel-" + r.id); })}, "Keep"))
@@ -1346,7 +1403,13 @@ function drawService() {
         : h("p", {class: "none"}, "Nothing here" + (span || " yet") + "."),
       h("p", {class: "dhint"}, "A booking counts once it’s marked Done with a tutor. To change one, open the booking."));
 
-    body.replaceChildren(h("div", {class: "sbar"}, ysel, tsel), totals, add, list);
+    const waiting = svc.claims.length ? h("section", {class: "hsec"}, h("h3", {tabindex: "-1", "data-f": "sclaims"}, "Waiting for You", h("span", {class: "count"}, String(svc.claims.length))),
+      h("p", {class: "dhint"}, "Tutors added these sessions themselves. Each one counts once an officer says so."),
+      h("ul", {class: "slog"}, svc.claims.map(c => h("li", {class: "claim"}, h("span", {class: "sd"}, shortKey(c.date)),
+        h("span", {class: "sx"}, h("b", {}, c.tutor + " · " + hoursWords(c.hours)), h("small", {}, String(c.what || "Tutoring").replace(/^Tutoring Session · /, "") + (c.student ? " with " + c.student : ""))),
+        h("span", {class: "sconf"}, h("button", {type: "button", class: "mini", "data-f": "sc-" + c.id, disabled: sbusy ? true : null, onclick: () => countIt(c, true)}, "Count It"),
+          h("button", {type: "button", class: "mini", "data-f": "sx-" + c.id, disabled: sbusy ? true : null, onclick: () => countIt(c, false)}, "Don’t Count")))))) : null;
+    body.replaceChildren(...[h("div", {class: "sbar"}, ysel, tsel), waiting, totals, add, list].filter(Boolean));
   }
   const st = $("#sstate");
   st.textContent = smsg ? smsg.text : "";
@@ -1381,8 +1444,24 @@ async function addHours() {
     drawService();
   }
 }
+// a session a tutor added: it counts, or it doesn't
+async function countIt(c, on) {
+  if (sbusy || !svc) return;
+  sbusy = true; smsg = null; drawService();
+  try {
+    takeService(await api("countNote", {id: c.id, on: on ? "yes" : "no"}));
+    smsg = {text: sentence(on ? "Counted " + hoursWords(c.hours) + " for " + c.tutor : hoursWords(c.hours).replace(/^./, x => x.toUpperCase()) + " for " + c.tutor + (c.hours === 1 ? " doesn’t count" : " don’t count"))};
+    if (students()) S.pull();
+  } catch (err) {
+    if (["signin", "denied", "setup"].includes(err.code)) { sbusy = false; handle(err, false); return; }
+    smsg = {text: err.code === "unknown" ? NEWER : err.message, tone: "err"};
+    if (err.code === "missing") fetchService();
+  }
+  sbusy = false; sconfirm = ""; answered(() => { drawService(); focusIn(svc.claims.length ? "sclaims" : "slist"); });
+}
 async function removeHours(id) {
-  const e = svc && svc.entries.find(x => x.id === id);
+  const e = svc && svc.entries.find(x => x.id === id), noted = svc && !e && svc.sessions.find(x => x.id === id && x.noted);
+  if (noted) return countIt(noted, false);
   if (sbusy || !e) return;
   sbusy = true;
   try {
@@ -1541,6 +1620,18 @@ function sampleApi(action, f) {
     return {ok: true, item: {...it}};
   }
 }
+
+/* ---------- the Students side ---------- */
+const S = window.MSTO_STUDENTS({$, $$, h, icon, row, none, api, react, toast, soft, answered, wide, clip, CLOSED, NEWER, cls, tight, initials, copy, mailText, mailAddr, shortDay, dayOf, ymd, verifiedMark, isBoard, openRequest, slide,
+  items: () => items, tutors: () => tut && tut.list, tutorsFailed: () => tfailed, me: () => me, shown: () => side === "students", today: isoToday, first: firstWord, sessionHours: () => sessionLen() / 60,
+  back: () => closeDetail(true), reload: () => load(false), changed: () => { drawDetail(); drawClaims(); },
+  forget: ids => { // a student was deleted, and their requests with them
+    ids.forEach(id => { gone.add(id); delete drafts[id]; });
+    items = items.filter(i => !ids.includes(i.id));
+    if (svc) svc.sessions = svc.sessions.filter(x => !ids.includes(x.id));
+    if (ids.includes(selected)) selected = null;
+    render(); load(false);
+  }});
 
 syncTheme();
 gate();

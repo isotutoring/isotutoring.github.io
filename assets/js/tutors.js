@@ -199,7 +199,7 @@ function drawRequest() {
     h("div", {class: "reqchip"}, h("span", {class: "tav sm", style: "--tc:" + colorOf(t.id), "aria-hidden": "true"}, initials(t.name)),
       h("span", {class: "mtname"}, t.name, t.verified ? badge() : null),
       h("button", {type: "button", class: "reqx", "aria-label": "Don’t ask for " + t.name, title: "Don’t ask for " + t.name, onclick: () => { setAsked(""); drawRequest(); const f = $("#type .chip[aria-pressed=true]") || $("#subject"); if (f) f.focus(); }}, "×")),
-    h("p", {class: "reqmsg"}, "We’ll ask " + firstName(t.name) + " first and confirm by email. " + (t.taking ? "" : "They’re not taking new students right now, so we may suggest someone else.")));
+    h("p", {class: "reqmsg"}, "We’ll ask " + firstName(t.name) + " first and confirm by email. " + (t.taking ? "" : "They’re not taking new students right now, so unless they already tutor you, we may suggest someone else.")));
 }
 // "Request" on a card opens the Book page in place, keeping the tutor in the address so a reload remembers it
 document.addEventListener("click", e => {

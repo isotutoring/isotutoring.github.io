@@ -41,12 +41,41 @@
 .abar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
 .btn.busy{opacity:.7;pointer-events:none}
 
-/* the parts of the page: sessions first, then tutors or the tutor's own card */
+/* everyone's pages are tabs above the title, all four in one line on a phone */
+@media (max-width:520px){.tabs{gap:.4rem}.tabs .chip{flex:1 1 auto;justify-content:center;padding-inline:.6rem}}
+@media (max-width:374px){.tabs{gap:.3rem}.tabs .chip{padding-inline:.35rem;font-size:.95rem}}
+@media (max-width:339px){.tabs .chip{padding-inline:.3rem;font-size:.9rem}}
+@media (max-width:359px){.roles{gap:.4rem}.roles .chip{padding-inline:.7rem;font-size:.95rem}}
+.gbtn>.gtests{display:flex;flex-wrap:wrap;gap:.6rem} /* the test sign-ins, on this computer only */
+
+/* the parts of a page */
 .apart{margin:0 0 clamp(36px,5vw,60px)}
 .astat+.apart{margin-top:clamp(32px,4vw,48px)}
 .apart>h2,.apart section>h2{margin:0;font-size:clamp(1.7rem,3vw,2.5rem)}
 .apart .asub+#mine,.apart h2+.snote:empty+#mine{margin-top:18px}
-.apart+.ahome{margin-top:-20px}
+.asub+.ahome{margin-top:22px}
+.apart>.asub{margin-bottom:22px}
+.apart>.asub+.subjs{margin-top:28px}
+.apart>.hint{max-width:42em;margin:14px 0 0}
+/* a family's home. Where there's room, their sessions and progress are on the left and their tutor is on the right */
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(34px,3.6vw,56px);align-items:start}
+.duo>.apart{margin:0}
+@media (min-width:961px){
+  .duo{grid-template:"when who" auto "how who" 1fr/minmax(0,1.2fr) minmax(0,1fr)}
+  .duo>.hwhen{grid-area:when}
+  .duo>.hwho{grid-area:who}
+  .duo>.apart{grid-area:how}
+}
+.duo .slist{grid-template-columns:minmax(0,1fr)}
+.duo h2+:is(.tnone,.mytut){margin-top:18px}
+.duo .hint{margin:14px 0 0}
+.duo .hint a{color:var(--accent);text-underline-offset:3px}
+.mytut{display:grid;gap:14px}
+.apart>h2+:is(.nums,.tnone,.slist,.sns,.wkbox){margin-top:20px}
+.apart>.wkbox{padding-top:52px}
+.apart>.sns{max-width:780px}
+.apart .actions{margin-top:1.5rem}
+.kids{margin:16px 0 24px}
 .snote{margin:.6rem 0 18px;font-weight:600;font-size:1.06rem}
 .snote:empty{margin:0}
 .snote:focus{outline:none}
@@ -73,11 +102,12 @@
 .slog small{display:block;color:var(--muted);font-weight:400}
 .aprof .hint{margin:.4rem 0 0}
 
-/* a family's home: tutors on the left, the map on the right */
+/* the tutors near a family on the left, the map on the right */
 .ahome{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(22px,2.6vw,36px);align-items:start}
 .afilters{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 18px}
 .afilters select{max-width:100%;font-weight:600}
 .afilters .chip{min-height:48px}
+@media (max-width:359px){.afilters .seg{gap:.4rem}.afilters .chip{padding-inline:.7rem;font-size:.95rem}}
 .asec{margin:28px 0 12px;font-size:1.4rem}
 .asec small{margin-left:.45rem;color:var(--muted);font-weight:500;font-size:1.05rem}
 .aside{position:sticky;top:calc(var(--bar) + 20px);display:grid;gap:14px}
@@ -85,6 +115,7 @@
 :root[data-theme=dark] .amap{--shorewater:#237690;--land:#22313A;--onwater:#EDF3F4}
 .amap svg{display:block;width:100%;height:auto;background:var(--land)}
 .amap figcaption{padding:13px 18px 16px;color:var(--ink2);font-size:.98rem;line-height:1.45}
+.amap a{color:inherit;text-underline-offset:3px}
 .amap .lake{fill:var(--shorewater)}
 .amap .sch{fill:var(--muted);opacity:.5}
 .amap .sch.has{fill:var(--accent);opacity:1}
@@ -102,6 +133,9 @@
 .aprof dt{color:var(--muted)}
 .aprof dd{margin:0;overflow-wrap:anywhere}
 .aprof .tbusy{margin:0 0 1.1rem;line-height:1.45}
+.aprof:is(.mine,.hoursbox){max-width:780px;padding:clamp(20px,2.8vw,34px)}
+.aprof.mine dl{gap:.55rem 1.6rem}
+.hoursbox .stotal{margin-top:0}
 .aconf{display:grid;gap:.7rem;margin-top:.9rem;padding:14px 16px;border-radius:var(--cut);background:color-mix(in srgb,var(--err) 15%,var(--paper))}
 .aconf p{margin:0;line-height:1.45}
 
@@ -116,7 +150,7 @@
 
 @media (max-width:960px){
   .ahome,.atut{grid-template-columns:minmax(0,1fr)}
-  /* one column: the map first, then the tutors, then the profile */
+  /* one column: the map first, then the tutors */
   .aside{display:contents}
   .aside .amap{order:-1}
 }
@@ -136,3 +170,45 @@
   .asess select{padding:.5rem 1.8rem .5rem .75rem;background-position:right .6rem center;font-size:.96rem}
 }
 @media (max-width:319px){.aform{padding-inline:15px}}
+
+/* a tutor's students: what they need, where each topic stands, and the notes so far */
+.stu{padding:clamp(20px,2.8vw,36px);border-radius:var(--cut-l);background:var(--bg2)}
+.stu+.stu{margin-top:18px}
+.stu+.apart{margin-top:clamp(32px,4vw,48px)}
+.stuh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
+.stuh h2{margin:0 0 .3rem;font-size:clamp(1.7rem,3vw,2.3rem)}
+.stuh p{margin:.1rem 0 0;color:var(--ink2);line-height:1.45}
+.stuh .tfacts{margin-top:.6rem}
+.stu>.subjs{margin-top:26px}
+:is(.stu,.apart)>.subjs:has(>:only-child){max-width:780px} /* one subject: as wide as the notes under it */
+.stu>.nform{margin-top:20px;padding-top:20px;border-top:2px solid var(--line)}
+.stu>.sns{max-width:780px}
+.stu>.hint{margin:16px 0 0}
+.stu .actions{margin-top:1.2rem}
+.sn .abar{gap:.2rem 1.2rem}
+.sn .linkbtn,.ntops>.linkbtn{display:inline-flex;align-items:center;gap:.35rem;min-height:40px}
+.sn .aconf{margin-top:0}
+
+/* the note itself: mostly choices */
+:is(.asess,.sn,.stu,.nform):focus{outline:none} /* they only hold the focus for the list in them (account.js) */
+.asess.open{grid-column:1/-1;max-width:820px}
+.nform{display:grid;gap:22px;max-width:780px;min-width:0}
+.schange>.nform{padding-top:18px;border-top:2px solid var(--line)}
+.nform .hint{margin:0}
+.nform .af>.hint{margin:-4px 0 12px}
+.nform .af>small{margin:-4px 0 4px}
+.nrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.ntops{display:grid;gap:18px;justify-items:start}
+.ntop{display:grid;gap:10px;width:100%;min-width:0}
+.ntop+.ntop{padding-top:18px;border-top:2px solid var(--line)}
+.npick{display:flex;gap:8px}
+.npick select{flex:1 1 auto;max-width:440px}
+.ntop>input{max-width:440px}
+.nx{display:grid;place-items:center;flex:none;width:44px;border:0;border-radius:var(--cut-s);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .16s}
+.nx:hover{background:var(--paper2)}
+.nx .ic{width:18px;height:18px}
+.nform .chip{background:var(--paper)}
+.nform .chip:hover{background:var(--paper2)}
+.nform .chip[aria-pressed=true]{background:var(--lake)}
+:root[data-theme=dark] .nform .chip[aria-pressed=true]{background:var(--lake3)}
+@media (max-width:520px){.nsteps{display:grid;grid-template-columns:1fr 1fr}.nsteps .chip{justify-content:center;padding-inline:.4rem}}
