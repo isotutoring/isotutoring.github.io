@@ -21,13 +21,13 @@
 <meta name="theme-color" content="#17658F">
 <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/base.css?v=147">
-<link rel="stylesheet" href="assets/css/sections.css?v=147">
-<link rel="stylesheet" href="assets/css/pages.css?v=147">
-<link rel="stylesheet" href="assets/css/map.css?v=147">
-<link rel="stylesheet" href="assets/css/search.css?v=147">
-<link rel="stylesheet" href="assets/css/tutors.css?v=147">
-<link rel="stylesheet" href="assets/css/flow.css?v=147">
+<link rel="stylesheet" href="assets/css/base.css?v=148">
+<link rel="stylesheet" href="assets/css/sections.css?v=148">
+<link rel="stylesheet" href="assets/css/pages.css?v=148">
+<link rel="stylesheet" href="assets/css/map.css?v=148">
+<link rel="stylesheet" href="assets/css/search.css?v=148">
+<link rel="stylesheet" href="assets/css/tutors.css?v=148">
+<link rel="stylesheet" href="assets/css/flow.css?v=148">
 <script>
 /* Before anything is drawn: daylight, or the night look if it was chosen here before, and the page this address asks for (base.css shows it from data-first),
    so the first thing on screen is already the right page. It waits for the lettering, but never more than about a second, so the words don't
@@ -41,13 +41,13 @@
   setTimeout(function(){d.classList.add("ready")},5000);
 })(document.documentElement);
 </script>
-<script src="assets/js/data.js?v=147" defer blocking="render"></script>
-<script src="assets/js/ui.js?v=147" defer blocking="render"></script>
-<script src="assets/js/features.js?v=147" defer blocking="render"></script>
-<script src="assets/js/tutors.js?v=147" defer blocking="render"></script>
-<script src="assets/js/search.js?v=147" defer blocking="render"></script>
-<script src="assets/js/press.js?v=147" defer></script>
-<script src="assets/js/table.js?v=147" defer></script>
+<script src="assets/js/data.js?v=148" defer blocking="render"></script>
+<script src="assets/js/ui.js?v=148" defer blocking="render"></script>
+<script src="assets/js/features.js?v=148" defer blocking="render"></script>
+<script src="assets/js/tutors.js?v=148" defer blocking="render"></script>
+<script src="assets/js/search.js?v=148" defer blocking="render"></script>
+<script src="assets/js/press.js?v=148" defer></script>
+<script src="assets/js/table.js?v=148" defer></script>
 <noscript><style>.page{display:block!important}.foot{visibility:visible!important}</style></noscript>
 </head>
 <body>
@@ -460,13 +460,14 @@
 <footer class="foot">
   <div class="shore" aria-hidden="true"><svg class="capitol"><use href="#capitol"/></svg><svg class="w1"><use href="#n1"/></svg><svg class="w2"><use href="#n2"/></svg><svg class="w3"><use href="#n3"/></svg></div>
   <div class="fbody"><div class="wrap">
-    <div class="fcols">
-      <div class="fiso"><svg class="logo" viewBox="0 0 740 352" role="img" aria-label="ISO"><use href="#i-logo"/></svg><p>A student-led not-for-profit offering K–&#8288;12 tutoring in the Madison area.</p><a class="btn sm" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Tutor</a><div class="socials" id="socials" hidden></div></div>
-      <nav class="flinks" aria-labelledby="fl-a"><h2 id="fl-a">About</h2><a href="#mission">Mission</a><a href="#team">Team</a><a href="#news">News &amp; Events</a><a href="#contact">Contact</a></nav>
-      <nav class="flinks" aria-labelledby="fl-h"><h2 id="fl-h">Get Help</h2><a href="#book">Book a Session</a><a href="#tutors">Tutors</a><a href="#resources">Resources</a><a href="#map">Map</a></nav>
-      <nav class="flinks" aria-labelledby="fl-k"><h2 id="fl-k">Good to Know</h2><a href="#faq">FAQ</a><a href="#safety">Safety &amp; Expectations</a><a href="#terms">Terms and Conditions</a><a href="#privacy">Privacy</a></nav>
+    <div class="fgrid">
+      <svg class="logo" viewBox="0 0 740 352" role="img" aria-label="ISO"><use href="#i-logo"/></svg>
+      <p>A student-led not-for-profit offering K–&#8288;12 tutoring in the Madison area.</p>
+      <a class="btn sm" href="https://form.typeform.com/to/O9Zp1TKj" target="_blank" rel="noopener">Become a Tutor</a>
+      <div class="socials" id="socials" hidden></div>
+      <p class="fine"><span>© <b id="year">2026</b> ISO, the Isthmus Student Organization.</span> <span>Madison, Wisconsin.</span></p>
+      <p class="fine"><span>The edges of the water are the real shores of our two lakes.</span> <span>Map data ©&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span></p>
     </div>
-    <div class="fine"><span>© <span id="year">2026</span> ISO, the Isthmus Student Organization. Madison, Wisconsin.</span><span>The edges of the water are the real shores of our two lakes. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</span></div>
   </div></div>
 </footer>
 
@@ -483,8 +484,8 @@
 <!-- The 3D map: a big library and the scripts that draw with it, so they don't run here. ui.js loads them, in this order, once the page
      has been quiet for a moment, or as soon as someone heads for the map. -->
 <script type="text/plain" data-later data-src="assets/js/lib/three.min.js"></script>
-<script type="text/plain" data-later data-src="assets/js/prepare.js?v=147"></script>
+<script type="text/plain" data-later data-src="assets/js/prepare.js?v=148"></script>
 <script type="text/plain" data-later data-src="assets/js/madison-geo.js?v=138"></script>
-<script type="text/plain" data-later data-src="assets/js/map3d.js?v=147"></script>
+<script type="text/plain" data-later data-src="assets/js/map3d.js?v=148"></script>
 </body>
 </html>

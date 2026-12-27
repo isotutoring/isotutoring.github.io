@@ -250,22 +250,31 @@ html[data-melt~=in] :is(header.site,.menu,.chev,.burger span,.drawer,.drawer *,.
 .wall{fill:var(--accent);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
 .cuts{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .lady{fill:var(--sun2)}
-.fbody{position:relative;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));background:var(--lake)}
-.fcols{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:34px clamp(22px,3.4vw,52px)}
-.fiso .logo{height:clamp(54px,5.4vw,78px)}
-.fiso p{max-width:23em;margin:.9rem 0 1.2rem;font-size:1.06rem}
-.flinks h2{margin:0 0 .35rem;font-size:1.2rem;letter-spacing:0}
-.flinks a{display:flex;align-items:center;min-height:36px;padding-block:5px;width:fit-content;color:inherit;font-size:1.05rem;line-height:1.25;text-decoration:none}
-.foot :is(.flinks a,.fine a,.soc):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.socials{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin-top:1rem}
+.fbody{position:relative;padding:clamp(14px,2vw,30px) 0 calc(58px + env(safe-area-inset-bottom,0px));background:var(--lake)} /* the round button has room under the small print */
+/* one row from edge to edge, with the same room between all of it, and the small print in two halves: under the logo and under the button */
+.fgrid{display:grid;grid-template-columns:auto minmax(0,18.2em) auto auto;justify-content:space-between;align-items:center;gap:clamp(52px,6.4vw,96px) clamp(28px,3.6vw,56px)}
+.fgrid .logo{height:clamp(60px,6.2vw,84px)}
+.fgrid p{margin:0;font-size:1.06rem;text-wrap:balance}
+.foot :is(.fine a,.soc):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.socials{display:flex;flex-wrap:wrap;gap:.2rem clamp(1.4rem,2.6vw,2.4rem)}
 .socials[hidden]{display:none}
 .soc{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;color:inherit;font-weight:600;text-decoration:none}
 .soc .ic{width:1.35rem;height:1.35rem;stroke-width:1.9}
-.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 2rem;margin-top:clamp(28px,3.4vw,50px);padding-right:64px;font-size:.95rem;opacity:.95} /* room for the round button */
-.fine span{text-wrap:pretty}
+.fgrid .fine{grid-column:span 2;align-self:start;font-size:.95rem;text-wrap:pretty;opacity:.95}
+.fine span{display:block;text-wrap:balance} /* a sentence to a line; on smaller screens the first two share one */
+.fine b{font-weight:inherit}
 .fine a{color:inherit;text-underline-offset:3px}
-@media (max-width:900px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}.fiso{grid-column:1/-1}}
-@media (max-width:600px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.flinks:last-child{grid-column:1/-1}.flinks a{min-height:40px}.fine{display:grid;padding:0 0 50px}}
+@media (max-width:1100px){ /* two by two on a tablet */
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(19.4rem,1fr);justify-items:start;gap:34px 28px}
+  .fgrid .fine{grid-column:1/-1;margin-top:18px;padding-right:64px}
+  .fgrid .fine+.fine{margin-top:-20px}
+  .socials+.fine span{display:inline}
+}
+@media (max-width:600px){ /* one below the other on a phone */
+  .fgrid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .fgrid .fine{padding:0}
+  .fgrid .fine+.fine{margin:-12px 0 30px}
+}
 
 @media print{ /* on paper the writing is dark on white, without the water */
   .js .rv,.lit .lw{opacity:1!important;translate:none!important}
