@@ -108,7 +108,9 @@ const ALL = (D.team || []).concat(D.leads || [], named);
 const initials = n => n.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
 // data.js: photo is a picture in assets/img/team. Until there is one, the plate shows their initials
 const portrait = m => m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async">` : esc(initials(m.name));
-const plate = (m, i) => `<div class="plate p${i % 4}${m.photo ? " pic" : ""}" aria-hidden="true">${portrait(m)}</div>`;
+// the plate's color goes by their place in their own group, so someone new on the executive team doesn't change the others'
+const tone = i => (i < nT ? i : i - nT + 1) % 4;
+const plate = (m, i) => `<div class="plate p${tone(i)}${m.photo ? " pic" : ""}" aria-hidden="true">${portrait(m)}</div>`;
 function person(m, i) {
   if (!m.name) return `<div class="person open-pos"><div class="plate open">Position Open</div><p class="role">${esc(m.role)}</p><h3>Join the Team</h3><a class="go" href="${esc(D.typeform)}" target="_blank" rel="noopener">Apply to Tutor</a></div>`;
   return `<article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-i="${i}" aria-label="${esc(m.name + ", " + (m.full || m.role) + ". Open bio")}">${plate(m, i)}<p class="role">${esc(m.role)}</p><h3>${esc(m.name)}</h3>${m.full ? `<p class="full">${esc(m.full)}</p>` : ""}</article>`;

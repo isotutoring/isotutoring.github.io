@@ -20,7 +20,8 @@ window.MSTO = {
     {name:"Atticus Wykle", role:"COO", full:"Chief Operating Officer", bio:"", photo:""},
     {name:"", role:"CPO", full:"Chief People Officer", bio:"", photo:""},
     {name:"", role:"CMO", full:"Chief Marketing Officer", bio:"", photo:""},
-    {name:"Raphael Shelef", role:"CAO", full:"Chief Academic Officer", bio:"", photo:""}
+    {name:"Raphael Shelef", role:"CAO", full:"Chief Academic Officer", bio:"", photo:""},
+    {name:"Daniel Lee", role:"CDO", full:"Chief Development Officer", bio:"", photo:""}
   ],
   leads: [
     {name:"", role:"English Lead", full:"Lead Tutor", bio:"", photo:""},
