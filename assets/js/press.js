@@ -25,6 +25,8 @@ window.MSTO_MELT = (kind, change, late, turn) => { // turn: which way it goes, l
   const done = () => { if (melting === t) { melting = null; root.removeAttribute("data-melt"); root.removeAttribute("data-turn"); } };
   melting = t; t.finished.then(done, done); t.ready.catch(() => {}); // a newer change cut in
 };
+// for moving the page after a change: once the new picture is all there, so the two never overlap. Right away if nothing's melting
+window.MSTO_MELT.settled = f => { if (melting) melting.finished.then(f, f); else f(); };
 
 /* ---------- every press counts. While something melts, the browser gives many presses to the picture, where they're lost. So the picture finishes at once,
    and the press goes to what's really there ---------- */

@@ -21,13 +21,13 @@
 <meta name="theme-color" content="#17658F">
 <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/base.css?v=145">
-<link rel="stylesheet" href="assets/css/sections.css?v=145">
-<link rel="stylesheet" href="assets/css/pages.css?v=145">
-<link rel="stylesheet" href="assets/css/map.css?v=145">
-<link rel="stylesheet" href="assets/css/search.css?v=145">
-<link rel="stylesheet" href="assets/css/tutors.css?v=145">
-<link rel="stylesheet" href="assets/css/flow.css?v=145">
+<link rel="stylesheet" href="assets/css/base.css?v=146">
+<link rel="stylesheet" href="assets/css/sections.css?v=146">
+<link rel="stylesheet" href="assets/css/pages.css?v=146">
+<link rel="stylesheet" href="assets/css/map.css?v=146">
+<link rel="stylesheet" href="assets/css/search.css?v=146">
+<link rel="stylesheet" href="assets/css/tutors.css?v=146">
+<link rel="stylesheet" href="assets/css/flow.css?v=146">
 <script>
 /* Before anything is drawn: daylight, or the night look if it was chosen here before, and the page this address asks for (base.css shows it from data-first),
    so the first thing on screen is already the right page. It waits for the lettering, but never more than about a second, so the words don't
@@ -41,13 +41,13 @@
   setTimeout(function(){d.classList.add("ready")},5000);
 })(document.documentElement);
 </script>
-<script src="assets/js/data.js?v=145" defer blocking="render"></script>
-<script src="assets/js/ui.js?v=145" defer blocking="render"></script>
-<script src="assets/js/features.js?v=145" defer blocking="render"></script>
-<script src="assets/js/tutors.js?v=145" defer blocking="render"></script>
-<script src="assets/js/search.js?v=145" defer blocking="render"></script>
-<script src="assets/js/press.js?v=145" defer></script>
-<script src="assets/js/table.js?v=145" defer></script>
+<script src="assets/js/data.js?v=146" defer blocking="render"></script>
+<script src="assets/js/ui.js?v=146" defer blocking="render"></script>
+<script src="assets/js/features.js?v=146" defer blocking="render"></script>
+<script src="assets/js/tutors.js?v=146" defer blocking="render"></script>
+<script src="assets/js/search.js?v=146" defer blocking="render"></script>
+<script src="assets/js/press.js?v=146" defer></script>
+<script src="assets/js/table.js?v=146" defer></script>
 <noscript><style>.page{display:block!important}.foot{visibility:visible!important}</style></noscript>
 </head>
 <body>
@@ -296,10 +296,10 @@
       <h3>Your Session</h3>
       <div class="reqt" id="reqtutor" hidden></div>
       <div class="field"><span class="lbl" id="type-l">Session Type</span><div class="seg" role="group" aria-labelledby="type-l" id="type"><button type="button" class="chip" aria-pressed="true" data-v="Initial Consultation">Initial Consultation</button><button type="button" class="chip" aria-pressed="false" data-v="Tutoring Session">Tutoring Session</button></div><p class="hint" id="typehint"><span class="on">A first meeting with the student and a parent/guardian to talk about what the student needs.</span><span>A session with your tutor. New to ISO? Start with an initial consultation.</span></p></div>
-      <div class="field"><label for="subject" id="subject-l">Subject</label><select id="subject"><option value="">Choose a Subject</option></select></div>
-      <div class="field"><label for="grade">Grade</label><select id="grade"><option value="">Choose a Grade</option><option>Kindergarten</option></select></div>
+      <div class="field"><label for="subject" id="subject-l">Subject</label><select id="subject" aria-describedby="e-b-subject"><option value="">Choose a Subject</option></select><p class="err" id="e-b-subject"></p></div>
+      <div class="field"><label for="grade">Grade</label><select id="grade" aria-describedby="e-b-grade"><option value="">Choose a Grade</option><option>Kindergarten</option></select><p class="err" id="e-b-grade"></p></div>
       <div class="field"><label for="goal">Main Goal (optional)</label><select id="goal"><option value="">Choose a Goal</option><option>Homework Help</option><option>Catching Up in Class</option><option>Preparing for a Test</option><option>Getting Ahead</option><option>Building Confidence</option><option>Something Else</option></select></div>
-      <div class="field"><span class="lbl" id="fmt-l">Format</span><div class="seg" role="group" aria-labelledby="fmt-l" id="fmt"><button type="button" class="chip" aria-pressed="false" data-v="In-Person"><svg class="ic"><use href="#i-pin"/></svg>In-Person</button><button type="button" class="chip" aria-pressed="false" data-v="Online"><svg class="ic"><use href="#i-video"/></svg>Online</button></div></div>
+      <div class="field"><span class="lbl" id="fmt-l">Format</span><div class="seg" role="group" aria-labelledby="fmt-l" aria-describedby="e-b-fmt" id="fmt"><button type="button" class="chip" aria-pressed="false" data-v="In-Person"><svg class="ic"><use href="#i-pin"/></svg>In-Person</button><button type="button" class="chip" aria-pressed="false" data-v="Online"><svg class="ic"><use href="#i-video"/></svg>Online</button></div><p class="err" id="e-b-fmt"></p></div>
     </div>
     <div class="box btime rv">
       <h3><span id="dt-t">Day and Time</span></h3>
@@ -307,7 +307,9 @@
       <div class="cal" id="dow" aria-hidden="true"></div>
       <div class="cal calgrid" id="calgrid" role="group" aria-label="Available days"></div>
       <p class="hint" id="slothint">Highlighted days have open times. Choose one to see them.</p>
-      <div class="slots" id="slots" role="group" aria-label="Open times"></div>
+      <div class="slots" id="slots" role="group" aria-label="Open times" aria-describedby="e-b-when"></div>
+      <p class="err" id="e-b-when"></p>
+      <div class="mgnew" id="mgnew" hidden></div>
       <div class="wl" id="wl" hidden>
         <p class="hint" id="wlhint"></p>
         <div class="field"><span class="lbl" id="wd-l">Days That Work</span><div class="wdays" role="group" aria-labelledby="wd-l" aria-describedby="wd-h" id="wdays"><button type="button" class="chip" aria-pressed="false" data-v="Mon" aria-label="Monday">Mon</button><button type="button" class="chip" aria-pressed="false" data-v="Tue" aria-label="Tuesday">Tue</button><button type="button" class="chip" aria-pressed="false" data-v="Wed" aria-label="Wednesday">Wed</button><button type="button" class="chip" aria-pressed="false" data-v="Thu" aria-label="Thursday">Thu</button><button type="button" class="chip" aria-pressed="false" data-v="Fri" aria-label="Friday">Fri</button><button type="button" class="chip" aria-pressed="false" data-v="Sat" aria-label="Saturday">Sat</button><button type="button" class="chip" aria-pressed="false" data-v="Sun" aria-label="Sunday">Sun</button></div><p class="hint small" id="wd-h">Choose as many as you like, or none if any day works.</p></div>
@@ -321,9 +323,9 @@
       <p id="summary" class="hint" aria-live="polite"></p>
       <div class="bdet" id="bdet">
         <p class="lbl bdh">Your Details</p>
-        <div class="field fl"><input id="b-student" autocomplete="off" maxlength="120" placeholder=" " required><label for="b-student">Student Name</label><p class="err" id="e-b-student"></p></div>
+        <div class="field fl"><input id="b-student" autocomplete="off" maxlength="120" placeholder=" " required aria-describedby="e-b-student"><label for="b-student">Student Name</label><p class="err" id="e-b-student"></p></div>
         <div class="field fl"><input id="b-guardian" autocomplete="name" maxlength="120" placeholder=" "><label for="b-guardian">Parent or Guardian (optional)</label></div>
-        <div class="field fl"><input id="b-email" type="email" autocomplete="email" maxlength="200" placeholder=" " required><label for="b-email">Email</label><p class="err" id="e-b-email"></p></div>
+        <div class="field fl"><input id="b-email" type="email" autocomplete="email" maxlength="200" placeholder=" " required aria-describedby="e-b-email"><label for="b-email">Email</label><p class="err" id="e-b-email"></p></div>
         <div class="field fl"><textarea id="b-notes" maxlength="1900" placeholder=" "></textarea><label for="b-notes">Notes (optional)</label></div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input id="b-web" tabindex="-1" autocomplete="off"></label></div>
       </div>
@@ -481,8 +483,8 @@
 <!-- The 3D map: a big library and the scripts that draw with it, so they don't run here. ui.js loads them, in this order, once the page
      has been quiet for a moment, or as soon as someone heads for the map. -->
 <script type="text/plain" data-later data-src="assets/js/lib/three.min.js"></script>
-<script type="text/plain" data-later data-src="assets/js/prepare.js?v=145"></script>
+<script type="text/plain" data-later data-src="assets/js/prepare.js?v=146"></script>
 <script type="text/plain" data-later data-src="assets/js/madison-geo.js?v=138"></script>
-<script type="text/plain" data-later data-src="assets/js/map3d.js?v=145"></script>
+<script type="text/plain" data-later data-src="assets/js/map3d.js?v=146"></script>
 </body>
 </html>

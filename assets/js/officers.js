@@ -25,6 +25,8 @@ let token = "", tokenExp = 0, me = null, items = [], sheetUrl = "", sheetId = nu
 const view = {kind: "all", status: "Open", q: ""};
 let selected = null;
 const drafts = {}; // what you've typed but not sent, per request, so a refresh never wipes it
+const gone = new Set(); // what was deleted here, so a list that was already on its way doesn't bring it back
+const CALLED = {booking: "booking", waitlist: "waitlist request", message: "message"};
 
 /* ---------- small helpers ---------- */
 // Elements are built from text nodes only: whatever a family typed into a form is shown as text, never run as code.
@@ -249,7 +251,7 @@ async function load(signin) {
   try {
     const data = await api("list");
     const before = new Set(items.map(i => i.id)), had = lastLoad > 0;
-    items = (data.items || []).map(tidy);
+    items = (data.items || []).map(tidy).filter(i => !gone.has(i.id));
     sheetUrl = safeSheet(data.sheetUrl); sheetId = data.sheetId == null ? null : data.sheetId; alerts = data.alerts !== false;
     family = data.family === true; familyKnown = data.family !== undefined; links = data.links === true; reminders = String(data.reminders || "");
     takeHours(data.hours);
@@ -292,7 +294,7 @@ function openBoard() {
 function showGate(msg, tone) {
   clearTimers();
   items = []; selected = null; me = null; lastLoad = 0; sheetUrl = ""; sheetId = null;
-  Object.keys(drafts).forEach(k => delete drafts[k]);
+  Object.keys(drafts).forEach(k => delete drafts[k]); gone.clear();
   closeDetail(false);
   $("#list").textContent = ""; $("#tiles").textContent = ""; $("#lcount").textContent = "";
   const det = $("#detail"); det.textContent = ""; det.dataset.key = "";
@@ -423,7 +425,7 @@ function emailsOf(s) {
 const ahead = it => { const d = dayOf(it.day); return !!d && d >= isoToday(); };
 function drawDetail(force) {
   const box = $("#detail"), it = items.find(i => i.id === selected) || null, dr = it ? drafts[it.id] : null;
-  const key = it ? JSON.stringify(it) + sheetUrl + hoursKey() + family + JSON.stringify(dr ? [dr.move, dr.cancel] : null) : "none:" + items.length;
+  const key = it ? JSON.stringify(it) + sheetUrl + hoursKey() + family + JSON.stringify(dr ? [dr.move, dr.cancel, dr.del] : null) : "none:" + items.length;
   if (!force && box.dataset.key === key) return; // nothing changed: leave it alone, so whatever you're typing stays put
   const focusF = box.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
   box.dataset.key = key;
@@ -442,6 +444,13 @@ function drawDetail(force) {
     h("p", {}, "Cancel this booking? We’ll email the family to let them know."),
     h("button", {type: "button", class: "btn sm", "data-f": "cyes", onclick: () => { delete draft(it.id).cancel; setStatus(it.id, "Cancelled"); focusOn("st-Cancelled"); }}, "Cancel Booking"),
     h("button", {type: "button", class: "btn ghost sm", "data-f": "cno", onclick: () => soft(() => { delete draft(it.id).cancel; drawDetail(true); focusOn("st-Cancelled"); })}, "Keep It")) : null;
+
+  const erase = d.del ? h("div", {class: "dconfirm", role: "group", "aria-label": "Delete this " + CALLED[it.kind]},
+    h("p", {}, "Delete this " + CALLED[it.kind] + " for good? " + (live && ahead(it) ? "The family won’t hear about it. " + (family && it.email ? "To let them know, mark it Cancelled first." : "Let them know yourself if they’re still coming.")
+      : booking && it.status === "Done" && it.tutor && dayOf(it.day) ? it.tutor + "’s time for this session leaves Service Hours too." : "It leaves the Google Sheet too.")),
+    h("button", {type: "button", class: "btn sm" + (d.del.busy ? " busy" : ""), "data-f": "dyes", "aria-busy": d.del.busy ? "true" : null, onclick: () => doDelete(it.id)}, d.del.busy ? "Deleting…" : "Delete"),
+    h("button", {type: "button", class: "btn ghost sm", "data-f": "dno", onclick: () => { if (!pending.has(it.id)) soft(() => { delete draft(it.id).del; drawDetail(true); focusOn("del"); }); }}, "Keep It"),
+    d.del.err ? h("p", {class: "dhint err", role: "alert"}, d.del.err) : null) : null;
 
   const sent = emailsOf(it.emailed);
   const contact = h("section", {class: fam ? "dcard" : "dcard full"}, h("h3", {}, "Contact"),
@@ -502,8 +511,9 @@ function drawDetail(force) {
   box.replaceChildren(...[
     h("div", {class: "dtop"},
       h("button", {type: "button", class: "dback", "data-f": "back", onclick: () => closeDetail(true)}, icon("back"), "All Requests"),
-      h("span", {class: "dkind"}, booking ? "Booking" : wl ? "Waitlist" : "Message"),
-      h("time", {datetime: it.received}, "Received " + when(it.received))),
+      h("p", {class: "dmeta"}, h("b", {}, booking ? "Booking" : wl ? "Waitlist" : "Message"), " ", h("time", {datetime: it.received}, "Received " + when(it.received))),
+      h("button", {type: "button", class: "ddel", "data-f": "del", "aria-label": "Delete this " + CALLED[it.kind], onclick: () => askDelete(it.id)}, icon("trash"), "Delete")),
+    erase,
     h("h2", {class: "dname", id: "d-name"}, it.name || "No Name Given"),
     h("p", {class: "dsub"}, subline(it)),
     steps, confirm,
@@ -515,9 +525,50 @@ function pickStatus(id, s) {
   const it = items.find(x => x.id === id);
   if (!it) return;
   // cancelling a booking that's still ahead emails the family, so it asks first
-  if (s === "Cancelled" && it.kind === "booking" && it.status !== "Cancelled" && family && it.email && ahead(it)) return soft(() => { draft(id).cancel = true; drawDetail(true); focusOn("cyes"); });
-  delete draft(id).cancel;
+  if (s === "Cancelled" && it.kind === "booking" && it.status !== "Cancelled" && family && it.email && ahead(it)) return soft(() => { delete draft(id).del; draft(id).cancel = true; drawDetail(true); focusOn("cyes"); });
+  delete draft(id).cancel; delete draft(id).del;
   setStatus(id, s);
+}
+
+/* ---------- deleting a request for good ---------- */
+// It asks once, right under the button, with Keep It ready to press. Deleting never emails anyone.
+function askDelete(id) {
+  if (pending.has(id)) return;
+  soft(() => { const d = draft(id); delete d.cancel; d.del = {busy: false, err: ""}; drawDetail(true); focusOn("dno"); });
+}
+async function doDelete(id) {
+  const it = items.find(x => x.id === id), del = draft(id).del;
+  if (!it || !del || del.busy || pending.has(id)) return;
+  let there = true;
+  del.busy = true; del.err = ""; pending.add(id); drawDetail(true);
+  try { await api("delete", {id}); } catch (err) {
+    if (err.code === "missing") there = false; // another officer got there first, so it's gone either way
+    else {
+      pending.delete(id); del.busy = false;
+      if (["signin", "denied", "setup"].includes(err.code)) return handle(err, false);
+      del.err = err.code === "unknown" ? NEWER : err.message;
+      drawDetail(true);
+      return;
+    }
+  }
+  const vis = visible(), i = vis.findIndex(x => x.id === id), next = i < 0 ? null : vis[i + 1] || vis[i - 1] || null, open = selected === id;
+  pending.delete(id); gone.add(id); delete drafts[id];
+  items = items.filter(x => x.id !== id);
+  items.forEach(x => { if (there && x.row > it.row) x.row--; }); // in the Sheet, everything under it moved up one
+  if (svc) svc.sessions = svc.sessions.filter(x => x.id !== id);
+  toast(there ? "Deleted " + (it.name ? it.name + "’s " : "the ") + CALLED[it.kind] + "." : "Another officer already deleted it.");
+  if (!open) return answered(render); // you've opened another one since
+  if (wide.matches) return answered(() => { selected = next && next.id; render(); $("#detail").scrollTop = 0; $("#detail").focus({preventScroll: true}); });
+  // on a phone, it slides away and you're back at the list, without it. The list is redrawn under it first, so nothing holds up the slide
+  const box = $("#detail");
+  selected = null; box.dataset.key = "none:" + items.length;
+  render();
+  requestAnimationFrame(() => setTimeout(() => {
+    if (selected) return; // you've opened another one since
+    selected = next && next.id;
+    closeDetail(true);
+    setTimeout(() => { if (!$("#board").classList.contains("open")) { box.textContent = ""; box.dataset.key = ""; } }, 400);
+  }));
 }
 
 /* ---------- moving a booking to another day or time ---------- */
@@ -1462,6 +1513,7 @@ function sampleApi(action, f) {
     }
     const it = sample.items.find(x => x.id === f.id);
     if (!it) return {ok: false, error: "missing", message: "That request wasn’t found."};
+    if (action === "delete") { sample.items = sample.items.filter(x => x !== it); return {ok: true, id: it.id}; }
     if (action === "move") {
       if (it.kind !== "booking" || CLOSED.includes(it.status)) return {ok: false, error: "bad", message: "This booking is marked " + it.status + ". Change its status first to move it."};
       const day = keyDate(f.date).toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"}), words = (x, t) => x.replace(/, \d{4}$/, "") + " at " + t;

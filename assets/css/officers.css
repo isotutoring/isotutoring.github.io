@@ -138,9 +138,12 @@ body:has(#board:not([hidden])) .otop{padding-inline:max(var(--gut),calc((100% - 
 .dempty{display:grid;place-items:center;align-content:center;min-height:340px;color:var(--muted);font-size:1.08rem;text-align:center}
 .dempty p{max-width:24em;margin:0}
 .dtop{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;color:var(--muted)}
-.dback{display:none;align-items:center;gap:.4rem;min-height:44px;margin-right:auto;padding:0 1rem 0 .8rem;border:0;border-radius:var(--cut-s);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer}
-.dback .ic{width:19px;height:19px}
-.dkind{color:var(--ink);font-weight:700}
+.dback,.ddel{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 1rem 0 .8rem;border:0;border-radius:var(--cut-s);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer;transition:background .16s}
+.dback{display:none;margin-right:auto}
+.ddel:hover{background:color-mix(in srgb,var(--err) 15%,var(--card))}
+:is(.dback,.ddel) .ic{width:19px;height:19px}
+.dmeta{flex:1 1 0;min-width:0;margin:0}
+.dmeta b{margin-right:.35rem;color:var(--ink)}
 .dname{margin:.5rem 0 .1rem;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;overflow-wrap:anywhere}
 .dsub{margin:0;color:var(--ink2);font-size:1.05rem}
 .dsteps{display:flex;flex-wrap:wrap;gap:8px;margin:1.25rem 0 1.4rem}
@@ -192,11 +195,12 @@ p.none{margin:0}
 /* narrower screens: the list fills the page, and a request slides in over it */
 @media (max-width:999px){
   .split{grid-template-columns:minmax(0,1fr)}
-  .detail{--card:var(--bg2);position:fixed;inset:0;z-index:60;max-height:none;padding:16px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--bg);transform:translateX(104%);visibility:hidden;transition:transform .3s var(--flow),visibility 0s .3s}
+  .detail{--card:var(--bg2);position:fixed;inset:var(--top) 0 0;z-index:60;max-height:none;padding:16px var(--gut) calc(40px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--bg);transform:translateX(104%);visibility:hidden;transition:transform .3s var(--flow),visibility 0s .3s}
   .board.open .detail{transform:none;visibility:visible;transition:transform .4s var(--flow),visibility 0s}
   .detail .mini{background:var(--paper)}
   .detail .mini:hover{background:var(--paper2)}
   .dback{display:inline-flex}
+  .dmeta{order:1;flex:1 0 100%}
 }
 @media (max-width:680px){
   .bhead{align-items:flex-start}
@@ -207,6 +211,7 @@ p.none{margin:0}
   .kinds .chip{flex:1 1 auto;justify-content:center;padding:0 .55rem}
   .bbar .pill{flex:1 1 40%;justify-content:center;gap:.4rem;margin-left:0;padding:0 .6rem;font-size:.96rem;white-space:nowrap}
   .bbar .pill>*{flex:none}
+  .bbar :is(.hrsbtn,.tutbtn){flex-basis:52%} /* "Your Hours 5 Days" needs more room than "Service Hours" */
   .dgrid{grid-template-columns:minmax(0,1fr)}
   .dcard dl>div{grid-template-columns:minmax(0,1fr);gap:0}
   .item{grid-template-columns:auto minmax(0,1fr)}
@@ -322,6 +327,9 @@ html.sample .detail{max-height:calc(100dvh - var(--top) - 96px)}
 /* cancelling a booking asks first, since the family is emailed */
 .dconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-.4rem 0 1.3rem;padding:13px 15px;border-radius:var(--cut);background:color-mix(in srgb,var(--err) 15%,var(--card))}
 .dconfirm p{flex:1 1 220px;margin:0}
+.dconfirm .dhint{flex-basis:100%}
+.dtop+.dconfirm{margin:.9rem 0 1.1rem}
+@container (max-width:560px){.dconfirm p{flex-basis:100%}} /* the question gets a line of its own, with its two buttons under it */
 /* what we emailed the family */
 .dmails{display:grid;gap:3px;margin:0;padding:0;list-style:none}
 .dmails span{color:var(--muted)}

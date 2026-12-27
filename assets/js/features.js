@@ -1,7 +1,7 @@
 /* ISO page tools: subject finder, subject grid, team, resources, FAQ, news, terms, booking, contact, map. */
 {
 const D = window.MSTO || {}, U = window.MSTOUI;
-const {$, $$, esc} = U, soft = (change, turn) => U.melt("swap", change, false, turn), answered = change => U.melt("swap", change, true); // a click's change melts in, and so does what comes back (press.js)
+const {$, $$, esc} = U, touch = matchMedia("(pointer:coarse)"), soft = (change, turn) => U.melt("swap", change, false, turn), answered = change => U.melt("swap", change, true); // a click's change melts in, and so does what comes back (press.js)
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ic = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const SUBJ = D.subjects || [];
@@ -370,6 +370,21 @@ function wlTimes() {
 // A choice goes on the first line of the notes or message, like "Main goal: Homework Help". The Officer Dashboard gives it a row of its own.
 const withChoice = (label, choice, note) => [choice && label + ": " + choice, note].filter(Boolean).join("\n");
 const held = s => esc(s).replace(/ (?=[AP]M\b|\d)/g, "&nbsp;"); // “December 27” and “at 1:00 PM” each stay on one line
+// what the request still needs, from the top of the form down: where it is, the line under it, and what that line says
+const needs = () => [
+  [sel.type === "Initial Consultation" || sel.subject, "#subject", "#e-b-subject", "Choose a subject."],
+  [sel.grade, "#grade", "#e-b-grade", "Choose the student’s grade."],
+  [sel.format, "#fmt .chip", "#e-b-fmt", "Choose In-Person or Online."],
+  [isWait() || sel.time, sel.date ? "#slots .chip" : "#calgrid .day.avail", "#e-b-when", sel.date ? "Choose a time." : "Choose a day, then a time."],
+  [$("#b-student").value.trim(), "#b-student", "#e-b-student", "Enter the student’s name."],
+  [EMAIL_RE.test($("#b-email").value.trim()), "#b-email", "#e-b-email", "Enter an email address like name@example.com."]
+].filter(n => !n[0]);
+// a line goes away once its answer is in. all: every line that's needed shows (Send Request was pressed)
+function marks(all) {
+  const left = needs();
+  $$("#book .err").forEach(e => { const n = left.find(x => x[2] === "#" + e.id); if (all || e.textContent) e.textContent = n ? n[3] : ""; });
+  return left;
+}
 function summary() {
   const consult = sel.type === "Initial Consultation", wl = isWait(), when = !wl && sel.date && sel.time ? longDate(parse(sel.date)) + " at " + sel.time : "";
   const rows = [["Session", sel.type], ["Subject", sel.subject || (consult ? "Optional" : "")], ["Grade", sel.grade], ["Goal", sel.goal || "Optional"], ["Format", sel.format], ["When", wl ? "Waitlist" : when]];
@@ -384,6 +399,7 @@ function summary() {
   $("#summary").dataset.txt = txt;
   $("#go").setAttribute("aria-disabled", ready ? "false" : "true");
   $("#copy").disabled = !ready; $("#copied").textContent = "";
+  marks();
 }
 function setType(v) {
   sel.type = v; $$("#type .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v));
@@ -395,8 +411,8 @@ const press = (g, b) => $$(".chip", g).forEach(x => x.setAttribute("aria-pressed
 $("#prev").addEventListener("click", () => soft(() => { if ($("#prev").disabled) return; if (--vm < 0) { vm = 11; vy--; } drawCal(); }, "prev"));
 $("#next").addEventListener("click", () => soft(() => { if ($("#next").disabled) return; if (++vm > 11) { vm = 0; vy++; } drawCal(); }, "next"));
 $("#calgrid").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b || b.disabled) return;
-  soft(() => { sel.date = b.dataset.d; sel.time = ""; $$(".day").forEach(x => x.setAttribute("aria-pressed", x.dataset.d === sel.date)); drawSlots(); summary(); if (mg) mgDraw(); }); });
-$("#slots").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) soft(() => { sel.time = b.dataset.t; press($("#slots"), b); summary(); if (mg) mgDraw(); }); });
+  soft(() => { sel.date = b.dataset.d; sel.time = ""; $$(".day").forEach(x => x.setAttribute("aria-pressed", x.dataset.d === sel.date)); drawSlots(); summary(); if (mg) { mg.msg = ""; mgDraw(); } settled(() => bring($("#slots"), 1)); }); });
+$("#slots").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) soft(() => { sel.time = b.dataset.t; press($("#slots"), b); summary(); if (mg) { mg.msg = ""; mgDraw(); settled(() => bring($("#mgnew"))); } }); });
 // joining the waitlist, and back to the open times
 $("#wlgo").addEventListener("click", () => soft(() => { wait = true; sel.date = null; sel.time = ""; drawCal(); drawSlots(); summary(); showTop($("#wdays .chip"), $("#dt-t").closest(".box")); }));
 $("#wl").addEventListener("click", e => {
@@ -422,15 +438,32 @@ function showTop(el, card) {
   el.focus({preventScroll: true});
   const t = card.getBoundingClientRect().top; if (t < (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 90) || t > innerHeight * .6) { card.style.animation = "none"; card.scrollIntoView({block: "start"}); card.style.animation = ""; }
 }
+// brings a part of the form into view, unless it's there already. On phones the very bottom of the screen doesn't count: they have their own bar over it.
+// at: where on the screen it goes. 0 is the top, so what's under it comes into view too, and 1 the bottom, so what's over it stays in view
+function bring(el, at = .5) {
+  const r = el.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 90, low = touch.matches ? 96 : 24;
+  if (r.top < top || r.bottom > innerHeight - low) U.glide(el, Math.max(24, (innerHeight - top - low - r.height) * at));
+}
+const settled = f => { const m = window.MSTO_MELT; if (m && m.settled) m.settled(f); else f(); }; // once what's changing has melted in (press.js)
+// goes to a part that needs an answer. (Phones bring a field you type in into view themselves, over the keyboard.)
+function goTo(where) {
+  const el = $(where) || $("#calgrid"), part = el.closest(".field,#slots,#calgrid");
+  if (el.matches("input")) return el.focus();
+  // an iPhone opens a list the moment it gets the focus, right over the line that says what's needed. So there, that line gets it
+  const line = el.matches("select") && touch.matches && $(".err", part);
+  if (line) line.tabIndex = -1;
+  (line || el).focus({preventScroll: true});
+  bring(part);
+}
+$("#bdet").addEventListener("input", e => { const er = $(".err", e.target.closest(".field")); if (er) er.textContent = ""; });
 // another request starts with what the session is for
 const fromStart = () => showTop($("#type .chip[aria-pressed=true]") || $("#type .chip"), $("#type").closest(".box"));
 $("#go").addEventListener("click", async e => {
-  const go = e.currentTarget; if (go.getAttribute("aria-disabled") === "true" || go.classList.contains("busy")) return;
+  const go = e.currentTarget; if (go.classList.contains("busy")) return;
   const d = {student: $("#b-student").value.trim(), guardian: $("#b-guardian").value.trim(), email: $("#b-email").value.trim(), notes: $("#b-notes").value.trim()};
-  $("#e-b-student").textContent = d.student ? "" : "Enter the student’s name.";
-  $("#e-b-email").textContent = EMAIL_RE.test(d.email) ? "" : "Enter an email address like name@example.com.";
   $("#copied").textContent = "";
-  if (!d.student || !EMAIL_RE.test(d.email)) { (d.student ? $("#b-email") : $("#b-student")).focus(); return; }
+  const left = marks(true);
+  if (left.length) return goTo(left[0][1]); // something's missing: every part that needs an answer says so, and the page goes to the first
   const mail = bookMail(d);
   if (!endpoint()) { window.location.href = mail; return; }
   sending(go, true);
@@ -457,9 +490,8 @@ $("#go").addEventListener("click", async e => {
       sel.time = "";
       await loadTimes(true);
       timesChanged();
-      $("#copied").textContent = err.message;
-      const first = $("#slots .chip") || $("#calgrid .day.avail");
-      if (first) first.focus();
+      $("#copied").textContent = $("#e-b-when").textContent = err.message;
+      goTo($("#slots .chip") ? "#slots .chip" : "#calgrid .day.avail");
     } else $("#copied").innerHTML = `${esc(err.server ? err.message : "We couldn’t send your request just now. Check your connection.")} Try again, or <a href="${esc(mail)}">send it by email</a>.`;
     sending(go, false);
   }
@@ -495,13 +527,15 @@ function mgDraw(focus) {
     const rows = [["Session", b.type], ["Subject", b.subject], ["Format", b.format], ["When", mgWhen(b)]].filter(r => r[1]);
     h = `<h3 id="mg-t">Your Booking</h3><ul class="sumlist">${rows.map(([k, v]) => `<li><span>${k}</span><b>${held(v)}</b></li>`).join("")}</ul>`;
     if (mg.confirm) h += `<p class="mgq">Cancel your session on ${held(mgWhen(b))}?</p><div class="actions"><button type="button" class="btn" data-mg="cancel">Yes, Cancel It</button><button type="button" class="btn ghost" data-mg="keep">Keep My Session</button></div>`;
-    else if (mg.moving) {
-      const pick = sel.date && sel.time ? longDate(parse(sel.date)) + " at " + sel.time : "";
-      h += `<p class="mgq">${pick ? `New time: <b>${held(pick)}</b>` : "Choose a new day and time below."}</p><div class="actions"><button type="button" class="btn" data-mg="move" aria-disabled="${!pick}">Move My Session</button><button type="button" class="btn ghost" data-mg="stay">Keep the Current Time</button></div>`;
-    } else h += `<div class="actions"><button type="button" class="btn" data-mg="moving">Choose a New Time</button><button type="button" class="btn ghost" data-mg="confirm">Cancel This Session</button></div><p class="hint small">Changes go straight to ISO, and we’ll email you to confirm.</p>`;
+    else if (mg.moving) h += `<p class="mgq">Choose a new day and time below.</p><div class="actions"><button type="button" class="btn ghost" data-mg="stay">Keep the Current Time</button></div>`;
+    else h += `<div class="actions"><button type="button" class="btn" data-mg="moving">Choose a New Time</button><button type="button" class="btn ghost" data-mg="confirm">Cancel This Session</button></div><p class="hint small">Changes go straight to ISO, and we’ll email you to confirm.</p>`;
   }
-  $("#manage").innerHTML = h + `<p class="hint mgmsg" role="status">${held(mg.msg && mg.state === "active" ? mg.msg : "")}</p>`;
-  if (focus) $("#manage").focus({preventScroll: false});
+  const word = mg.state === "active" && mg.msg || "", under = mg.state === "active" && !!mg.moving, pick = under && sel.date && sel.time ? longDate(parse(sel.date)) + " at " + sel.time : "";
+  $("#manage").innerHTML = h + `<p class="hint mgmsg" role="status">${held(under ? "" : word)}</p>`;
+  // the new time is confirmed right under the times it was chosen from, not back up here
+  $("#mgnew").hidden = !pick && !(under && word);
+  $("#mgnew").innerHTML = (pick ? `<p class="mgq">New time: <b>${held(pick)}</b></p><div class="actions"><button type="button" class="btn" data-mg="move">Move My Session</button></div>` : "") + `<p class="hint mgmsg" role="status">${held(under ? word : "")}</p>`;
+  if (focus) { $("#manage").focus({preventScroll: true}); settled(() => bring($("#manage"), 0)); }
 }
 async function mgLoad() {
   if (!endpoint()) { mg.state = "missing"; mg.msg = "This copy of the site isn’t connected to ISO’s bookings. Reply to our email instead, and we’ll help."; mgDraw(true); return; }
@@ -525,13 +559,13 @@ function mgExit() {
   sel.date = null; sel.time = ""; timesChanged();
   const f = $("#type .chip[aria-pressed=true]"); if (f) f.focus();
 }
-$("#manage").addEventListener("click", async e => {
+[$("#manage"), $("#mgnew")].forEach(box => box.addEventListener("click", async e => {
   const b = e.target.closest("[data-mg]"); if (!b || !mg) return;
   const a = b.dataset.mg, focusOn = sel2 => { const el = $(sel2); if (el) el.focus(); };
   if (a === "exit") return soft(mgExit);
   if (a === "confirm") return soft(() => { mg.confirm = true; mg.msg = ""; mgDraw(); focusOn('#manage [data-mg="keep"]'); });
   if (a === "keep") return soft(() => { mg.confirm = false; mgDraw(); focusOn('#manage [data-mg="confirm"]'); });
-  if (a === "moving") return soft(() => { mg.moving = true; mg.msg = ""; sel.date = null; sel.time = ""; loadTimes(); timesChanged(); mgDraw(); focusOn("#calgrid .day.avail"); });
+  if (a === "moving") return soft(() => { mg.moving = true; mg.msg = ""; sel.date = null; sel.time = ""; loadTimes(); timesChanged(); mgDraw(); settled(() => goTo("#calgrid .day.avail")); });
   if (a === "stay") return soft(() => { mg.moving = false; sel.date = null; sel.time = ""; timesChanged(); mgDraw(); focusOn('#manage [data-mg="moving"]'); });
   if ((a !== "cancel" && a !== "move") || b.getAttribute("aria-disabled") === "true" || b.classList.contains("busy")) return;
   sending(b, true);
@@ -539,17 +573,15 @@ $("#manage").addEventListener("click", async e => {
     const r = await deliver(a === "cancel" ? {manage: "cancel", ref: mg.ref, key: mg.key} : {manage: "move", ref: mg.ref, key: mg.key, date: sel.date, time: sel.time});
     Object.assign(mg, {booking: r.booking, state: r.booking.state, confirm: false, moving: false, justNow: true,
       msg: a === "move" ? "Done! Your session is now on " + mgWhen(r.booking) + ". We’ve emailed you the new time." : ""});
-    sel.date = null; sel.time = "";
-    loadTimes(true);
-    answered(() => mgDraw(true));
+    answered(() => { sel.date = null; sel.time = ""; mgDraw(); showTop($("#manage"), $("#manage")); loadTimes(true); });
   } catch (err) {
     if (err.data && err.data.booking) Object.assign(mg, {booking: err.data.booking, state: err.data.booking.state, confirm: false, moving: false});
     mg.msg = err.server ? err.message : "We couldn’t reach ISO just now. Try again, or reply to our email.";
     if (err.taken) { sel.time = ""; await loadTimes(true); timesChanged(); }
     mgDraw();
-    focusOn(err.taken ? "#slots .chip, #calgrid .day.avail" : "#manage");
+    if (err.taken) goTo($("#slots .chip") ? "#slots .chip" : "#calgrid .day.avail"); else if (mg.moving) focusOn('#mgnew [data-mg="move"]'); else showTop($("#manage"), $("#manage"));
   }
-});
+}));
 if (mg) { mgDraw(); mgLoad(); }
 
 drawCal(); drawSlots(); setType(sel.type);

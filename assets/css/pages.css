@@ -177,7 +177,9 @@ textarea{min-height:150px;resize:vertical}
 .bdet{margin-top:1.3rem}
 .bdh{margin:0 0 .7rem;font-weight:700;font-size:1.2rem}
 .bdet textarea{min-height:96px}
-.bdet .err:empty{min-height:0;margin:0}
+#book .err:empty{min-height:0;margin:0}
+#book .err:focus{outline:none}
+#go[aria-disabled=true]{pointer-events:auto} /* pale until everything’s chosen, but a press still says what’s missing */
 .summary .actions{margin-top:1.2rem}
 .summary.sent>*:not(.ok){display:none!important}
 .summary .ok .btn{margin-top:1.1rem}
@@ -189,6 +191,8 @@ textarea{min-height:150px;resize:vertical}
 .manage .actions{margin-top:1.2rem}
 .mgq{margin:0;font-size:1.1rem}
 .mgmsg:empty{display:none}
+.mgnew{margin-top:1.3rem}
+.mgnew .actions{margin-top:.9rem}
 #book.mg :is(.book,.note){display:none}
 #book.mg.moving .book{display:grid;grid-template-columns:minmax(0,560px)}
 #book.mg.moving :is(.bsess,.summary){display:none}
