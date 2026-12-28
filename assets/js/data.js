@@ -12,8 +12,7 @@ window.MSTO = {
   // ISO's own pages, linked at the bottom of every page. Leave one empty ("") to hide it.
   social: {instagram: "https://www.instagram.com/isotutoring/", linkedin: "https://www.linkedin.com/company/isotutoring/"},
 
-  // The people who run ISO. An empty name shows as an open spot. On the website the first of the team stands in the middle and
-  // the others go round them (with five to seven people; with fewer or more it's plain rows of cards).
+  // The people who run ISO. An empty name shows as an open spot.
   //   photo  their picture, put in assets/img/team, like "assets/img/team/oscar.jpg". Until there is one, their initials show.
   //   bio    a sentence or two for the back of their card
   team: [

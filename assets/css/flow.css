@@ -106,12 +106,6 @@ html[data-turn=sort]::view-transition-group(*){animation-duration:var(--step);an
 @keyframes tilt{from{rotate:atan2(10px,var(--b))}to{rotate:atan2(-10px,var(--b))}}
 .mol.still>*{animation-play-state:paused}
 
-/* ---------- the officers around the CEO float up and down a little on their way round (features.js moves them along) ---------- */
-.orb+.orb>.person{animation:bob 3.4s ease-in-out infinite alternate}
-.orb:nth-child(3n)>.person{animation-duration:4.1s;animation-delay:-1.7s}
-.orb:nth-child(3n+1)>.person{animation-duration:3.8s;animation-delay:-2.9s}
-.held .orb>.person{animation-play-state:paused}
-
 /* ---------- what you can open lifts a little toward the pointer ---------- */
 .person{transition:transform .35s var(--flow)}
 @media (hover:hover){.person[data-i]:hover{transform:translateY(-5px)}}

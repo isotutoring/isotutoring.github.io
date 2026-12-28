@@ -118,53 +118,7 @@ function person(m, i) {
 // an executive role with no name yet keeps its place: its code and its title, no name and no bio
 const seat = m => `<div class="person seat"><div class="plate open" aria-hidden="true"><b class="sc">${esc(m.role)}</b></div><p class="role">${esc(m.role)}</p><h3>${esc(m.full || m.role)}</h3></div>`;
 const nT = (D.team || []).length, nL = (D.leads || []).length;
-/* The executive team is a hexagon of hexagons: the first one in data.js in the middle, the others around them (pages.css), slowly going round.
-   Each stands on a point that moves (.orb), at an angle that starts at the upper left and goes clockwise */
-const ring = nT > 4 && nT < 8 ? $("#teamgrid") : null, turnOf = i => (i - 1) / (nT - 1) * 2 * Math.PI - Math.PI * 2 / 3;
-const at = a => `translate(calc(${Math.cos(a).toFixed(5)}*var(--rx)),calc(${Math.sin(a).toFixed(5)}*var(--ry)))`;
-function orb(m, i) {
-  const full = `<p class="full">${esc(m.full || m.role)}</p>`;
-  return `<div class="orb"${i ? ` style="transform:${at(turnOf(i))}"` : ""}>` + (m.name
-    ? `<article class="person" role="button" tabindex="0" aria-haspopup="dialog" data-i="${i}" aria-label="${esc(m.name + ", " + (m.full || m.role) + ". Open bio")}">${plate(m, i)}<h3>${esc(m.name)}</h3>${full}</article>`
-    : `<div class="person seat"><div class="plate open" aria-hidden="true"><b class="sc">${esc(m.role)}</b></div>${full}</div>`) + `</div>`;
-}
-if (ring) { ring.className = "hivebox rv"; ring.removeAttribute("data-stagger"); ring.innerHTML = `<div class="hive">${D.team.map(orb).join("")}</div>`; }
-else $("#teamgrid").innerHTML = (D.team || []).map((m, i) => m.name ? person(m, i) : seat(m)).join("");
-/* once around takes a minute and a half. They come to a soft stop while you point at one, have a finger on one or reach one with the keyboard, and
-   they wait while a bio is open or the hexagon is off the screen */
-const orbit = (() => {
-  const orbs = ring ? $$(".orb", ring).slice(1) : [];
-  if (!orbs.length || reduce || !orbs[0].animate) return () => {};
-  const STEPS = 90, runs = orbs.map((o, i) => o.animate(Array.from({length: STEPS + 1}, (_, k) => ({transform: at(turnOf(i + 1) + k / STEPS * 2 * Math.PI)})), {duration: 90000, iterations: Infinity}));
-  const why = new Set(["away"]); let rate = 0, last = 0, frame = 0;
-  runs.forEach(r => r.pause());
-  const set = to => { if (!rate && to) runs.forEach(r => r.play()); rate = to; if (rate) runs.forEach(r => { r.playbackRate = rate; }); else runs.forEach(r => r.pause()); };
-  const ease = t => { // from standing to going, and back, in under a second
-    const goal = why.size ? 0 : 1, by = Math.min(50, t - last) / 800; last = t;
-    set(goal > rate ? Math.min(1, rate + by) : Math.max(0, rate - by));
-    frame = rate === goal ? 0 : requestAnimationFrame(ease);
-  };
-  return (reason, on, now) => {
-    if (on) why.add(reason); else why.delete(reason);
-    ring.classList.toggle("held", !!why.size);
-    if (why.size && now) { cancelAnimationFrame(frame); frame = 0; set(0); }
-    else if (!frame && rate !== (why.size ? 0 : 1)) { last = performance.now(); frame = requestAnimationFrame(ease); }
-  };
-})();
-if (ring) {
-  let x = -1, y = -1, lift = 0; // only a pointer that moves can stop them: one that rests there lets them pass
-  ring.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse" || e.screenX === x && e.screenY === y) return;
-    x = e.screenX; y = e.screenY; orbit("over", !!e.target.closest(".person")); orbit("keys", false);
-  });
-  ring.addEventListener("pointerleave", () => orbit("over", false));
-  ring.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" || !e.target.closest(".person")) return; clearTimeout(lift); orbit("touch", true, true); });
-  const up = () => { clearTimeout(lift); lift = setTimeout(() => orbit("touch", false), 900); };
-  addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  ring.addEventListener("focusin", e => orbit("keys", e.target.matches(":focus-visible")));
-  ring.addEventListener("focusout", () => orbit("keys", false));
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => orbit("away", !es[es.length - 1].isIntersecting, true)).observe(ring); else orbit("away", false);
-}
+$("#teamgrid").innerHTML = (D.team || []).map((m, i) => m.name ? person(m, i) : seat(m)).join("");
 $("#leadgrid").innerHTML = (D.leads || []).map((m, i) => person(m, nT + i)).join("");
 $("#tutorgrid").innerHTML = (named.length ? `<div class="people" data-stagger>${named.map((m, i) => person(m, nT + nL + i)).join("")}</div><div style="height:22px"></div>` : "") +
   `<div class="join rv"><div><h3>Our Tutor Team Is Growing</h3><p>Student tutors volunteer across every subject we offer. Join them, build real skills, and earn service hours.</p></div><a class="btn" href="${esc(D.typeform)}" target="_blank" rel="noopener">Become a Tutor</a></div>`;
@@ -195,21 +149,16 @@ function asCard(card) {
   // the picture keeps filling its frame, whatever its shape on the card
   const p0 = $(".plate", card), p1 = $(".plate", sheet), q = p0.getBoundingClientRect(), m = p1.parentNode.getBoundingClientRect();
   parts.push([p1, {left: q.left - a.left - (m.left - b.left) + "px", top: q.top - a.top - (m.top - b.top) + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(p0).borderRadius, fontSize: fontOf(p0) + "px"}]);
-  [["h3", "h2"], [".role", ".role"], [".full", ".full"]].forEach(([x, y]) => {
-    const e0 = $(x, card), e1 = $(y, sheet); if (!e1) return;
-    if (!e0) { // in the hexagon a card has no short role: the bio's comes and goes along with the name, right above it
-      const [h, look] = parts[2], up = h.offsetTop - e1.offsetTop, k = parseFloat(look.transform.slice(6));
-      parts.push([e1, {left: look.left, top: parseFloat(look.top) + (1 - k) * up + "px", transform: look.transform}], [e1, null, "late"]); return;
-    }
+  [[".role", ".role"], ["h3", "h2"], [".full", ".full"]].forEach(([x, y]) => {
+    const e0 = $(x, card), e1 = $(y, sheet); if (!e0 || !e1) return;
     const t0 = written(e0), t1 = written(e1), e = e1.getBoundingClientRect(), f0 = fontOf(e0), f1 = fontOf(e1);
     const same = Math.abs(t0.height / f0 - t1.height / f1) < .6, k = same ? t0.width / t1.width : f0 / f1; // the same number of lines?
-    const s = getComputedStyle(e0), mid = s.textAlign === "center" ? .5 : 0, x0 = t0.left + mid * t0.width, x1 = t1.left + mid * t1.width; // the words meet at their left edge, or in the middle
-    const dx = x0 - a.left - (e.left - b.left) - k * (x1 - e.left), dy = t0.top - a.top - (e.top - b.top) - k * (t1.top - e.top);
-    parts.push([e1, {left: dx + "px", top: dy + "px", transform: `scale(${k})`, color: s.color}]);
+    const dx = t0.left - a.left - (e.left - b.left) - k * (t1.left - e.left), dy = t0.top - a.top - (e.top - b.top) - k * (t1.top - e.top);
+    const s = getComputedStyle(e0); parts.push([e1, {left: dx + "px", top: dy + "px", transform: `scale(${k})`, color: s.color}]);
     if (same) return;
     // two lines on a phone's card, one in the bio: the card's own lines go along with the new one, so only the words that change lines fade
     const copy = e0.cloneNode(true), at = e0.getBoundingClientRect(); copy.className = "m-copy"; copy.setAttribute("aria-hidden", "true");
-    copy.style.cssText = `text-align:${s.textAlign};text-wrap:balance;left:${x1 - b.left - (x0 - at.left) / k - 1}px;top:${t1.top - b.top - (t0.top - at.top) / k - 1}px;transform:scale(${1 / k});`
+    copy.style.cssText = `left:${t1.left - b.left - (t0.left - at.left) / k - 1}px;top:${t1.top - b.top - (t0.top - at.top) / k - 1}px;transform:scale(${1 / k});`
       + `width:${s.width};font-size:${s.fontSize};font-weight:${s.fontWeight};line-height:${s.lineHeight};letter-spacing:${s.letterSpacing};color:${s.color}`;
     inner.append(copy); parts.push([copy, {left: at.left - a.left - 1 + "px", top: at.top - a.top - 1 + "px", transform: "scale(1)"}], [copy, null, "early"], [e1, null, "swap"]);
   });
@@ -229,14 +178,14 @@ function grow(opening) {
 const rest = () => { moves.forEach(a => a.cancel()); moves = []; $$(".m-copy", inner).forEach(x => x.remove()); sheet.style.cssText = inner.style.cssText = ""; };
 function landed() {
   const card = openCard; openCard = null; rest();
-  modal.hidden = true; card.classList.remove("opened"); document.documentElement.style.overflow = ""; card.focus({preventScroll: true}); orbit("bio", false);
+  modal.hidden = true; card.classList.remove("opened"); document.documentElement.style.overflow = ""; card.focus({preventScroll: true});
 }
 const shown = () => modal.classList.contains("show");
 function openBio(card) {
   if (openCard) { if (shown()) return; landed(); }
-  openCard = card; orbit("bio", true, true);
+  openCard = card;
   const i = +card.dataset.i, m = ALL[i] || {};
-  inner.innerHTML = `<div class="m-pic${card.closest(".hive") ? " hex" : ""}"${i % 2 ? ` style="--cell:var(--cellb)"` : ""}>${plate(m, i)}</div><p class="role">${esc(m.role)}</p><h2 id="m-name">${esc(m.name)}</h2>${m.full ? `<p class="full">${esc(m.full)}</p>` : ""}${m.bio ? `<p class="m-bio">${esc(m.bio)}</p>` : `<p class="m-bio empty">Bio coming soon.</p>`}`;
+  inner.innerHTML = `<div class="m-pic">${plate(m, i)}</div><p class="role">${esc(m.role)}</p><h2 id="m-name">${esc(m.name)}</h2>${m.full ? `<p class="full">${esc(m.full)}</p>` : ""}${m.bio ? `<p class="m-bio">${esc(m.bio)}</p>` : `<p class="m-bio empty">Bio coming soon.</p>`}`;
   modal.hidden = false; document.documentElement.style.overflow = "hidden"; inner.scrollTop = 0;
   if (!reduce) grow(true).then(() => { if (openCard === card && shown()) rest(); }, () => {});
   card.classList.add("opened"); void modal.offsetWidth; modal.classList.add("show");
