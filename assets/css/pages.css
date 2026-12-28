@@ -63,12 +63,28 @@ html:not(.touched) .groups .el:focus-visible .glass{outline:3px solid var(--acce
 .seat,.open-pos{cursor:default}
 .plate.open{padding:0 10px;background:var(--bg2);color:var(--muted);font:600 1.12rem/1.3 var(--body);letter-spacing:0;text-align:center}
 .plate .sc{color:var(--ink2);font:800 clamp(2.5rem,4.4vw,4rem)/1 var(--display);letter-spacing:-.02em;opacity:.62}
-/* six of them fit one row on a computer, with the letters as much smaller as the cards */
-@media (min-width:1101px){
-  .people:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
-  .people:has(>:nth-child(6):last-child) .plate:not(.open){font-size:clamp(2.8rem,5.4vw,5.1rem)}
-  .people:has(>:nth-child(6):last-child) .sc{font-size:clamp(2.1rem,3.6vw,3.3rem)}
-}
+/* the executive team: a hexagon with the CEO in the middle and the six others around, each on a hexagon of their own. The points they stand on (.orb)
+   go round: in a circle on a computer, and on a phone in a tall oval, so nobody ever touches anybody. (features.js sets them going, flow.css lets
+   them float.) --w is the room there is, --hex how wide a card is, --say
+   the words under it, --rx and --ry how far out they stand */
+:root{--cella:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91.8 100' preserveAspectRatio='none'%3E%3Cpath d='M33.9 3.8Q46.5 -3.7 59.3 3.6L82.2 16.7Q91.8 22.2 91.8 33.4L91.8 60.6Q91.8 76.9 77.6 84.9L55.5 97.1Q45.1 103.0 34.7 96.9L13.3 84.5Q0.0 76.8 0.0 61.4L0.0 34.7Q0.0 23.7 9.4 18.2Z'/%3E%3C/svg%3E");
+  --cellb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 91.8 100' preserveAspectRatio='none'%3E%3Cpath d='M35.0 2.9Q45.2 -3.0 55.3 3.0L78.7 16.9Q91.8 24.7 91.8 40.0L91.8 65.3Q91.8 76.9 82.0 82.8L60.6 95.7Q46.6 104.2 32.6 95.9L9.5 82.2Q0.0 76.6 0.0 65.6L0.0 38.2Q0.0 23.4 12.7 16.0Z'/%3E%3C/svg%3E")}
+@property --rx{syntax:"<length>";inherits:true;initial-value:0px}
+@property --ry{syntax:"<length>";inherits:true;initial-value:0px}
+.hivebox{container-type:inline-size;margin-bottom:-8px}
+.hive{--w:calc(100vw - 75px);--hex:min(138px,calc(var(--w)*.226),calc(58px + var(--w)*.104));--say:min(214px,calc(var(--w)*.316));--ry:clamp(194px,calc(var(--w)*.595),256px);--rx:min(var(--ry),calc((var(--w) - var(--say))/2));
+  --mid:calc(var(--ry) + var(--hex)*.545);position:relative;height:calc(2*var(--mid) + 66px)}
+.orb{position:absolute;left:50%;top:var(--mid);width:0;height:0;will-change:transform}
+.hive .person{position:absolute;left:calc(var(--say)/-2);top:calc(var(--hex)*-.545);width:var(--say);text-align:center}
+.hive .plate{width:var(--hex);margin:0 auto clamp(.35rem,calc(var(--w)*.012),.5rem);font-size:calc(var(--hex)*.37)}
+.hive .plate,.hex .plate{aspect-ratio:.918;border-radius:0;-webkit-mask:var(--cell,var(--cella)) center/100% 100% no-repeat;mask:var(--cell,var(--cella)) center/100% 100% no-repeat}
+.hive .orb:nth-child(even){--cell:var(--cellb)}
+.hive h3{font-size:clamp(13px,calc(var(--w)*.039),1.2rem);line-height:1.25}
+.hive .full{margin:0;font-size:clamp(11.4px,calc(var(--w)*.034),1rem);line-height:1.25;text-wrap:balance}
+.hive .sc{font-size:calc(var(--hex)*.29)}
+.hive .seat .full{font-weight:600}
+@media (max-width:700px){.hivebox{margin-inline:-10px}.hive{--w:calc(100vw - 16px)}} /* the outermost words may come nearer to the edge than the rest of the page */
+@supports (width:1cqw){.hive{--w:100cqw}}
 /* three across on a tablet, two on a phone; with an odd number, the first card takes the whole top row, so none is left on its own */
 @media (max-width:1100px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){
@@ -81,6 +97,7 @@ html:not(.touched) .groups .el:focus-visible .glass{outline:3px solid var(--acce
 /* the bio (features.js makes the card grow into it) */
 .m-pic{position:relative;width:min(230px,60%);aspect-ratio:4/5;margin:0 auto 1.3rem}
 .m-pic .plate{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;aspect-ratio:auto}
+.m-pic.hex{aspect-ratio:.918}
 .sheet .role,.sheet h2,.sheet .full{position:relative;left:0;top:0;transform-origin:0 0}
 .sheet .m-copy{position:absolute;margin:0;opacity:0;text-align:left;transform-origin:0 0}
 .sheet .role{margin:0;color:var(--muted);font-weight:500}

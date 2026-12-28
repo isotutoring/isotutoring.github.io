@@ -106,6 +106,12 @@ html[data-turn=sort]::view-transition-group(*){animation-duration:var(--step);an
 @keyframes tilt{from{rotate:atan2(10px,var(--b))}to{rotate:atan2(-10px,var(--b))}}
 .mol.still>*{animation-play-state:paused}
 
+/* ---------- the officers around the CEO float up and down a little on their way round (features.js moves them along) ---------- */
+.orb+.orb>.person{animation:bob 3.4s ease-in-out infinite alternate}
+.orb:nth-child(3n)>.person{animation-duration:4.1s;animation-delay:-1.7s}
+.orb:nth-child(3n+1)>.person{animation-duration:3.8s;animation-delay:-2.9s}
+.held .orb>.person{animation-play-state:paused}
+
 /* ---------- what you can open lifts a little toward the pointer ---------- */
 .person{transition:transform .35s var(--flow)}
 @media (hover:hover){.person[data-i]:hover{transform:translateY(-5px)}}
@@ -124,10 +130,10 @@ html[data-turn=sort]::view-transition-group(*){animation-duration:var(--step);an
   /* and Lake Monona comes in to meet you at the end */
   .foot{view-timeline:--foot;view-timeline-inset:0px}
   .foot .shore svg{animation:come linear both;animation-timeline:--foot;animation-range:entry 0% entry min(72%,460px)}
-  .foot .shore .w1{--from:20px}
-  .foot .shore .w2{--from:44px}
-  .foot .shore .w3{--from:72px}
-  .foot .shore .capitol{--from:50px} /* the Capitol comes up from behind it */
+  .foot .shore .w1{--from:min(20px,8px + 1.5vw)} /* less far on a phone, so the logo is always in the deep water */
+  .foot .shore .w2{--from:min(44px,10px + 3vw)}
+  .foot .shore .w3{--from:min(72px,14px + 5vw)}
+  .foot .shore .capitol{--from:min(50px,12px + 3.6vw)} /* the Capitol comes up from behind it */
   @keyframes come{from{translate:0 var(--from);animation-timing-function:cubic-bezier(.25,.62,.35,1)}}
 
   /* what each block does by itself in other browsers (base.css) isn't needed here */

@@ -242,44 +242,39 @@ html[data-melt~=in] :is(header.site,.menu,.chev,.burger span,.drawer,.drawer *,.
 .m-close{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:var(--cut-s);background:var(--bg2);color:var(--ink);font:600 1.7rem/1 var(--body);cursor:pointer;transition:background .16s}
 .m-close:hover{background:var(--bg3)}
 
-/* ---------- the footer: the other lake ---------- */
-.foot{margin-top:calc(max(29px,4.5vw) + clamp(34px,3.8vw,64px));color:var(--on-lake)} /* the Capitol's height over the shore, and air above it */
-.foot .shore{height:max(80px,11.8vw);margin:0 0 -2px}
+/* ---------- the footer: the other lake ----------
+   All of it stands on one line down the middle: where to go next, the Capitol, and in the deep water right under it ISO. First who we are, then what
+   you can do (join, follow us), then the small print: near to each other what belongs together, and a little room between the three */
+.foot{margin-top:calc(max(29px,4.5vw) + clamp(22px,2.5vw,42px));color:var(--on-lake);text-align:center} /* the Capitol's height over the shore, and air above it */
+.foot .shore{--sea:max(80px,11.8vw);height:var(--sea);margin:0 0 -2px}
 .foot .shore::before{content:none}
 /* the Capitol, on the last of the land, with its gold statue. After dark it's lit up */
 .wall{fill:var(--accent);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
 .cuts{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .lady{fill:var(--sun2)}
-.fbody{position:relative;padding:clamp(14px,2vw,30px) 0 calc(58px + env(safe-area-inset-bottom,0px));background:var(--lake)} /* the round button has room under the small print */
-/* one row from edge to edge, with the same room between all of it, and the small print in two halves: under the logo and under the button */
-.fgrid{display:grid;grid-template-columns:auto minmax(0,18.2em) auto auto;justify-content:space-between;align-items:center;gap:clamp(52px,6.4vw,96px) clamp(28px,3.6vw,56px)}
-.fgrid .logo{height:clamp(60px,6.2vw,84px)}
-.fgrid p{margin:0;font-size:1.06rem;text-wrap:balance}
-.foot :is(.fine a,.soc):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.socials{display:flex;flex-wrap:wrap;gap:.2rem clamp(1.4rem,2.6vw,2.4rem)}
+.fbody{display:flow-root;position:relative;padding:0 0 calc(clamp(24px,2.3vw,34px) + env(safe-area-inset-bottom,0px));background:var(--lake)}
+.fend{display:grid;justify-items:center;margin-top:calc(max(80px,11.8vw)*-.25)} /* up into the shore's own deep water */
+.fend .logo{height:clamp(58px,5vw,78px);translate:2.6%} /* the letters in the middle, not the letters with the tassel */
+.fend p{margin:0;text-wrap:balance}
+.fend .who{margin-top:clamp(10px,1vw,16px);font-size:1.1rem}
+.fdo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem clamp(1.4rem,2vw,2rem);margin-top:clamp(18px,1.6vw,26px)}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem clamp(1.4rem,2vw,2rem)}
 .socials[hidden]{display:none}
 .soc{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;color:inherit;font-weight:600;text-decoration:none}
 .soc .ic{width:1.35rem;height:1.35rem;stroke-width:1.9}
-.fgrid .fine{grid-column:span 2;align-self:start;font-size:.95rem;text-wrap:pretty;opacity:.95}
-.fine span{display:block;text-wrap:balance} /* a sentence to a line; on smaller screens the first two share one */
+.foot :is(.fine a,.soc):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fend .fine{font-size:.94rem;line-height:1.5;text-wrap:wrap;opacity:.95}
+.fend .fdo+.fine{margin-top:clamp(20px,2vw,32px)}
 .fine b{font-weight:inherit}
 .fine a{color:inherit;text-underline-offset:3px}
-@media (max-width:1100px){ /* two by two on a tablet */
-  .fgrid{grid-template-columns:minmax(0,1fr) minmax(19.4rem,1fr);justify-items:start;gap:34px 28px}
-  .fgrid .fine{grid-column:1/-1;margin-top:18px;padding-right:64px}
-  .fgrid .fine+.fine{margin-top:-20px}
-  .socials+.fine span{display:inline}
-}
-@media (max-width:600px){ /* one below the other on a phone */
-  .fgrid{grid-template-columns:minmax(0,1fr);gap:26px}
-  .fgrid .fine{padding:0}
-  .fgrid .fine+.fine{margin:-12px 0 30px}
-}
+.fine span{display:inline-block} /* what belongs on one line */
+@media (max-width:620px){.fend .fine+.fine{margin-top:.4rem}}
+@media (max-width:374px){.fbody{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}} /* only here would the round button stand on the words */
 
 @media print{ /* on paper the writing is dark on white, without the water */
   .js .rv,.lit .lw{opacity:1!important;translate:none!important}
   header.site,.totop,.shore,.buoys{display:none!important}
-  .phead,.foot{padding-top:0;color:#14262F}.phead,.fbody{background:none}
+  .phead,.foot{padding-top:0;color:#14262F}.phead,.fbody{background:none}.fend{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}

@@ -1488,7 +1488,7 @@ function printService() {
     tot.length > 1 ? h("p", {}, "Total: " + hoursWords(total) + " from " + tot.length + " tutors.") : null,
     rows.length ? h("h2", {}, "Entries") : null,
     rows.length ? table(["Date", "Tutor", "Hours", "What"], rows.map(r => h("tr", {}, h("td", {}, longKey(r.date)), h("td", {}, r.tutor), h("td", {}, num(r.hours)),
-      h("td", {}, [r.what, r.auto ? "(from a booking)" : ""].filter(Boolean).join(" "))))) : null,
+      h("td", {}, [r.what, r.noted ? "(added by the tutor)" : r.auto ? "(from a booking)" : ""].filter(Boolean).join(" "))))) : null,
     h("p", {class: "psign"}, "Checked by an ISO officer: ______________________________     Date: ______________"),
     h("p", {class: "pfoot"}, "Isthmus Student Organization · Free tutoring for K–12 students in the Madison area")].filter(Boolean));
   window.print();
