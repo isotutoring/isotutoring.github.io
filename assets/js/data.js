@@ -10,7 +10,8 @@ window.MSTO = {
   googleClientId: "1012348973585-5flt8l2ar05iauqghecl6jgbfqb643j9.apps.googleusercontent.com",
   typeform: "https://form.typeform.com/to/O9Zp1TKj",
   // ISO's own pages, linked at the bottom of every page. Leave one empty ("") to hide it.
-  social: {instagram: "https://www.instagram.com/isotutoring/", linkedin: "https://www.linkedin.com/company/isotutoring/"},
+  social: {instagram: "https://www.instagram.com/isotutoring/", linkedin: "https://www.linkedin.com/company/isotutoring/",
+    facebook: "https://www.facebook.com/profile.php?id=61597929700495", tiktok: "https://www.tiktok.com/@isotutoring"},
 
   // The people who run ISO. An empty name shows as an open spot.
   //   photo  their picture, put in assets/img/team, like "assets/img/team/oscar.jpg". Until there is one, their initials show.

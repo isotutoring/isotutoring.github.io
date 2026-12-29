@@ -11,10 +11,10 @@ addEventListener("pointerdown", e => root.classList.toggle("touched", e.pointerT
 addEventListener("keydown", e => { if (e.key === "Tab" || String(e.key).startsWith("Arrow")) root.classList.remove("touched"); }, true);
 
 $("#year").textContent = new Date().getFullYear();
-// ISO's Instagram and LinkedIn, at the bottom of every page (data.js: social)
+// ISO's Instagram, LinkedIn, Facebook and TikTok, at the bottom of every page (data.js: social)
 {
   const so = D.social || {}, box = document.getElementById("socials"), safe = u => /^https:\/\/[^\s"<>]+$/.test(String(u || "")) ? String(u) : "";
-  const links = [["instagram", "Instagram"], ["linkedin", "LinkedIn"]].filter(([k]) => safe(so[k]));
+  const links = [["instagram", "Instagram"], ["linkedin", "LinkedIn"], ["facebook", "Facebook"], ["tiktok", "TikTok"]].filter(([k]) => safe(so[k]));
   if (box && links.length) { box.innerHTML = links.map(([k, n]) => `<a class="soc" href="${esc(safe(so[k]))}" target="_blank" rel="noopener me"><svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>${n}</a>`).join(""); box.hidden = false; }
 }
 $$(".email-text").forEach(el => { el.textContent = D.email || ""; });

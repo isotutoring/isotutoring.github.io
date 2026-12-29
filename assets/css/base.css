@@ -268,7 +268,14 @@ html[data-melt~=in] :is(header.site,.menu,.chev,.burger span,.drawer,.drawer *,.
 .fine b{font-weight:inherit}
 .fine a{color:inherit;text-underline-offset:3px}
 .fine span{display:inline-block} /* what belongs on one line */
-@media (max-width:620px){.fend .fine+.fine{margin-top:.4rem}}
+@media (max-width:680px){ /* on a phone ISO's four pages stand in one row, each name under its icon */
+  .fdo{flex-direction:column;gap:14px}
+  .socials{flex-wrap:nowrap;gap:4.4vw}
+  .soc{flex-direction:column;gap:.2rem;min-width:3.9em;font-size:min(.95rem,3.9vw);line-height:1.3}
+  .soc .ic{width:1.6rem;height:1.6rem}
+  .fend .fine{max-width:23.4rem} /* short lines, clear of the round button */
+  .fend .fine+.fine{margin-top:.4rem}
+}
 @media (max-width:374px){.fbody{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}} /* only here would the round button stand on the words */
 
 @media print{ /* on paper the writing is dark on white, without the water */
